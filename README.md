@@ -36,7 +36,7 @@ The API refuses to start without a connection string, and there is no default ba
 the source. Set it once per machine:
 
 ```bash
-dotnet user-secrets set "ConnectionStrings:BookNest" "Server=.\SQLEXPRESS;Database=CMS;Integrated Security=True;TrustServerCertificate=True;MultipleActiveResultSets=True;" --project src/BookNest.Api
+dotnet user-secrets set "ConnectionStrings:BookNest" "Data Source=SOLVEETECH\SQLEXPRESS;Initial Catalog=booknest;Integrated Security=True;Persist Security Info=False;Pooling=True;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=True;" --project src/BookNest.Api
 ```
 
 Secrets never go in `appsettings.json`. Local development reads them from user-secrets;
@@ -68,7 +68,7 @@ dotnet test
 
 ## Database
 
-BookNest shares the `CMS` database with CMSEngineV2 and uses `AppUser` as its single
+BookNest shares the `booknest` database with CMSEngineV2 and uses `AppUser` as its single
 identity. The boundary is enforced, not conventional:
 
 - EF Core owns the `Mkt*` tables and nothing else.
@@ -77,6 +77,14 @@ identity. The boundary is enforced, not conventional:
 
 A third schema (`Movie*`) belonging to an unrelated application also lives in this
 database. It has no owner in this project and must be left alone.
+
+`booknest` was created on 1 September 2026 as a copy of the older `CMS` database, so it
+carries the full CMS schema — `App*`, `Cms*` and `Movie*` — and 14 development user
+accounts. `CMS` itself is superseded; nothing new should be pointed at it.
+
+The API's connection string differs from the CMS's in one respect: `Pooling=True`. The
+CMS opens and disposes a connection per call and can afford not to pool, but an API under
+load pays a full TCP and authentication handshake on every request without it.
 
 `D:\NewCMS\CMSEngineV2\scripts\scripts.sql` is a stale 2024 snapshot and does not describe
 the deployed schema. Query the live database instead.
