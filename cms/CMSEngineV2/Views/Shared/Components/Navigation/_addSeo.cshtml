@@ -1,0 +1,37 @@
+﻿@model ModelEntities.AppPageSeoEntities.AppPageSeoInfo
+<div class="row hide">
+    <div class="input-field col s12">
+        <input asp-for="LinkGUID" class="validate hide">
+        <input asp-for="AppPageSeoGUID" class="validate hide">
+    </div>
+</div>
+
+<div class="row">
+    <div class="input-field col s12">
+        <input asp-for="Title" class="validate">
+        <label asp-for="Title">Title</label>
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+</div>
+<div class="row">
+    <div class="input-field col s12">
+        <textarea asp-for="MetaDescription" class="validate materialize-textarea"></textarea>
+        <label asp-for="MetaDescription">Meta Description</label>
+        <span asp-validation-for="MetaDescription" class="text-danger"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="input-field col s12">
+        <textarea asp-for="Metakeywords" class="validate materialize-textarea"></textarea>
+        <label asp-for="Metakeywords">Meta keywords</label>
+        <span asp-validation-for="Metakeywords" class="text-danger"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="input-field col s12">
+        <input asp-for="URLAlias" class="validate" placeholder="url-alias" required>
+        <label asp-for="URLAlias">URL Alias</label>
+        <span asp-validation-for="URLAlias" class="text-danger"></span>
+    </div>
+</div>

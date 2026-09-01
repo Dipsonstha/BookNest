@@ -1,0 +1,109 @@
+﻿@model ModelEntities.WebClientMenuInfo.HomePageSectionInfo
+@{
+    var sectionguid = Guid.Empty;
+    if (Model != null)
+    {
+        sectionguid = Model.SectionGUID;
+
+    }
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>Add Section</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="AddSection" asp-controller="WebsitePage" method="post" enctype="multipart/form-data">
+                        <div class="row" hidden>
+                            <div class="input-field col s6">
+                                <input asp-for="SectionGUID" value="@sectionguid">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+
+                                <input asp-for="SectionName" class="validate" required>
+                                <label asp-for="SectionName">Section Name</label>
+                                <span asp-validation-for="SectionName" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s6">
+                                <select asp-for="Category" class="takeValue">
+                                    <option value="">Select Category</option>
+                                    <option value="1">Body</option>
+                                    <option value="2">Banner</option>
+                                    <option value="3">System</option>
+                                </select>
+                                <label asp-for="Category">Category</label>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <h4>Description</h4>
+                            </div>
+                        </div>
+                        <div class="row">
+
+                            <div class="input-field col s12">
+                                <textarea asp-for="Description" class="validate" hidden> </textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a type="button" href="/websitepage/SectionList" class="waves-effect waves-light btn btn-red">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/ckeditor/ckeditor.js"></script>
+    <script src="/ckeditor/plugins/codesnippet/lib/highlight/highlight.pack.js"></script>
+    <script src="~/ckeditor/styles.js"></script>
+    <script>
+        $(document).ready(function () {
+            var lct = location.protocol + "//" + window.location.host;
+                    CKEDITOR.replace('Description', {
+            allowedContent: true,
+
+            // Prevent HTML entity encoding
+            entities: false,
+            basicEntities: false,
+
+            extraAllowedContent: {
+                'p': { styles: '*', attributes: '*', classes: '*' },
+                'h2': { styles: '*', attributes: '*', classes: '*' },
+                'h3': { styles: '*', attributes: '*', classes: '*' },
+                'h1': { styles: '*', attributes: '*', classes: '*' },
+                'form': { styles: '*', attributes: '*', classes: '*' },
+                'input': { styles: '*', attributes: '*', classes: '*' },
+                'textarea': { styles: '*', attributes: '*', classes: '*' },
+                'button': { styles: '*', attributes: '*', classes: '*' },
+                'iframe': { styles: '*', attributes: '*', classes: '*' },
+                'section': { styles: '*', attributes: '*', classes: '*' },
+                'footer': { styles: '*', attributes: '*', classes: '*' },
+                'select': { styles: '*', attributes: '*', classes: '*' },
+                'option': { styles: '*', attributes: '*', classes: '*' },
+                'span': { styles: '*', attributes: '*', classes: '*' },
+                'article': { styles: '*', attributes: '*', classes: '*' }
+            },
+
+            filebrowserBrowseUrl: lct + "/FileUpload/GetAllUploadedVideos",
+            filebrowserUploadUrl: lct + "/FileUpload/UploadVideo",
+            filebrowserImageBrowseUrl: lct + "/FileUpload/GetAllUploadedImages",
+            filebrowserImageUploadUrl: lct + "/FileUpload/UploadSiteImage"
+        });
+        });
+    </script>
+}
+

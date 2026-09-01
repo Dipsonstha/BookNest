@@ -26,6 +26,18 @@ appsettings.Production.json
 appsettings.Staging.json
 appsettings.Local.json
 
+# The CMS reads its connection string, encryption passphrase and reCAPTCHA secret
+# straight out of this file - it is machine configuration, never source. It was
+# ignored in the CMS's own repository and must stay ignored here.
+# cms/CMSEngineV2/appsettings.example.json documents the required keys.
+/cms/CMSEngineV2/appsettings.json
+/cms/CMSEngineV2/appsettings.Development.json
+/cms/CMSEngineV2/appsettings.Production.json
+
+# CMS runtime output
+/cms/CMSEngineV2/DbLogs/
+/cms/CMSEngineV2/logs/
+
 # ---- Local artefacts ----
 logs/
 *.log

@@ -1,0 +1,52 @@
+﻿@using DapperCrud.Components
+@using DapperCrud.Context;
+@model Pager
+@{
+    var query = ContextResolver.Context.Request.QueryString.Value;
+    Model.Api = Model.Api + "?Filter.DRow=";
+    if (string.IsNullOrEmpty(query))
+    {
+
+        query = string.Empty;
+    }
+    else
+    {
+
+        query = query.Replace("?Filter.DRow=" + (Model.CurrentPage), string.Empty);
+        query = query.Replace("?Filter.DRow=", string.Empty);
+        query = query.Replace("?","&");
+    }
+}
+<!-- pager -->
+@if (Model.EndPage > 1)
+{
+    <ul class="@Model.WrapperClass">
+        @if (Model.CurrentPage > 1)
+        {
+            <li class="@Model.FirstClass @Model.ItemClass">
+                <a class="@Model.LinkClass" href="@Model.Api@query">First</a>
+            </li>
+            <li class="@Model.PrevClass @Model.ItemClass">
+                <a href="@Model.Api@query@(Model.CurrentPage - 1)" class="@Model.LinkClass">Previous</a>
+            </li>
+        }
+
+        @for (var xpage = Model.StartPage; xpage <= Model.EndPage; xpage++)
+        {
+
+            <li class="@(((Model.CurrentPage==0 && xpage==1)  || xpage == Model.CurrentPage) ? Model.ActiveClass : string.Empty) @Model.ItemClass">
+                <a class="@Model.LinkClass" href="@Model.Api@xpage@query">@xpage</a>
+            </li>
+        }
+
+        @if (Model.CurrentPage < Model.TotalPages)
+        {
+            <li class="@Model.NextClass @Model.ItemClass">
+                <a class="@Model.LinkClass" href="@Model.Api@(Model.CurrentPage + 1)@query">Next</a>
+            </li>
+            <li class="@Model.LastClass @Model.ItemClass">
+                <a class="@Model.LinkClass" href="@Model.Api@Model.TotalPages@query">Last</a>
+            </li>
+        }
+    </ul>
+}

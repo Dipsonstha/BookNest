@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Abstract decorative panel">
+  <defs>
+    <linearGradient id="g0" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f5fbf"/>
+      <stop offset="100%" stop-color="#0f2e5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g0)"/>
+  <circle cx="160" cy="140" r="110" fill="#e07a1f" opacity="0.16"/>
+  <circle cx="620" cy="430" r="150" fill="#ffffff" opacity="0.10"/>
+  <rect x="80" y="330" width="240" height="240" rx="28"
+        fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"
+        transform="rotate(-12 200 450)"/>
+  <path d="M0 600 L800 420 L800 600 Z" fill="#ffffff" opacity="0.07"/>
+</svg>

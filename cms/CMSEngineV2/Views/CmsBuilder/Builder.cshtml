@@ -1,0 +1,219 @@
+﻿@model ModelEntities.CmsBuilder.BuilderViewModel
+@using LogicLayes.ContentSources
+@using LogicLayes.NodeCatalog
+@{
+    ViewData["Title"] = "Website Builder";
+    Layout = "_AdminLayout";
+    var branding = Model.Branding ?? new ModelEntities.SystemManageModel.SiteInfo();
+    string HC(string v, string fallback) => string.IsNullOrEmpty(v) ? fallback : v;
+
+    var nodeTypes = (IReadOnlyList<NodeTypeDefinition>)ViewBag.NodeTypes;
+    var sources = (IReadOnlyList<IContentSourceProvider>)ViewBag.ContentSources;
+
+    var jsonOptions = new System.Text.Json.JsonSerializerOptions
+    {
+        PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase
+    };
+    var documentJson = System.Text.Json.JsonSerializer.Serialize(Model.Document, jsonOptions);
+    var nodeTypesJson = System.Text.Json.JsonSerializer.Serialize(nodeTypes, jsonOptions);
+    var sourcesJson = System.Text.Json.JsonSerializer.Serialize(
+        sources.Select(s => new { sourceType = s.SourceType, displayName = s.DisplayName }), jsonOptions);
+}
+
+@section css {
+    <link rel="stylesheet" href="~/AdminSide/css/cms-builder.css" asp-append-version="true" />
+}
+
+<div class="cms-builder">
+    <div class="cms-builder-topbar">
+        <div class="cms-topbar-left">
+            <select id="pageSwitcher" class="cms-topbar-select">
+                @foreach (var p in Model.AllPages)
+                {
+                    if (p.PageID == Model.Page.PageID)
+                    {
+                        <option value="@p.PageID" selected>@p.Title</option>
+                    }
+                    else
+                    {
+                        <option value="@p.PageID">@p.Title</option>
+                    }
+                }
+            </select>
+            <a href="/cmsbuilder/pagelist" class="cms-topbar-btn" title="All pages"><i class="fa fa-th-list"></i></a>
+        </div>
+
+        <div class="cms-topbar-center">
+            <a href="javascript:void(0)" id="btnUndo" class="cms-topbar-btn" title="Undo (Ctrl+Z)"
+               onclick="CmsBuilderCanvas.undo()"><i class="fa fa-undo"></i></a>
+            <a href="javascript:void(0)" id="btnRedo" class="cms-topbar-btn" title="Redo (Ctrl+Shift+Z)"
+               onclick="CmsBuilderCanvas.redo()"><i class="fa fa-repeat"></i></a>
+            <span class="cms-topbar-sep"></span>
+            <button type="button" class="cms-topbar-btn cms-viewport-btn active" data-device="desktop" title="Desktop"><i class="fa fa-desktop"></i></button>
+            <button type="button" class="cms-topbar-btn cms-viewport-btn" data-device="tablet" title="Tablet"><i class="fa fa-tablet"></i></button>
+            <button type="button" class="cms-topbar-btn cms-viewport-btn" data-device="mobile" title="Mobile"><i class="fa fa-mobile"></i></button>
+        </div>
+
+        <div class="cms-topbar-right">
+            <span id="builderFlash" class="cms-flash"></span>
+            <span id="dirtyBadge" class="cms-dirty-badge">Unsaved</span>
+            <a href="javascript:void(0)" id="btnSave" class="cms-topbar-btn primary" title="Save (Ctrl+S)"
+               onclick="CmsBuilderCanvas.save()"><i class="fa fa-save"></i> Save</a>
+            <a href="/cmsbuilder/preview?pageid=@Model.Page.PageID" target="_blank" class="cms-topbar-btn" title="Preview">
+                <i class="fa fa-eye"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="cms-builder-body">
+        <div class="cms-builder-left">
+            <div class="cms-panel-header">
+                <span>Page structure</span>
+                <a href="javascript:void(0)" class="cms-panel-action" title="Add section"
+                   onclick="CmsBuilderCanvas.addSection()"><i class="fa fa-plus"></i></a>
+            </div>
+            <div id="nodeTree" class="cms-tree"></div>
+
+            <div class="cms-panel-header collapsible" onclick="document.getElementById('brandingPanel').classList.toggle('open')">
+                <span>Branding</span><i class="fa fa-chevron-down"></i>
+            </div>
+            <div id="brandingPanel" class="cms-branding-panel">
+                <form id="brandingForm" enctype="multipart/form-data">
+                    @* Preserve every field the settings record holds; the builder only edits
+                       the visual ones, and omitting the rest would blank them on save. *@
+                    <input type="hidden" name="AppId" value="@branding.AppId" />
+                    <input type="hidden" name="Email" value="@branding.Email" />
+                    <input type="hidden" name="PhoneNumber" value="@branding.PhoneNumber" />
+                    <input type="hidden" name="Location" value="@branding.Location" />
+                    <input type="hidden" name="City" value="@branding.City" />
+                    <input type="hidden" name="PostalCode" value="@branding.PostalCode" />
+                    <input type="hidden" name="Country" value="@branding.Country" />
+                    <input type="hidden" name="SignatureImage" value="@branding.SignatureImage" />
+                    <input type="hidden" name="UniversityLogo" value="@branding.UniversityLogo" />
+                    <input type="hidden" name="Facebook" value="@branding.Facebook" />
+                    <input type="hidden" name="Linkedin" value="@branding.Linkedin" />
+                    <input type="hidden" name="Youtube" value="@branding.Youtube" />
+                    <input type="hidden" name="Instagram" value="@branding.Instagram" />
+                    <input type="hidden" name="Twitter" value="@branding.Twitter" />
+                    <input type="hidden" name="Whatsapp" value="@branding.Whatsapp" />
+                    <input type="hidden" name="Viber" value="@branding.Viber" />
+                    <input type="hidden" name="GoogleAnalytics" value="@branding.GoogleAnalytics" />
+                    <input type="hidden" name="WebsiteName" value="@branding.WebsiteName" />
+                    <input type="hidden" name="Description" value="@branding.Description" />
+                    <input type="hidden" name="TikTok" value="@branding.TikTok" />
+                    <input type="hidden" name="NavColor" value="@branding.NavColor" />
+                    <input type="hidden" name="NavTitleColor" value="@branding.NavTitleColor" />
+                    <input type="hidden" name="SecondNavColor" value="@branding.SecondNavColor" />
+                    <input type="hidden" name="ButtonFontColor" value="@branding.ButtonFontColor" />
+                    <input type="hidden" name="IconColor" value="@branding.IconColor" />
+                    <input type="hidden" name="GoogleMap" value="@branding.GoogleMap" />
+                    <input type="hidden" name="GoogleApiKey" value="@branding.GoogleApiKey" />
+                    <input type="hidden" name="GooglePlaceId" value="@branding.GooglePlaceId" />
+                    <input type="hidden" name="PageId" value="@branding.PageId" />
+                    <input type="hidden" name="AccessToken" value="@branding.AccessToken" />
+                    <input type="hidden" name="Logo" value="@branding.Logo" />
+
+                    <div class="cms-field">
+                        <label>Logo</label>
+                        <input type="file" name="file" accept=".png,.jpg,.jpeg,.gif,.svg" class="cms-input" />
+                        @if (!string.IsNullOrEmpty(branding.Logo))
+                        {
+                            <div><img src="@branding.Logo" height="34" alt="Logo" /></div>
+                        }
+                    </div>
+                    <div class="cms-field-row">
+                        <div class="cms-field"><label>Heading</label><input type="color" name="HeadingColor" value="@HC(branding.HeadingColor, "#1a1a2e")" /></div>
+                        <div class="cms-field"><label>Button</label><input type="color" name="ButtonColor" value="@HC(branding.ButtonColor, "#1565c0")" /></div>
+                    </div>
+                    <div class="cms-field-row">
+                        <div class="cms-field"><label>Background</label><input type="color" name="BackgroundColor" value="@HC(branding.BackgroundColor, "#ffffff")" /></div>
+                        <div class="cms-field"><label>Text</label><input type="color" name="TitleColor" value="@HC(branding.TitleColor, "#1a1a2e")" /></div>
+                    </div>
+                    <div class="cms-field">
+                        <label>Heading font</label>
+                        <select name="HeadingFont" class="cms-input">
+                            @foreach (var font in new[] { "Poppins", "Roboto", "Open Sans", "Lato", "Montserrat", "Playfair Display", "Merriweather", "Arial" })
+                            {
+                                if (font == HC(branding.HeadingFont, "Poppins")) { <option value="@font" selected>@font</option> }
+                                else { <option value="@font">@font</option> }
+                            }
+                        </select>
+                    </div>
+                    <div class="cms-field">
+                        <label>Body font</label>
+                        <select name="BodyFont" class="cms-input">
+                            @foreach (var font in new[] { "Arial", "Roboto", "Open Sans", "Lato", "Poppins", "Montserrat", "Merriweather" })
+                            {
+                                if (font == HC(branding.BodyFont, "Arial")) { <option value="@font" selected>@font</option> }
+                                else { <option value="@font">@font</option> }
+                            }
+                        </select>
+                    </div>
+                    <button type="submit" class="cms-topbar-btn primary" style="width:100%;justify-content:center;">Save branding</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="cms-builder-middle">
+            <div class="cms-canvas-scroll">
+                <iframe id="builderPreview" title="Page canvas"
+                        src="/cmsbuilder/preview?pageid=@Model.Page.PageID&editable=true"></iframe>
+            </div>
+        </div>
+
+        <div class="cms-builder-right">
+            <div class="cms-panel-header"><span>Settings</span></div>
+            <div id="nodeSettings" class="cms-settings"></div>
+        </div>
+    </div>
+</div>
+
+<div id="nodePalette" class="cms-palette-overlay" onclick="if(event.target===this)CmsBuilderCanvas.closePalette()">
+    <div class="cms-palette">
+        <div class="cms-panel-header">
+            <span>Add component</span>
+            <a href="javascript:void(0)" class="cms-panel-action" onclick="CmsBuilderCanvas.closePalette()"><i class="fa fa-times"></i></a>
+        </div>
+        <div id="nodePaletteBody" class="cms-palette-body"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script src="~/AdminSide/js/cms-builder-canvas.js" asp-append-version="true"></script>
+    <script type="application/json" id="builderDocument">@Html.Raw(documentJson)</script>
+    <script type="application/json" id="builderNodeTypes">@Html.Raw(nodeTypesJson)</script>
+    <script type="application/json" id="builderSources">@Html.Raw(sourcesJson)</script>
+    <script>
+        $(document).ready(function () {
+            function readJson(id) {
+                var el = document.getElementById(id);
+                try { return JSON.parse(el.textContent || 'null'); } catch (e) { return null; }
+            }
+
+            CmsBuilderCanvas.init({
+                pageId: '@Model.Page.PageID',
+                document: readJson('builderDocument'),
+                nodeTypes: readJson('builderNodeTypes') || [],
+                contentSources: readJson('builderSources') || []
+            });
+
+            $('#pageSwitcher').on('change', function () {
+                window.location.href = '/cmsbuilder/builder?pageid=' + $(this).val();
+            });
+
+            $('#brandingForm').on('submit', function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: '/admin/updatesiteinfo',
+                    method: 'POST',
+                    data: new FormData(this),
+                    processData: false,
+                    contentType: false,
+                    success: function () { document.getElementById('builderPreview').contentWindow.location.reload(); },
+                    error: function () { alert('Failed to save branding.'); }
+                });
+            });
+        });
+    </script>
+}

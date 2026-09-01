@@ -1,0 +1,52 @@
+﻿@model ModelEntities.SystemManageModel.Smtp
+<div class="row">
+    <div class="col s12">
+        <div class="tab-inn">
+            <form id="smsform" method="post" action="/appsettings/UpdateSms">
+                <div class="form-group row">
+                    <div class="col s12">
+                        <b asp-for="SmtpServerAddress" class="col label_wrapper col-form-label">Smtp Server Address</b>
+                        <span class="form-control-plaintext">@Model.SmtpServerAddress</span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col s12">
+                        <b asp-for="Token" class="col label_wrapper col-form-label">Smtp Port</b>
+                        <span class="form-control-plaintext">@Model.SmtpPort</span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col s12">
+                        <b asp-for="Email" class="col label_wrapper col-form-label">Email</b>
+                        <span class="form-control-plaintext">@Model.Email</span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col s12">
+                        <b class="col label_wrapper col-form-label">Password</b>
+                        <span class="form-control-plaintext">@(new String('*', Model.Password.Length))</span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group row">
+                        <div class="col s12">
+                            <b asp-for="Name" class="col label_wrapper col-form-label">Name</b>
+                            <span class="form-control-plaintext">@Model.Name</span>
+                        </div>
+                    </div>
+                    <div class="col s12">
+                        <b asp-for="Email" class="col label_wrapper col-form-label">CC Email</b>
+                        <span class="form-control-plaintext">@Model.CCEmail</span>
+                    </div>
+                </div>
+                
+                <div class="form-group row">
+                    <div class="col s12">
+                        <b asp-for="Email" class="col label_wrapper col-form-label">CC Name</b>
+                        <span class="form-control-plaintext">@Model.CCName</span>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

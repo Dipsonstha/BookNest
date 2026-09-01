@@ -1,0 +1,85 @@
+﻿@using ModelEntities.SystemManageModel
+@model PermissionGroupInfo
+@{
+    ViewData["Title"] = "Permission Group";
+    string check = string.Empty;
+    bool isfirst = true;
+    string controllername = string.Empty;
+    int permissionid = 0;
+    if (Model != null)
+    {
+        permissionid = Model.PermissionID;
+    }
+}
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    @if (Model != null)
+                    {
+                        <form action="/permission/updategroup" method="post">
+                            <div class="row">
+                                <input class="hide" asp-for="PermissionID" value="@permissionid" />
+                                <div class="col s12 input-field">
+                                    <input class="validate" asp-for="PermissionName" />
+                                    <label asp-for="PermissionName" required>Permission Name</label>
+                                </div>
+                            </div>
+                            @{
+                                string div = @"<div class=""row""> <div class=""col s12"">";
+                            }
+                            @foreach (var item in Model.ListRoleManageModel)
+                            {
+                                check = string.Empty;
+                                if (controllername != item.ControllerName)
+                                {
+                                    if (!isfirst)
+                                    {
+                                        string end = "</div></div>";
+                                        @Html.Raw(end + div);
+                                    }
+                                    else
+                                    {
+                                        isfirst = false;
+                                        @Html.Raw(div);
+                                    }
+                                }
+                                if (Model != null && Model.UrlIDs != null && Model.UrlIDs.Where(x => x == item.ACLKeyID).Any())
+                                {
+                                    check = "checked";
+                                }
+                                if (controllername != item.ControllerName)
+                                {
+                                    <h4>@item.ControllerName <br /></h4>
+                                    controllername = item.ControllerName;
+                                }
+                                <div class="col s4 input-label-radio">
+                                    <input type="checkbox" name="urlids" id="checkbox-@item.ACLKeyID" value="@item.ACLKeyID" data-id="@item.ACLKeyID" @check class="fieldinerested filled-in" />
+                                    <label for="checkbox-@item.ACLKeyID">@item.DisplayName</label>
+                                </div>
+                            }
+                            <div class="row">
+                                <div class="input-field btn_safe_cnc col s12">
+                                    <button type="submit" class="btn btn-success">Save</button>
+                                    <a href="/permission/grouplist" class="btn btn-danger">Cancel</a>
+                                </div>
+                            </div>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="row">
+                            <div class="col s12">
+                               No Data
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

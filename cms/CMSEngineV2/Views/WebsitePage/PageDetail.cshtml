@@ -1,0 +1,271 @@
+﻿@model ModelEntities.WebClientMenuInfo.ClientPageSummary
+@{
+    ViewData["Title"] = "Create Page";
+    //TravelBoss.Models.AppMenuSummary DDD = ViewBag.MenuList;
+}
+
+@section css{
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap/dist/css/bootstrap-grid.min.css" rel="stylesheet" />
+    <style>
+        .menuclick{
+            text-decoration:none;
+        }
+
+        .collapsible_menu li a{
+            text-decoration: none;
+        } 
+    </style>
+
+}
+<div class="dragable_section">
+    <div class="inner_dragable_section">
+        <div class="row">
+            <div class="col-md-9">
+                <div class="mdl_card_left">
+                    <div class="mdl-card__title">
+                        <h2 class="mdl-card__title-text">@ViewData["Title"]</h2>
+                    </div>
+                    <div class="mdl-cell mdl-cell--12-col">
+                        <select id="selected" class="mdl-textfield__input" asp-items="@ViewBag.DropDownData">
+                            @*@foreach (var item in DDD.lstnavmenu)
+                                {
+                                    <option value="@item.MenuID">@item.MenuName</option>
+                                }*@
+
+                        </select>
+                    </div>
+
+                    <div class="boarder-color-light-blue drag-height DragDrop">
+                        <div class="span4 Page">
+                            <ol class='simple_with_drop vertical' id="Dropped">
+                                @if (Model != null && Model.Sections != null)
+                                {
+                                    @foreach (var item in Model.Sections)
+                                    {
+                                        <li id="trash" class="">
+                                            <i class="fa fa-arrows-alt "></i>
+                                            <div class="sectionid" data-sectionid="@item.SectionGUID" hidden></div>
+                                            <span class="sectionname" data-name="@item.SectionName">@item.SectionName</span>
+                                            <div class="description" hidden>@item.Description</div>
+                                            <i class="fa fa-trash delete float-right"></i>
+                                        </li>
+                                    }
+                                }
+
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="mdl-card__supporting-text">
+                        <ul class="mdl-list pull-left">
+                            <li class="mdl-list__item">
+                                <button id="saveButton01" class="btn btn-primary">
+                                    save
+                                </button>
+                            </li>
+
+                        </ul>
+                        <ul class="mdl-list pull-left">
+                            <li class="mdl-list__item">
+                                <a href="/websitepage/sectionlist" type="button" class="btn mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect btn-danger">Cancel</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 float-right">
+                <div class="right_drag_list_wrapper">
+                    <div class="search-keyword rfr">
+                        <input class="inputdata rounded" type="text" id="searchEvent" placeholder="Search here..." />
+                    </div>
+                    <div class="mdl-card mdl-shadow--2dp panel-group wrap" id="accordion" role="tablist" aria-multiselectable="true">
+
+                        <div class="pannel-heading mdl-card__title mainclickdiv" role="tab" id="headingOne_panel_one">
+
+                            <div role="button" data-toggle="collapse" href="#panel_one" aria-expanded="false" aria-controls="panel_one" data-parent="#accordion">
+
+                                <i class="more-less fa fa-plus"></i> Sections
+
+                            </div>
+
+                        </div>
+                        <div id="panel_one" class="collapse hide list headingOne_panel_one" aria-labelledby="headingOne_panel_one" role="tabpanel">
+                            <ol class='simple_with_no_drop vertical'>
+                                @if (Model != null && Model.Homelist != null)
+                                {
+                                    @foreach (var items in Model.Homelist)
+                                    {
+
+                                        <li id="dropcheck_@items.SectionGUID" data-content="@items.CategoryName" class="">
+                                            <i class="fa fa-arrows-alt "></i>
+                                            <div class="sectionid" data-sectionid="@items.SectionGUID" hidden></div>
+                                            <span class="sectionname" data-name="@items.SectionName">@items.SectionName</span>
+                                            <div class="description" hidden>@items.Description</div>
+
+                                            <i class="fa fa-trash delete float-right"></i>
+                                        </li>
+                                    }
+                                }
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/AdminSide/js/jquery-sortable.js"></script>
+    <script src="~/AdminSide/js/dragdrop.js"></script>
+    <script>
+        var pdivid;
+        $('.mainclickdiv').click(function () {
+            var divid = $(this).attr('id');
+            var getidfromcls = $("." + divid).attr("id");
+            console.log(getidfromcls);
+            $(".collapse").removeClass('show');
+            if (pdivid != divid) {
+                pdivid = divid;
+                $("." + divid).addClass('show');
+            } else {
+                pdivid = "";
+            }
+        });
+    </script>
+    <script>
+        var ids = [];
+        var names = [];
+        var vals = [];
+        var Description = [];
+        var menuid;
+        function checkDuplicate() {
+            var allgood = true;
+            for (var i = 0; i <= ids.length; i++) {
+                for (var j = i; j <= ids.length; j++) {
+
+                    if (i != j && ids[i] == ids[j]) {
+                        allgood = false;
+                        $('ol.simple_with_drop li#dropcheck_' + ids[i]).css({ "background-color": "#46800045" });
+                        alert("This Section is Already Exists!!!");
+                    }
+                }
+            }
+            return allgood;
+        }
+        function postData01() {
+            var homepage = {
+                MenuID: menuid,
+                SectionID: ids,
+                SectionName: names,
+                Descriptions: Description
+            }
+            $.ajax({
+                type: "POST",
+                url: "/websitepage/pagedetail",
+                datatype: "json",
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(homepage),
+                beforeSend: function () {
+                    $("#site_Loader").removeClass("hide");
+                },
+                success: function (result) {
+                    var msg = $.parseHTML(`<div class="alert-success" style="text-align:center; font-size:17px;"><span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span><strong>Page Update Successfully.</strong></div>`);
+                    $("#mastermsg").append(msg);
+                    setTimeout(function () { $("#mastermsg").empty(); }, 5000);
+                    //console.log('Data received:');
+                    //console.log(result);
+                    $("#site_Loader").addClass("hide");
+                }
+
+            })
+        }
+        $(document).on("click", "#saveButton01", function () {
+            ids = [];
+            names = [];
+            vals = [];
+            menuid = $('#selected').val();
+            if (menuid === "00000000-0000-0000-0000-000000000000") {
+                var msg = $.parseHTML('<div class="alert btn-danger alert-dismissible text-center" role="alert"><strong>Please Select Page</strong></div>');
+                $("#mastermsg").append(msg);
+                setTimeout(function () { $("#mastermsg").empty(); }, 1000);
+                return;
+            }
+            $.each($('ol.simple_with_drop div.description'), function (ind) {
+                $(this).attr('id', 'content-' + parseInt(ind + 1));
+
+            });
+            $.each($('ol.simple_with_drop div.sectionid'), function () {
+                ids.push($(this).attr('data-sectionid'));
+            });
+            $.each($('ol.simple_with_drop span.sectionname'), function () {
+                names.push($(this).attr('data-name'));
+            });
+            $.each($('ol.simple_with_drop div.description'), function () {
+                var Desc = $.parseHTML($(this).html());
+                for (var i = 0, n = Desc.length; i < n; i++) {
+                    vals.push(Desc[i].nodeValue);
+                }
+                Description = vals;
+            });
+            if (checkDuplicate()) {
+                postData01();
+            }
+        });
+
+
+
+    </script>
+    <script>
+        $("select").change(function () {
+            var MenuID = $('#selected').val();
+
+            $.ajax({
+                type: "GET",
+                url: "/websitepage/pagedetail",
+                datatype: "json",
+                contentType: "application/json; charset=utf-8",
+                data: { MenuID: MenuID },
+                beforeSend: function () {
+                    $("#site_Loader").removeClass("hide");
+                },
+                success: function (data) {
+                    var $data = $(data);
+
+                    if ($.trim($data.find("ol.simple_with_drop").html()) == '') {
+
+                        $("ol.simple_with_drop li").remove()
+
+                    } else {
+                        $("ol.simple_with_drop li").remove()
+                        $('ol.simple_with_drop').append($data.find("ol.simple_with_drop").html())
+                    }
+                    $('.mdl-list__item a#preview').attr('href', '/preview/' + $data.find(".mdl-list__item a#preview").attr('href'));
+                    $("#site_Loader").removeClass("hide");
+
+                }
+
+            })
+
+        });
+        $(".inputdata").keyup(function () {
+            var inputvalue;
+            var target;
+            $("div.collapse").removeClass("show");
+            $("li").css("backgroundColor", "");
+            inputvalue = $.trim($("input.inputdata").val().toLowerCase());
+            $(".collapse.list span").each(function () {
+
+                if (($(this).attr("data-name").toLowerCase()) == inputvalue) {
+                    target = $($(this.parentElement)).attr("data-content")
+
+                    $("div#" + target + ".collapse").addClass("show");
+                    $(this.parentElement).css("backgroundColor", "#46800045");
+
+                }
+            });
+        });
+    </script>
+}

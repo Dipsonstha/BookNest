@@ -1,0 +1,137 @@
+﻿@model ModelEntities.BannerInfos.BannerMakeInfo
+@{
+    ViewData["Title"] = "Create Banner";
+    Guid bannerid;
+    string hideresponsive = "";
+    if (Model != null && Model.BannerID == Guid.Empty)
+    {
+        bannerid = Guid.NewGuid();
+    }
+    else
+    {
+        bannerid = Model.BannerID;
+    }
+}
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <form>
+                        <div class="row">
+
+                            <div class="input-field col s4 mt-5">
+                                <input asp-for="BannerID" value="@bannerid" hidden />
+                                <input asp-for="LinkGUID" hidden />
+
+                                @if (!Model.IsSystem)
+                                {
+                                    <input class="validate BannerName" required type="text" asp-for="BannerName">
+                                    <label asp-for="BannerName"></label>
+
+
+                                    <span class="text-danger field-validation-valid" data-valmsg-for="PackageName" data-valmsg-replace="true"></span>
+                                }
+                                else
+                                {
+                                    <input class="validate BannerName" required type="text" asp-for="BannerName" readonly>
+                                    <label asp-for="BannerName"></label>
+                                    <span class="text-danger field-validation-valid" data-valmsg-for="PackageName" data-valmsg-replace="true"></span>
+                                }
+                            </div>
+
+
+                        </div>
+
+                        <div class="row">
+                            <div class="row upload_section">
+                                <div class=" input-field col s12 ">
+                                    <h4>@Model.RecommendSize</h4>
+                                    <div class="btn btn-upload file-field">
+                                        <strong><span class="lnr lnr-file-add"></span>Upload</strong>
+                                        <input type="file" name="file" id="filename" data-imgid="documentheaderlogo"
+                                               accept=".png, .jpg, .jpeg, .gif" class="btn tooltipped"
+                                               data-position="bottom" data-tooltip="Upload multiple pictures" multiple>
+                                    </div>
+
+                                    <div class="file-path-wrapper hide">
+                                        <input asp-for="BannerName" id="removedocumentheader" class="file-path validate" type="text">
+                                    </div>
+                                    @*<div class="col s12">
+                                            <p><u>Note:Do not use the Comma in<b> Title,link and description.</b></u></p>
+                                        </div>*@
+                                    <div id="content">
+
+                                        @if (Model != null && Model.BannerImageDetailsList != null && Model.BannerImageDetailsList.Count() != 0)
+                                        {
+                                            @for (int i = 0; i < Model.BannerImageDetailsList.Count(); i++)
+                                            {
+
+                                                <div class="row">
+                                                    <div class="col s6">
+                                                        <div class="input-field container">
+                                                            <h2>Desktop Banner</h2>
+                                                            <a href="@Model.BannerImageDetailsList[i].Images" data-lightbox="LogoPathForDocumentHeader" class="img-a-div">
+                                                                <img src="@Model.BannerImageDetailsList[i].Images" height="100" class="img-a-div upimage" />
+                                                            </a>
+                                                            <button type="button" class="img-remove-banner cross-button" data-remove="removedocumentheader">&times;</button>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col s6">
+                                                        @{
+                                                            hideresponsive = string.Empty;
+                                                        }
+                                                        @if (string.IsNullOrEmpty(Model.BannerImageDetailsList[i].ResponsiveImage))
+                                                        {
+                                                            hideresponsive = "hide";
+                                                        }
+                                                        
+                                                        <div class="btn btn-upload file-field" style="max-width:220px; width:200px;">
+                                                            <strong><span class="lnr lnr-file-add"></span>Upload Responsive Image</strong>
+                                                            <input type="file" name="file" id="fileresponsive_@i" data-imgid="responsiveimage"
+                                                           accept=".png, .jpg, .jpeg, .gif" class="btn tooltipped fileresponsive"
+                                                           data-position="bottom" data-tooltip="Upload multiple pictures">
+                                                        </div>
+
+                                                        <div class="input-field container">
+                                                            <h2>Mobile Banner</h2>
+                                                           
+                                                            <a href="@Model.BannerImageDetailsList[i].ResponsiveImage" id="responsive_fileresponsive_@i" data-lightbox="LogoPathForDocumentHeader" class="img-a-div @hideresponsive">
+                                                                <img src="@Model.BannerImageDetailsList[i].ResponsiveImage" height="100" class="img-a-div responsiveimg" />
+                                                            </a>
+                                                            <button type="button" class="img-remove-responsive-banner cross-button @hideresponsive" data-remove="removedocumentheader">&times;</button>
+                                                        </div>
+                                                    </div>
+                                                    <input class="title" type="text" placeholder="Title" value="@Model.BannerImageDetailsList[i].Titles" />
+                                                    <input class="description" type="text" placeholder="Description" value="@Model.BannerImageDetailsList[i].Descriptions" />
+                                                    <input class="link" type="text" placeholder="link" value="@Model.BannerImageDetailsList[i].Links" />
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="button" id="submitButton" class="btn btn-success">Save</button>
+                                <a type="button" href="/websitepage/bannerlist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/AdminSide/js/make-banner.js"></script>
+}
+

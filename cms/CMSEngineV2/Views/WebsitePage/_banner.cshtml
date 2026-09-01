@@ -1,0 +1,32 @@
+﻿@model ModelEntities.BannerInfos.BannerMakeInfo
+@{
+    int i = 0;
+    string ac = "active";
+    string img = string.Empty;
+    string responsiveimage = string.Empty;
+    string[] animation = new string[3] { "one", "two", "three" };
+}
+
+@{
+    for (int j = 0; j < Model.BannerImageDetailsList.Count; j++)
+    {
+        {
+            img = Model.BannerImageDetailsList[j].Images.Replace("\\", "//").Replace("//", "/");
+            responsiveimage = img;
+            if (!string.IsNullOrEmpty(Model.BannerImageDetailsList[j].ResponsiveImage))
+            {
+                responsiveimage = Model.BannerImageDetailsList[j].ResponsiveImage.Replace("\\", "//").Replace("//", "/");
+            }
+        }
+        <section class="hero" style="background:linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(/website/assets/img/herosection.png) no-repeat center center / cover;">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>@Model.BannerImageDetailsList[j].Titles</h1>
+                    <p>@Model.BannerImageDetailsList[j].Descriptions</p>
+                    <a href="@Model.BannerImageDetailsList[j].Links" class="btn">Explore Courses</a>
+                </div>
+            </div>
+        </section>
+    }
+}
+

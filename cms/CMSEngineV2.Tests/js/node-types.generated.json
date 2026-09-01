@@ -1,0 +1,4054 @@
+[
+  {
+    "type": "Section",
+    "label": "Section",
+    "icon": "fa-window-maximize",
+    "category": "Layout",
+    "isContainer": true,
+    "allowedChildTypes": [
+      "Container",
+      "Row",
+      "Grid",
+      "Nav"
+    ],
+    "supportsDataBinding": false,
+    "props": [],
+    "styleProps": [
+      {
+        "key": "align",
+        "name": "align",
+        "label": "Alignment",
+        "group": "Layout",
+        "editor": "align",
+        "options": [
+          "left",
+          "center",
+          "right"
+        ],
+        "placeholder": null,
+        "hint": "Aligns text and, in a column or container, its contents.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "width",
+        "name": "width",
+        "label": "Width",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "contained",
+          "full"
+        ],
+        "placeholder": null,
+        "hint": "Contained keeps the page measure; full runs edge to edge.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "maxWidth",
+        "name": "maxWidth",
+        "label": "Max width",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 720px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "minHeight",
+        "name": "minHeight",
+        "label": "Min height",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 80vh",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontFamily",
+        "name": "fontFamily",
+        "label": "Font",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "heading",
+          "body"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "color",
+        "name": "color",
+        "label": "Text colour",
+        "group": "Typography",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "background",
+        "name": "background",
+        "label": "Background",
+        "group": "Background",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundImage",
+        "name": "backgroundImage",
+        "label": "Background image",
+        "group": "Background",
+        "editor": "image",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundSize",
+        "name": "backgroundSize",
+        "label": "Image size",
+        "group": "Background",
+        "editor": "select",
+        "options": [
+          "",
+          "cover",
+          "contain",
+          "auto"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundPosition",
+        "name": "backgroundPosition",
+        "label": "Image position",
+        "group": "Background",
+        "editor": "select",
+        "options": [
+          "",
+          "center",
+          "top",
+          "bottom",
+          "left",
+          "right",
+          "top left",
+          "top right",
+          "bottom left",
+          "bottom right"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "overlay",
+        "name": "overlay",
+        "label": "Overlay",
+        "group": "Background",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": "Painted over the background image, under the content.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "overlayOpacity",
+        "name": "overlayOpacity",
+        "label": "Overlay opacity",
+        "group": "Background",
+        "editor": "text",
+        "options": null,
+        "placeholder": "0.5",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderWidth",
+        "name": "borderWidth",
+        "label": "Border width",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 1px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderStyle",
+        "name": "borderStyle",
+        "label": "Border style",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "solid",
+          "dashed",
+          "dotted",
+          "none"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderColor",
+        "name": "borderColor",
+        "label": "Border colour",
+        "group": "Style",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "radius",
+        "name": "radius",
+        "label": "Corner radius",
+        "group": "Style",
+        "editor": "radius",
+        "options": [
+          "",
+          "none",
+          "small",
+          "medium",
+          "large",
+          "pill"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "shadow",
+        "name": "shadow",
+        "label": "Shadow",
+        "group": "Style",
+        "editor": "shadow",
+        "options": [
+          "",
+          "none",
+          "soft",
+          "medium",
+          "strong"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "position",
+        "name": "position",
+        "label": "Position",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "relative",
+          "sticky",
+          "absolute"
+        ],
+        "placeholder": null,
+        "hint": "Sticky needs an offset below.",
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "top",
+        "name": "top",
+        "label": "Offset top",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 0",
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  },
+  {
+    "type": "Container",
+    "label": "Container",
+    "icon": "fa-square-o",
+    "category": "Layout",
+    "isContainer": true,
+    "allowedChildTypes": null,
+    "supportsDataBinding": false,
+    "props": [],
+    "styleProps": [
+      {
+        "key": "align",
+        "name": "align",
+        "label": "Alignment",
+        "group": "Layout",
+        "editor": "align",
+        "options": [
+          "left",
+          "center",
+          "right"
+        ],
+        "placeholder": null,
+        "hint": "Aligns text and, in a column or container, its contents.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "width",
+        "name": "width",
+        "label": "Width",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "contained",
+          "full"
+        ],
+        "placeholder": null,
+        "hint": "Contained keeps the page measure; full runs edge to edge.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "maxWidth",
+        "name": "maxWidth",
+        "label": "Max width",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 720px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "minHeight",
+        "name": "minHeight",
+        "label": "Min height",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 80vh",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "direction",
+        "name": "direction",
+        "label": "Direction",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "row",
+          "column",
+          "rowReverse",
+          "columnReverse"
+        ],
+        "placeholder": null,
+        "hint": "Row-reverse is how an image/text split swaps sides.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "justify",
+        "name": "justify",
+        "label": "Distribute",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "start",
+          "center",
+          "end",
+          "between",
+          "around"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "alignItems",
+        "name": "alignItems",
+        "label": "Vertical alignment",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "start",
+          "center",
+          "end",
+          "stretch"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "gap",
+        "name": "gap",
+        "label": "Gap",
+        "group": "Spacing",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 24px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontFamily",
+        "name": "fontFamily",
+        "label": "Font",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "heading",
+          "body"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "color",
+        "name": "color",
+        "label": "Text colour",
+        "group": "Typography",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "background",
+        "name": "background",
+        "label": "Background",
+        "group": "Background",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundImage",
+        "name": "backgroundImage",
+        "label": "Background image",
+        "group": "Background",
+        "editor": "image",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundSize",
+        "name": "backgroundSize",
+        "label": "Image size",
+        "group": "Background",
+        "editor": "select",
+        "options": [
+          "",
+          "cover",
+          "contain",
+          "auto"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundPosition",
+        "name": "backgroundPosition",
+        "label": "Image position",
+        "group": "Background",
+        "editor": "select",
+        "options": [
+          "",
+          "center",
+          "top",
+          "bottom",
+          "left",
+          "right",
+          "top left",
+          "top right",
+          "bottom left",
+          "bottom right"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderWidth",
+        "name": "borderWidth",
+        "label": "Border width",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 1px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderStyle",
+        "name": "borderStyle",
+        "label": "Border style",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "solid",
+          "dashed",
+          "dotted",
+          "none"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderColor",
+        "name": "borderColor",
+        "label": "Border colour",
+        "group": "Style",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "radius",
+        "name": "radius",
+        "label": "Corner radius",
+        "group": "Style",
+        "editor": "radius",
+        "options": [
+          "",
+          "none",
+          "small",
+          "medium",
+          "large",
+          "pill"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "shadow",
+        "name": "shadow",
+        "label": "Shadow",
+        "group": "Style",
+        "editor": "shadow",
+        "options": [
+          "",
+          "none",
+          "soft",
+          "medium",
+          "strong"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "height",
+        "name": "height",
+        "label": "Height",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 32px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "position",
+        "name": "position",
+        "label": "Position",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "relative",
+          "sticky",
+          "absolute"
+        ],
+        "placeholder": null,
+        "hint": "Sticky needs an offset below.",
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "top",
+        "name": "top",
+        "label": "Offset top",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 0",
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  },
+  {
+    "type": "Row",
+    "label": "Columns",
+    "icon": "fa-columns",
+    "category": "Layout",
+    "isContainer": true,
+    "allowedChildTypes": [
+      "Column"
+    ],
+    "supportsDataBinding": true,
+    "props": [],
+    "styleProps": [
+      {
+        "key": "minHeight",
+        "name": "minHeight",
+        "label": "Min height",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 80vh",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "columns",
+        "name": "columns",
+        "label": "Columns",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "3",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "columnTemplate",
+        "name": "columnTemplate",
+        "label": "Custom column widths",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 2fr 1fr",
+        "hint": "Overrides the column count. Any CSS grid track list.",
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "justify",
+        "name": "justify",
+        "label": "Distribute",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "start",
+          "center",
+          "end",
+          "between",
+          "around"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "alignItems",
+        "name": "alignItems",
+        "label": "Vertical alignment",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "start",
+          "center",
+          "end",
+          "stretch"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "gap",
+        "name": "gap",
+        "label": "Gap",
+        "group": "Spacing",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 24px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "color",
+        "name": "color",
+        "label": "Text colour",
+        "group": "Typography",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "background",
+        "name": "background",
+        "label": "Background",
+        "group": "Background",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundImage",
+        "name": "backgroundImage",
+        "label": "Background image",
+        "group": "Background",
+        "editor": "image",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundSize",
+        "name": "backgroundSize",
+        "label": "Image size",
+        "group": "Background",
+        "editor": "select",
+        "options": [
+          "",
+          "cover",
+          "contain",
+          "auto"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundPosition",
+        "name": "backgroundPosition",
+        "label": "Image position",
+        "group": "Background",
+        "editor": "select",
+        "options": [
+          "",
+          "center",
+          "top",
+          "bottom",
+          "left",
+          "right",
+          "top left",
+          "top right",
+          "bottom left",
+          "bottom right"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderWidth",
+        "name": "borderWidth",
+        "label": "Border width",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 1px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderStyle",
+        "name": "borderStyle",
+        "label": "Border style",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "solid",
+          "dashed",
+          "dotted",
+          "none"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderColor",
+        "name": "borderColor",
+        "label": "Border colour",
+        "group": "Style",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "radius",
+        "name": "radius",
+        "label": "Corner radius",
+        "group": "Style",
+        "editor": "radius",
+        "options": [
+          "",
+          "none",
+          "small",
+          "medium",
+          "large",
+          "pill"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "shadow",
+        "name": "shadow",
+        "label": "Shadow",
+        "group": "Style",
+        "editor": "shadow",
+        "options": [
+          "",
+          "none",
+          "soft",
+          "medium",
+          "strong"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "position",
+        "name": "position",
+        "label": "Position",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "relative",
+          "sticky",
+          "absolute"
+        ],
+        "placeholder": null,
+        "hint": "Sticky needs an offset below.",
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "top",
+        "name": "top",
+        "label": "Offset top",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 0",
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  },
+  {
+    "type": "Column",
+    "label": "Column",
+    "icon": "fa-square-o",
+    "category": "Layout",
+    "isContainer": true,
+    "allowedChildTypes": null,
+    "supportsDataBinding": false,
+    "props": [],
+    "styleProps": [
+      {
+        "key": "align",
+        "name": "align",
+        "label": "Alignment",
+        "group": "Layout",
+        "editor": "align",
+        "options": [
+          "left",
+          "center",
+          "right"
+        ],
+        "placeholder": null,
+        "hint": "Aligns text and, in a column or container, its contents.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "maxWidth",
+        "name": "maxWidth",
+        "label": "Max width",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 720px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "minHeight",
+        "name": "minHeight",
+        "label": "Min height",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 80vh",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "direction",
+        "name": "direction",
+        "label": "Direction",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "row",
+          "column",
+          "rowReverse",
+          "columnReverse"
+        ],
+        "placeholder": null,
+        "hint": "Row-reverse is how an image/text split swaps sides.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "justify",
+        "name": "justify",
+        "label": "Distribute",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "start",
+          "center",
+          "end",
+          "between",
+          "around"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "alignItems",
+        "name": "alignItems",
+        "label": "Vertical alignment",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "start",
+          "center",
+          "end",
+          "stretch"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "gap",
+        "name": "gap",
+        "label": "Gap",
+        "group": "Spacing",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 24px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontFamily",
+        "name": "fontFamily",
+        "label": "Font",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "heading",
+          "body"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "color",
+        "name": "color",
+        "label": "Text colour",
+        "group": "Typography",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "background",
+        "name": "background",
+        "label": "Background",
+        "group": "Background",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundImage",
+        "name": "backgroundImage",
+        "label": "Background image",
+        "group": "Background",
+        "editor": "image",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundSize",
+        "name": "backgroundSize",
+        "label": "Image size",
+        "group": "Background",
+        "editor": "select",
+        "options": [
+          "",
+          "cover",
+          "contain",
+          "auto"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundPosition",
+        "name": "backgroundPosition",
+        "label": "Image position",
+        "group": "Background",
+        "editor": "select",
+        "options": [
+          "",
+          "center",
+          "top",
+          "bottom",
+          "left",
+          "right",
+          "top left",
+          "top right",
+          "bottom left",
+          "bottom right"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderWidth",
+        "name": "borderWidth",
+        "label": "Border width",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 1px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderStyle",
+        "name": "borderStyle",
+        "label": "Border style",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "solid",
+          "dashed",
+          "dotted",
+          "none"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderColor",
+        "name": "borderColor",
+        "label": "Border colour",
+        "group": "Style",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "radius",
+        "name": "radius",
+        "label": "Corner radius",
+        "group": "Style",
+        "editor": "radius",
+        "options": [
+          "",
+          "none",
+          "small",
+          "medium",
+          "large",
+          "pill"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "shadow",
+        "name": "shadow",
+        "label": "Shadow",
+        "group": "Style",
+        "editor": "shadow",
+        "options": [
+          "",
+          "none",
+          "soft",
+          "medium",
+          "strong"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "height",
+        "name": "height",
+        "label": "Height",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 32px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "position",
+        "name": "position",
+        "label": "Position",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "relative",
+          "sticky",
+          "absolute"
+        ],
+        "placeholder": null,
+        "hint": "Sticky needs an offset below.",
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "top",
+        "name": "top",
+        "label": "Offset top",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 0",
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  },
+  {
+    "type": "Grid",
+    "label": "Grid",
+    "icon": "fa-th",
+    "category": "Layout",
+    "isContainer": true,
+    "allowedChildTypes": [
+      "Card",
+      "Column",
+      "Container"
+    ],
+    "supportsDataBinding": true,
+    "props": [],
+    "styleProps": [
+      {
+        "key": "align",
+        "name": "align",
+        "label": "Alignment",
+        "group": "Layout",
+        "editor": "align",
+        "options": [
+          "left",
+          "center",
+          "right"
+        ],
+        "placeholder": null,
+        "hint": "Aligns text and, in a column or container, its contents.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "minHeight",
+        "name": "minHeight",
+        "label": "Min height",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 80vh",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "columns",
+        "name": "columns",
+        "label": "Columns",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "3",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "minItemWidth",
+        "name": "minItemWidth",
+        "label": "Minimum item width",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 260px",
+        "hint": "Items wrap automatically instead of using a fixed column count.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "justify",
+        "name": "justify",
+        "label": "Distribute",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "start",
+          "center",
+          "end",
+          "between",
+          "around"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "alignItems",
+        "name": "alignItems",
+        "label": "Vertical alignment",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "start",
+          "center",
+          "end",
+          "stretch"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "gap",
+        "name": "gap",
+        "label": "Gap",
+        "group": "Spacing",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 24px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "color",
+        "name": "color",
+        "label": "Text colour",
+        "group": "Typography",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "background",
+        "name": "background",
+        "label": "Background",
+        "group": "Background",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundSize",
+        "name": "backgroundSize",
+        "label": "Image size",
+        "group": "Background",
+        "editor": "select",
+        "options": [
+          "",
+          "cover",
+          "contain",
+          "auto"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderWidth",
+        "name": "borderWidth",
+        "label": "Border width",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 1px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderStyle",
+        "name": "borderStyle",
+        "label": "Border style",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "solid",
+          "dashed",
+          "dotted",
+          "none"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderColor",
+        "name": "borderColor",
+        "label": "Border colour",
+        "group": "Style",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "radius",
+        "name": "radius",
+        "label": "Corner radius",
+        "group": "Style",
+        "editor": "radius",
+        "options": [
+          "",
+          "none",
+          "small",
+          "medium",
+          "large",
+          "pill"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "shadow",
+        "name": "shadow",
+        "label": "Shadow",
+        "group": "Style",
+        "editor": "shadow",
+        "options": [
+          "",
+          "none",
+          "soft",
+          "medium",
+          "strong"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  },
+  {
+    "type": "Card",
+    "label": "Card",
+    "icon": "fa-clone",
+    "category": "Layout",
+    "isContainer": true,
+    "allowedChildTypes": null,
+    "supportsDataBinding": false,
+    "props": [],
+    "styleProps": [
+      {
+        "key": "align",
+        "name": "align",
+        "label": "Alignment",
+        "group": "Layout",
+        "editor": "align",
+        "options": [
+          "left",
+          "center",
+          "right"
+        ],
+        "placeholder": null,
+        "hint": "Aligns text and, in a column or container, its contents.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "maxWidth",
+        "name": "maxWidth",
+        "label": "Max width",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 720px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "minHeight",
+        "name": "minHeight",
+        "label": "Min height",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 80vh",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "direction",
+        "name": "direction",
+        "label": "Direction",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "row",
+          "column",
+          "rowReverse",
+          "columnReverse"
+        ],
+        "placeholder": null,
+        "hint": "Row-reverse is how an image/text split swaps sides.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "justify",
+        "name": "justify",
+        "label": "Distribute",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "start",
+          "center",
+          "end",
+          "between",
+          "around"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "alignItems",
+        "name": "alignItems",
+        "label": "Vertical alignment",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "start",
+          "center",
+          "end",
+          "stretch"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "gap",
+        "name": "gap",
+        "label": "Gap",
+        "group": "Spacing",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 24px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontFamily",
+        "name": "fontFamily",
+        "label": "Font",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "heading",
+          "body"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "color",
+        "name": "color",
+        "label": "Text colour",
+        "group": "Typography",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "background",
+        "name": "background",
+        "label": "Background",
+        "group": "Background",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundImage",
+        "name": "backgroundImage",
+        "label": "Background image",
+        "group": "Background",
+        "editor": "image",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundSize",
+        "name": "backgroundSize",
+        "label": "Image size",
+        "group": "Background",
+        "editor": "select",
+        "options": [
+          "",
+          "cover",
+          "contain",
+          "auto"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "backgroundPosition",
+        "name": "backgroundPosition",
+        "label": "Image position",
+        "group": "Background",
+        "editor": "select",
+        "options": [
+          "",
+          "center",
+          "top",
+          "bottom",
+          "left",
+          "right",
+          "top left",
+          "top right",
+          "bottom left",
+          "bottom right"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderWidth",
+        "name": "borderWidth",
+        "label": "Border width",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 1px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderStyle",
+        "name": "borderStyle",
+        "label": "Border style",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "solid",
+          "dashed",
+          "dotted",
+          "none"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderColor",
+        "name": "borderColor",
+        "label": "Border colour",
+        "group": "Style",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "radius",
+        "name": "radius",
+        "label": "Corner radius",
+        "group": "Style",
+        "editor": "radius",
+        "options": [
+          "",
+          "none",
+          "small",
+          "medium",
+          "large",
+          "pill"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "shadow",
+        "name": "shadow",
+        "label": "Shadow",
+        "group": "Style",
+        "editor": "shadow",
+        "options": [
+          "",
+          "none",
+          "soft",
+          "medium",
+          "strong"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "aspectRatio",
+        "name": "aspectRatio",
+        "label": "Aspect ratio",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "1 / 1",
+          "4 / 3",
+          "3 / 2",
+          "16 / 9",
+          "21 / 9",
+          "3 / 4",
+          "2 / 3"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "hoverBackground",
+        "name": "hoverBackground",
+        "label": "Hover background",
+        "group": "Style",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": false
+      },
+      {
+        "key": "height",
+        "name": "height",
+        "label": "Height",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 32px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "position",
+        "name": "position",
+        "label": "Position",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "relative",
+          "sticky",
+          "absolute"
+        ],
+        "placeholder": null,
+        "hint": "Sticky needs an offset below.",
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "top",
+        "name": "top",
+        "label": "Offset top",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 0",
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  },
+  {
+    "type": "Nav",
+    "label": "Nav bar",
+    "icon": "fa-bars",
+    "category": "Layout",
+    "isContainer": true,
+    "allowedChildTypes": [
+      "Image",
+      "Heading",
+      "Text",
+      "Html",
+      "Button",
+      "Container",
+      "Spacer"
+    ],
+    "supportsDataBinding": false,
+    "props": [],
+    "styleProps": [
+      {
+        "key": "align",
+        "name": "align",
+        "label": "Alignment",
+        "group": "Layout",
+        "editor": "align",
+        "options": [
+          "left",
+          "center",
+          "right"
+        ],
+        "placeholder": null,
+        "hint": "Aligns text and, in a column or container, its contents.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "direction",
+        "name": "direction",
+        "label": "Direction",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "row",
+          "column",
+          "rowReverse",
+          "columnReverse"
+        ],
+        "placeholder": null,
+        "hint": "Row-reverse is how an image/text split swaps sides.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "justify",
+        "name": "justify",
+        "label": "Distribute",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "start",
+          "center",
+          "end",
+          "between",
+          "around"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "alignItems",
+        "name": "alignItems",
+        "label": "Vertical alignment",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "start",
+          "center",
+          "end",
+          "stretch"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "gap",
+        "name": "gap",
+        "label": "Gap",
+        "group": "Spacing",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 24px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontFamily",
+        "name": "fontFamily",
+        "label": "Font",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "heading",
+          "body"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontSize",
+        "name": "fontSize",
+        "label": "Size",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "body",
+          "small"
+        ],
+        "placeholder": null,
+        "hint": "Theme steps, so a type-scale change moves the whole site.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontSizeCustom",
+        "name": "fontSizeCustom",
+        "label": "Custom size",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 3.25rem",
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "fontWeight",
+        "name": "fontWeight",
+        "label": "Weight",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "lineHeight",
+        "name": "lineHeight",
+        "label": "Line height",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 1.2",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "letterSpacing",
+        "name": "letterSpacing",
+        "label": "Letter spacing",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. -0.02em",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "textTransform",
+        "name": "textTransform",
+        "label": "Case",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "none",
+          "uppercase",
+          "lowercase",
+          "capitalize"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "color",
+        "name": "color",
+        "label": "Text colour",
+        "group": "Typography",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "background",
+        "name": "background",
+        "label": "Background",
+        "group": "Background",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "hoverColor",
+        "name": "hoverColor",
+        "label": "Hover text",
+        "group": "Style",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": false
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  },
+  {
+    "type": "Heading",
+    "label": "Heading",
+    "icon": "fa-header",
+    "category": "Content",
+    "isContainer": false,
+    "allowedChildTypes": null,
+    "supportsDataBinding": false,
+    "props": [
+      {
+        "name": "text",
+        "label": "Text",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null
+      },
+      {
+        "name": "level",
+        "label": "Level",
+        "editor": "select",
+        "options": [
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ],
+        "placeholder": null,
+        "hint": "Document structure. Visual size is under Typography."
+      }
+    ],
+    "styleProps": [
+      {
+        "key": "align",
+        "name": "align",
+        "label": "Alignment",
+        "group": "Layout",
+        "editor": "align",
+        "options": [
+          "left",
+          "center",
+          "right"
+        ],
+        "placeholder": null,
+        "hint": "Aligns text and, in a column or container, its contents.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "maxWidth",
+        "name": "maxWidth",
+        "label": "Max width",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 720px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontFamily",
+        "name": "fontFamily",
+        "label": "Font",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "heading",
+          "body"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontSize",
+        "name": "fontSize",
+        "label": "Size",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "body",
+          "small"
+        ],
+        "placeholder": null,
+        "hint": "Theme steps, so a type-scale change moves the whole site.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontSizeCustom",
+        "name": "fontSizeCustom",
+        "label": "Custom size",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 3.25rem",
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "fontWeight",
+        "name": "fontWeight",
+        "label": "Weight",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "lineHeight",
+        "name": "lineHeight",
+        "label": "Line height",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 1.2",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "letterSpacing",
+        "name": "letterSpacing",
+        "label": "Letter spacing",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. -0.02em",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "textTransform",
+        "name": "textTransform",
+        "label": "Case",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "none",
+          "uppercase",
+          "lowercase",
+          "capitalize"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "color",
+        "name": "color",
+        "label": "Text colour",
+        "group": "Typography",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  },
+  {
+    "type": "Text",
+    "label": "Text",
+    "icon": "fa-align-left",
+    "category": "Content",
+    "isContainer": false,
+    "allowedChildTypes": null,
+    "supportsDataBinding": false,
+    "props": [
+      {
+        "name": "text",
+        "label": "Text",
+        "editor": "textarea",
+        "options": null,
+        "placeholder": null,
+        "hint": null
+      }
+    ],
+    "styleProps": [
+      {
+        "key": "align",
+        "name": "align",
+        "label": "Alignment",
+        "group": "Layout",
+        "editor": "align",
+        "options": [
+          "left",
+          "center",
+          "right"
+        ],
+        "placeholder": null,
+        "hint": "Aligns text and, in a column or container, its contents.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "maxWidth",
+        "name": "maxWidth",
+        "label": "Max width",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 720px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontFamily",
+        "name": "fontFamily",
+        "label": "Font",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "heading",
+          "body"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontSize",
+        "name": "fontSize",
+        "label": "Size",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "body",
+          "small"
+        ],
+        "placeholder": null,
+        "hint": "Theme steps, so a type-scale change moves the whole site.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontSizeCustom",
+        "name": "fontSizeCustom",
+        "label": "Custom size",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 3.25rem",
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "fontWeight",
+        "name": "fontWeight",
+        "label": "Weight",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "lineHeight",
+        "name": "lineHeight",
+        "label": "Line height",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 1.2",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "letterSpacing",
+        "name": "letterSpacing",
+        "label": "Letter spacing",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. -0.02em",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "textTransform",
+        "name": "textTransform",
+        "label": "Case",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "none",
+          "uppercase",
+          "lowercase",
+          "capitalize"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "color",
+        "name": "color",
+        "label": "Text colour",
+        "group": "Typography",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  },
+  {
+    "type": "Html",
+    "label": "Rich Text",
+    "icon": "fa-file-text-o",
+    "category": "Content",
+    "isContainer": false,
+    "allowedChildTypes": null,
+    "supportsDataBinding": false,
+    "props": [
+      {
+        "name": "html",
+        "label": "Content",
+        "editor": "richtext",
+        "options": null,
+        "placeholder": null,
+        "hint": null
+      }
+    ],
+    "styleProps": [
+      {
+        "key": "align",
+        "name": "align",
+        "label": "Alignment",
+        "group": "Layout",
+        "editor": "align",
+        "options": [
+          "left",
+          "center",
+          "right"
+        ],
+        "placeholder": null,
+        "hint": "Aligns text and, in a column or container, its contents.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "maxWidth",
+        "name": "maxWidth",
+        "label": "Max width",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 720px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontFamily",
+        "name": "fontFamily",
+        "label": "Font",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "heading",
+          "body"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontSize",
+        "name": "fontSize",
+        "label": "Size",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "body",
+          "small"
+        ],
+        "placeholder": null,
+        "hint": "Theme steps, so a type-scale change moves the whole site.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontSizeCustom",
+        "name": "fontSizeCustom",
+        "label": "Custom size",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 3.25rem",
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "fontWeight",
+        "name": "fontWeight",
+        "label": "Weight",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "lineHeight",
+        "name": "lineHeight",
+        "label": "Line height",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 1.2",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "letterSpacing",
+        "name": "letterSpacing",
+        "label": "Letter spacing",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. -0.02em",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "textTransform",
+        "name": "textTransform",
+        "label": "Case",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "none",
+          "uppercase",
+          "lowercase",
+          "capitalize"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "color",
+        "name": "color",
+        "label": "Text colour",
+        "group": "Typography",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  },
+  {
+    "type": "Image",
+    "label": "Image",
+    "icon": "fa-picture-o",
+    "category": "Content",
+    "isContainer": false,
+    "allowedChildTypes": null,
+    "supportsDataBinding": false,
+    "props": [
+      {
+        "name": "src",
+        "label": "Image",
+        "editor": "image",
+        "options": null,
+        "placeholder": null,
+        "hint": null
+      },
+      {
+        "name": "alt",
+        "label": "Alt text",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null
+      }
+    ],
+    "styleProps": [
+      {
+        "key": "maxWidth",
+        "name": "maxWidth",
+        "label": "Max width",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 720px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderWidth",
+        "name": "borderWidth",
+        "label": "Border width",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 1px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderStyle",
+        "name": "borderStyle",
+        "label": "Border style",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "solid",
+          "dashed",
+          "dotted",
+          "none"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderColor",
+        "name": "borderColor",
+        "label": "Border colour",
+        "group": "Style",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "radius",
+        "name": "radius",
+        "label": "Corner radius",
+        "group": "Style",
+        "editor": "radius",
+        "options": [
+          "",
+          "none",
+          "small",
+          "medium",
+          "large",
+          "pill"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "shadow",
+        "name": "shadow",
+        "label": "Shadow",
+        "group": "Style",
+        "editor": "shadow",
+        "options": [
+          "",
+          "none",
+          "soft",
+          "medium",
+          "strong"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "imageWidth",
+        "name": "imageWidth",
+        "label": "Image width",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 100%",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "imageHeight",
+        "name": "imageHeight",
+        "label": "Image height",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 420px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "aspectRatio",
+        "name": "aspectRatio",
+        "label": "Aspect ratio",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "1 / 1",
+          "4 / 3",
+          "3 / 2",
+          "16 / 9",
+          "21 / 9",
+          "3 / 4",
+          "2 / 3"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "objectFit",
+        "name": "objectFit",
+        "label": "Fit",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "cover",
+          "contain",
+          "fill",
+          "none",
+          "scale-down"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "objectPosition",
+        "name": "objectPosition",
+        "label": "Focal point",
+        "group": "Layout",
+        "editor": "select",
+        "options": [
+          "",
+          "center",
+          "top",
+          "bottom",
+          "left",
+          "right",
+          "top left",
+          "top right",
+          "bottom left",
+          "bottom right"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "position",
+        "name": "position",
+        "label": "Position",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "relative",
+          "sticky",
+          "absolute"
+        ],
+        "placeholder": null,
+        "hint": "Sticky needs an offset below.",
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "top",
+        "name": "top",
+        "label": "Offset top",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 0",
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  },
+  {
+    "type": "Button",
+    "label": "Button",
+    "icon": "fa-hand-pointer-o",
+    "category": "Content",
+    "isContainer": false,
+    "allowedChildTypes": null,
+    "supportsDataBinding": false,
+    "props": [
+      {
+        "name": "text",
+        "label": "Label",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null
+      },
+      {
+        "name": "href",
+        "label": "Link",
+        "editor": "url",
+        "options": null,
+        "placeholder": null,
+        "hint": null
+      }
+    ],
+    "styleProps": [
+      {
+        "key": "align",
+        "name": "align",
+        "label": "Alignment",
+        "group": "Layout",
+        "editor": "align",
+        "options": [
+          "left",
+          "center",
+          "right"
+        ],
+        "placeholder": null,
+        "hint": "Aligns text and, in a column or container, its contents.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontFamily",
+        "name": "fontFamily",
+        "label": "Font",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "heading",
+          "body"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontSize",
+        "name": "fontSize",
+        "label": "Size",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "body",
+          "small"
+        ],
+        "placeholder": null,
+        "hint": "Theme steps, so a type-scale change moves the whole site.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "fontSizeCustom",
+        "name": "fontSizeCustom",
+        "label": "Custom size",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 3.25rem",
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "fontWeight",
+        "name": "fontWeight",
+        "label": "Weight",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "lineHeight",
+        "name": "lineHeight",
+        "label": "Line height",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 1.2",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "letterSpacing",
+        "name": "letterSpacing",
+        "label": "Letter spacing",
+        "group": "Typography",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. -0.02em",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "textTransform",
+        "name": "textTransform",
+        "label": "Case",
+        "group": "Typography",
+        "editor": "select",
+        "options": [
+          "",
+          "none",
+          "uppercase",
+          "lowercase",
+          "capitalize"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "color",
+        "name": "color",
+        "label": "Text colour",
+        "group": "Typography",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "background",
+        "name": "background",
+        "label": "Background",
+        "group": "Background",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderWidth",
+        "name": "borderWidth",
+        "label": "Border width",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 1px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderStyle",
+        "name": "borderStyle",
+        "label": "Border style",
+        "group": "Style",
+        "editor": "select",
+        "options": [
+          "",
+          "solid",
+          "dashed",
+          "dotted",
+          "none"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "borderColor",
+        "name": "borderColor",
+        "label": "Border colour",
+        "group": "Style",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "radius",
+        "name": "radius",
+        "label": "Corner radius",
+        "group": "Style",
+        "editor": "radius",
+        "options": [
+          "",
+          "none",
+          "small",
+          "medium",
+          "large",
+          "pill"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "shadow",
+        "name": "shadow",
+        "label": "Shadow",
+        "group": "Style",
+        "editor": "shadow",
+        "options": [
+          "",
+          "none",
+          "soft",
+          "medium",
+          "strong"
+        ],
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "hoverBackground",
+        "name": "hoverBackground",
+        "label": "Hover background",
+        "group": "Style",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": false
+      },
+      {
+        "key": "hoverColor",
+        "name": "hoverColor",
+        "label": "Hover text",
+        "group": "Style",
+        "editor": "color",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": false
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  },
+  {
+    "type": "Divider",
+    "label": "Divider",
+    "icon": "fa-minus",
+    "category": "Content",
+    "isContainer": false,
+    "allowedChildTypes": null,
+    "supportsDataBinding": false,
+    "props": [],
+    "styleProps": [
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "height",
+        "name": "height",
+        "label": "Height",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 32px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  },
+  {
+    "type": "Spacer",
+    "label": "Spacer",
+    "icon": "fa-arrows-v",
+    "category": "Content",
+    "isContainer": false,
+    "allowedChildTypes": null,
+    "supportsDataBinding": false,
+    "props": [],
+    "styleProps": [
+      {
+        "key": "order",
+        "name": "order",
+        "label": "Order",
+        "group": "Layout",
+        "editor": "number",
+        "options": null,
+        "placeholder": "0",
+        "hint": "Set this per device to reorder without changing the structure.",
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "padding",
+        "name": "padding",
+        "label": "Padding",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "margin",
+        "name": "margin",
+        "label": "Margin",
+        "group": "Spacing",
+        "editor": "spacing",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "height",
+        "name": "height",
+        "label": "Height",
+        "group": "Layout",
+        "editor": "text",
+        "options": null,
+        "placeholder": "e.g. 32px",
+        "hint": null,
+        "advanced": false,
+        "responsive": true
+      },
+      {
+        "key": "opacity",
+        "name": "opacity",
+        "label": "Opacity",
+        "group": "Style",
+        "editor": "text",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      },
+      {
+        "key": "zIndex",
+        "name": "zIndex",
+        "label": "Layer",
+        "group": "Style",
+        "editor": "number",
+        "options": null,
+        "placeholder": null,
+        "hint": null,
+        "advanced": true,
+        "responsive": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,141 @@
+﻿@model ModelEntities.SystemManageModel.ContactusInfo
+
+@{
+    ViewData["Title"] = "View Contact Submission";
+}
+
+<div class="sb2-2-2">
+    <ul>
+        <li>
+            <a href="#"><i class="fa fa-home" aria-hidden="true"></i>Admin</a>
+        </li>
+        <li class="active-bre">
+            <a href="#">@ViewData["Title"]</a>
+        </li>
+    </ul>
+</div>
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <div class="collapse_wrapper">
+                        <div class="collapse_heading">
+                            <div class="collapse_content">
+
+                                @* Success/Error Messages *@
+                                @if (TempData["Success"] != null)
+                                {
+                                    <div class="card-panel green lighten-4 green-text text-darken-4">@TempData["Success"]</div>
+                                }
+                                @if (TempData["Error"] != null)
+                                {
+                                    <div class="card-panel red lighten-4 red-text text-darken-4">@TempData["Error"]</div>
+                                }
+
+                                <form asp-action="SendReplyEmail" method="post">
+                                    <input type="hidden" name="ContactId" value="@Model.Id" />
+                                    <input type="hidden" name="Email" value="@Model.Email" />
+                                    <input type="hidden" name="FullName" value="@Model.FirstName" />
+
+                                    <div class="row">
+                                        <div class="input-field col s6">
+                                            <input type="text" value="@Model.FirstName" readonly />
+                                            <label class="active">First Name</label>
+                                        </div>
+                                        <div class="input-field col s6">
+                                            <input type="text" value="@Model.LastName" readonly />
+                                            <label class="active">Last Name</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="input-field col s6">
+                                            <input type="text" value="@Model.PhoneNumber" readonly />
+                                            <label class="active">Phone Number</label>
+                                        </div>
+                                        <div class="input-field col s6">
+                                            <input type="text" value="@Model.Email" readonly />
+                                            <label class="active">Email</label>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field col s8">
+                                            <input type="text" value="@Model.Subject" readonly />
+                                            <label class="active">Subject</label>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field col s12">
+                                            @* <textarea class="materialize-textarea" readonly>@Model.Message</textarea> *@
+                                            <textarea class="materialize-textarea" readonly 
+                  style="height: 100px; width: 100%; overflow: auto; white-space: pre; cursor:pointer;">@Model.Message</textarea>
+                                           <label class="active">Message</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="input-field col s12">
+                                            <textarea id="ReplyMessage" name="ReplyMessage" class="materialize-textarea" style="height: 100px; width: 100%; overflow: auto; white-space: pre; cursor:pointer;" required>@Model.Reply</textarea>
+                                            <label for="ReplyMessage">Reply Message</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="input-field input-label-check col s12">
+                                            <input asp-for="IsActive" type="checkbox" class="filled-in" id="isActiveCheckbox">
+                                            <label asp-for="IsActive">Replied</label>
+                                            <span asp-validation-for="IsActive" class="text-danger"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="input-field btn_safe_cnc col s12">
+                                            <button type="submit" class="waves-effect waves-light btn" id="saveButton">Send Reply</button>
+                                            <a href="/admin/contactuslist" class="waves-effect waves-light btn btn-danger">Back</a>
+                                        </div>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Before submitting, check if reply message is filled
+            $('form').on('submit', function (e) {
+                const reply = $('#ReplyMessage').val().trim();
+
+                // If reply is filled but checkbox is not checked, check it
+                if (reply.length > 0 && !$('#isActiveCheckbox').is(':checked')) {
+                    $('#isActiveCheckbox').prop('checked', true);
+                }
+            });
+
+            // Disable save button if already replied
+            toggleSaveButton();
+
+            $('#isActiveCheckbox').change(function () {
+                toggleSaveButton();
+            });
+
+            function toggleSaveButton() {
+                if ($('#isActiveCheckbox').is(':checked')) {
+                    $('#saveButton').prop('disabled', true);
+                } else {
+                    $('#saveButton').prop('disabled', false);
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,240 @@
+/*
+    The CMS design layer.
+
+    Every rule here reads design tokens emitted by _CmsThemeStyles.cshtml as CSS custom
+    properties. Nothing in this file hardcodes a colour, size or spacing value that the
+    theme could own - the var() fallbacks exist only so the stylesheet is still sane if it
+    is loaded without a theme block above it.
+
+    Per-node overrides are emitted by the renderer as generated .cms-s-N rules AFTER this
+    file, so a node's own settings always win over these defaults.
+*/
+
+/* ---------- reset ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body.cms-page {
+    margin: 0;
+    background: var(--cms-color-background, #fff);
+    color: var(--cms-color-text, #2a2f3a);
+    font-family: var(--cms-font-body, Inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: var(--cms-text-body, 1rem);
+    font-weight: var(--cms-weight-body, 400);
+    line-height: var(--cms-leading-body, 1.65);
+    letter-spacing: var(--cms-tracking-body, 0);
+    -webkit-font-smoothing: antialiased;
+}
+
+body.cms-page img { max-width: 100%; }
+
+/* ---------- typography ---------- */
+
+.cms-page h1, .cms-page h2, .cms-page h3,
+.cms-page h4, .cms-page h5, .cms-page h6 {
+    margin: 0;
+    font-family: var(--cms-font-heading, Poppins), system-ui, sans-serif;
+    /* A container can set --cms-heading-color-local to carry its headings with it. */
+    color: var(--cms-heading-color-local, var(--cms-color-heading, #12203a));
+    font-weight: var(--cms-weight-heading, 600);
+    line-height: var(--cms-leading-heading, 1.18);
+    letter-spacing: var(--cms-tracking-heading, -0.015em);
+    text-wrap: balance;
+}
+
+.cms-page h1 { font-size: var(--cms-text-h1, 3rem); }
+.cms-page h2 { font-size: var(--cms-text-h2, 2.25rem); }
+.cms-page h3 { font-size: var(--cms-text-h3, 1.5rem); }
+.cms-page h4 { font-size: var(--cms-text-h4, 1.25rem); }
+.cms-page h5 { font-size: var(--cms-text-h5, 1.0625rem); }
+.cms-page h6 { font-size: var(--cms-text-h6, 0.9375rem); }
+
+.cms-node-text { margin: 0; max-width: 68ch; }
+.cms-node-text.cms-align-center { margin-left: auto; margin-right: auto; }
+.cms-node-text.cms-align-right { margin-left: auto; }
+
+.cms-node-html > :first-child { margin-top: 0; }
+.cms-node-html > :last-child { margin-bottom: 0; }
+.cms-node-html a { color: var(--cms-color-primary, #1f5fbf); }
+.cms-node-html ul, .cms-node-html ol { padding-left: 1.25rem; }
+.cms-node-html li { margin-bottom: .4rem; }
+
+.cms-muted { color: var(--cms-color-muted, #69707f); }
+
+/* ---------- structure ---------- */
+
+/* A section is the full-bleed band; its child container holds the measure. */
+.cms-node-section {
+    position: relative;
+    padding-top: var(--cms-space-section-y, 4rem);
+    padding-bottom: var(--cms-space-section-y, 4rem);
+    padding-left: var(--cms-space-section-x, 1.5rem);
+    padding-right: var(--cms-space-section-x, 1.5rem);
+}
+
+/* Anything a section paints behind its content sits under this layer. */
+.cms-node-section > * { position: relative; z-index: 1; }
+
+.cms-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.cms-node-container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--cms-space-component, 1.25rem);
+}
+
+/* The default measure. A container set to full width drops it. */
+.cms-node-container.cms-contained { max-width: var(--cms-container-width, 1200px); }
+
+.cms-node-row {
+    display: grid;
+    grid-template-columns: repeat(var(--cms-row-columns, 3), minmax(0, 1fr));
+    column-gap: var(--cms-space-column-gap, 2rem);
+    row-gap: var(--cms-space-row-gap, 2rem);
+    align-items: start;
+}
+
+/* A grid fits as many items per line as will hold their minimum width. */
+.cms-node-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--cms-grid-min, 260px), 100%), 1fr));
+    column-gap: var(--cms-space-column-gap, 2rem);
+    row-gap: var(--cms-space-row-gap, 2rem);
+    align-items: stretch;
+}
+
+.cms-node-column {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--cms-space-component, 1.25rem);
+}
+
+/* Alignment applies to text and to how flex children line up, so a centred column
+   centres its image as well as its words. */
+.cms-align-left   { text-align: left; }
+.cms-align-center { text-align: center; }
+.cms-align-right  { text-align: right; }
+.cms-node-column.cms-align-center, .cms-node-container.cms-align-center { align-items: center; }
+.cms-node-column.cms-align-right,  .cms-node-container.cms-align-right  { align-items: flex-end; }
+.cms-node-column.cms-align-left,   .cms-node-container.cms-align-left   { align-items: flex-start; }
+.cms-node-card.cms-align-center, .cms-node-nav.cms-align-center { align-items: center; }
+.cms-node-card.cms-align-right,  .cms-node-nav.cms-align-right  { align-items: flex-end; }
+.cms-node-card.cms-align-left,   .cms-node-nav.cms-align-left   { align-items: flex-start; }
+
+/* ---------- components ---------- */
+
+.cms-node-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cms-space-component, 1.25rem);
+    padding: 1.75rem;
+    background: var(--cms-color-surface, #f5f7fa);
+    border: var(--cms-border-width, 1px) var(--cms-border-style, solid) var(--cms-color-border, #e2e6ed);
+    border-radius: var(--cms-radius-base, 10px);
+    min-width: 0;
+}
+
+.cms-node-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.cms-section-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .8rem 1.6rem;
+    background: var(--cms-color-button, #1f5fbf);
+    color: var(--cms-color-button-text, #fff);
+    font-family: var(--cms-font-body, Inter), sans-serif;
+    font-weight: 600;
+    font-size: var(--cms-text-body, 1rem);
+    line-height: 1.2;
+    text-decoration: none;
+    border: 0;
+    border-radius: var(--cms-radius-base, 10px);
+    cursor: pointer;
+    transition: filter .15s ease, transform .15s ease, background-color .15s ease, color .15s ease;
+}
+.cms-section-button:hover { filter: brightness(1.08); }
+.cms-section-button:active { transform: translateY(1px); }
+.cms-section-button:focus-visible {
+    outline: 2px solid var(--cms-color-primary, #1f5fbf);
+    outline-offset: 2px;
+}
+
+/* A button whose own alignment is set needs a block box to align inside; the wrapper
+   is what makes the control real rather than inert on an inline anchor. */
+.cms-button-wrap { display: block; }
+
+.cms-node-divider {
+    width: 100%;
+    height: 0;
+    margin: 0;
+    border: 0;
+    border-top: var(--cms-border-width, 1px) var(--cms-border-style, solid) var(--cms-color-border, #e2e6ed);
+}
+
+.cms-node-spacer { width: 100%; flex: none; height: var(--cms-space-component, 1.25rem); }
+
+/* ---------- navigation ---------- */
+
+.cms-node-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.75rem;
+}
+.cms-node-nav a {
+    color: var(--cms-color-text, #2a2f3a);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: var(--cms-text-body, 1rem);
+    line-height: 1.2;
+}
+.cms-node-nav a:hover { color: var(--cms-color-primary, #1f5fbf); }
+
+/* ---------- responsive visibility ---------- */
+
+@media (max-width: 767px) {
+    .cms-hide-mobile { display: none !important; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+    .cms-hide-tablet { display: none !important; }
+}
+@media (min-width: 1024px) {
+    .cms-hide-desktop { display: none !important; }
+}
+
+/* Rows collapse before they squash. This sets the same custom property a node's own
+   column count uses, so a per-breakpoint override on the node simply replaces it -
+   the two cannot talk past each other. A node that states its own count gets matching
+   defaults emitted by the style compiler. */
+@media (max-width: 1023px) {
+    .cms-node-row { --cms-row-columns: 2; }
+}
+@media (max-width: 767px) {
+    .cms-node-row { --cms-row-columns: 1; }
+    .cms-node-section {
+        padding-top: calc(var(--cms-space-section-y, 4rem) * .7);
+        padding-bottom: calc(var(--cms-space-section-y, 4rem) * .7);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cms-page *, .cms-page *::before, .cms-page *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

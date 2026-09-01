@@ -1,0 +1,89 @@
+﻿@model ModelEntities.Users.RegisterationInfo
+@{
+    string parentname = string.Empty;
+    string image = string.Empty;
+    Guid CategoryGUID = Guid.Empty;
+
+}
+<div class="sb2-2-2">
+    <ul>
+        <li>
+            <a href="#"><i class="fa fa-home" aria-hidden="true"></i>Home</a>
+        </li>
+        <li class="active-bre">
+            <a href="#">User</a>
+        </li>
+    </ul>
+</div>
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>Add New User</h4>
+                </div>
+                <div class="tab-inn">
+                    <div class="collapse_wrapper">
+                        <div class="collapse_heading">
+                            <strong class="head_txt active">User Info</strong>
+                            <div class="collapse_content">
+                                <form action="/user/adduser" method="post">
+
+                                    <div class="row">
+                                        <div class="input-field col s6">
+                                            <input asp-for="FirstName" class="validate" required>
+                                            <label asp-for="FirstName">First Name</label>
+                                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                                        </div>
+                                        <div class="input-field col s6">
+                                            <input asp-for="LastName" class="validate">
+                                            <label asp-for="LastName">Last Name</label>
+                                            <span asp-validation-for="LastName" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field col s6">
+                                            <label asp-for="RoleID">Role</label>
+                                            <select asp-for="RoleID" class='fstdropdown-select' asp-items="await dropdown.GetRoleAsync()">
+                                                <option value="0">Select Role</option>
+                                            </select>
+                                        </div>
+                                        <div class="input-field col s6">
+                                            <input asp-for="EmailID" class="validate">
+                                            <label asp-for="EmailID">Email ID</label>
+                                            <span asp-validation-for="EmailID" class="text-danger"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="input-field col s4">
+                                            <input asp-for="MobileNumber" class="validate" required>
+                                            <label asp-for="MobileNumber">Mobile Number</label>
+                                            <span asp-validation-for="MobileNumber" class="text-danger"></span>
+                                        </div>
+                                        <div class="input-field input-label-check col s4">
+                                            <input asp-for="Password" class="filled-in">
+                                            <label asp-for="Password">Password</label>
+                                            <span asp-validation-for="Password" class="text-danger"></span>
+                                        </div>
+                                        <div class="input-field input-label-check col s4">
+                                            <input asp-for="ConfirmPassword" class="filled-in">
+                                            <label asp-for="ConfirmPassword">Confirm Password</label>
+                                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field btn_safe_cnc col s12">
+                                            <button type="submit" class="waves-effect waves-light btn">Save</button>
+                                            <a type="button" href="/category/categorylist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

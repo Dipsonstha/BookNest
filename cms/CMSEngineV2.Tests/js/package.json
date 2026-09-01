@@ -1,0 +1,13 @@
+{
+  "name": "cmsengine-builder-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Automated tests for the Website Builder canvas script (wwwroot/AdminSide/js/cms-builder-canvas.js).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0"
+  }
+}

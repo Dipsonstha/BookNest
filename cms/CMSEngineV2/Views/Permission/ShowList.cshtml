@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Give Permission To Role";
+}
+<style>
+    [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: relative;
+        left: auto;
+        opacity: 100;
+    }
+</style>
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box-inn-sp">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <form action="/permission/SavePermisson" id="permisionform" method="post">
+                        <div class="row">
+                            <div class="col s12">
+                                <label for="RoleID">Select Role</label>
+                                <select id="rolelist" asp-items="await dropdown.GetRoleAsync()"></select>
+                            </div>
+                        </div>
+                        <div id="listrouts"></div>
+                        <div class="showlist_btn_wrapper">
+                            <button type="submit" class="btn btn-success">Save</button>
+                            <a href="/permission/showlist" class="btn btn-danger">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>
+        $(document).on('click', ".con", function () {
+            var id = $(this).attr('id');
+            var ischecked = $("#" + id).val();
+            var cls = '';
+            if (ischecked !== "true") {
+                $("#" + id).val(true);
+                cls = $(this).attr("data-con");
+                $("." + cls).prop("checked", true);
+            }
+            else {
+                $("#" + id).val(false);
+                cls = $(this).attr("data-con");
+                $("." + cls).prop("checked", false);
+            }
+        });
+        $(document).on('change', '#rolelist', function () {
+            var RoleID = $(this).val();
+            $("#listrouts").load("/permission/listroute?RoleID=" + RoleID);
+        });
+    </script>
+}

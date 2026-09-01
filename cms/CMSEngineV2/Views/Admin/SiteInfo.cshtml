@@ -1,0 +1,285 @@
+﻿@model ModelEntities.SystemManageModel.SiteInfo
+@{
+
+}
+<div class="row">
+    <div class="col s12">
+        <div class="tab-inn">
+            <form id="siteform" method="post" action="/admin/updatesiteinfo" enctype="multipart/form-data">
+                <div class="row">
+                    <input type="hidden" asp-for="AppId" value="@ViewBag.siteinfoAppId" />
+                    <div class="input-field col s12">
+                        <input asp-for="PhoneNumber" required="required" type="text" class="validate">
+                        <label for="PhoneNumber">Phone Number</label>
+                        <span asp-validation-for="PhoneNumber"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="Email" type="email" required="required" class="validate">
+                        <label for="Email">Email</label>
+                        <span asp-validation-for="Email"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="Location" type="text" class="validate">
+                        <label for="Location">Location</label>
+                        <span asp-validation-for="Location"></span>
+
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="City" type="text" class="validate">
+                        <label for="City">City</label>
+                        <span asp-validation-for="City"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="PostalCode" type="text" class="validate">
+                        <label for="PostalCode">Postal Code</label>
+                        <span asp-validation-for="PostalCode"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="Country" type="text" class="validate">
+                        <label for="Country">Country</label>
+                        <span asp-validation-for="Country"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class=" col s4">
+                        <label for="file">Logo</label>
+                        <input type="file" name="file" id="file">
+                        <input type="hidden" asp-for="Logo" />
+                    </div>
+                    @if (Model != null && !string.IsNullOrEmpty(Model.Logo))
+                    {
+                        <div class="col s6">
+                            <img id="LogoPreview" src="@Model.Logo" alt="" height="65" width="170" />
+                        </div>
+                    }
+
+                </div>
+                <div class="row">
+                    <div class=" col s4">
+                        <label for="signatureFile">Signature Image (used on the student Admit Card)</label>
+                        <input type="file" name="signatureFile" id="signatureFile">
+                        <input type="hidden" asp-for="SignatureImage" />
+                    </div>
+                    @if (Model != null && !string.IsNullOrEmpty(Model.SignatureImage))
+                    {
+                        <div class="col s6">
+                            <img id="SignaturePreview" src="@Model.SignatureImage" alt="" height="65" width="170" />
+                        </div>
+                    }
+                </div>
+                <div class="row">
+                    <div class=" col s4">
+                        <label for="universityLogoFile">University Logo (shown on the left of the Admit Card header)</label>
+                        <input type="file" name="universityLogoFile" id="universityLogoFile">
+                        <input type="hidden" asp-for="UniversityLogo" />
+                    </div>
+                    @if (Model != null && !string.IsNullOrEmpty(Model.UniversityLogo))
+                    {
+                        <div class="col s6">
+                            <img id="UniversityLogoPreview" src="@Model.UniversityLogo" alt="" height="65" width="170" />
+                        </div>
+                    }
+                </div>
+                <div class="row">
+                    <div class="input-field col s3">
+                        <input asp-for="NavColor" type="color" class="validate">
+                        <label asp-for="NavColor">NavColor</label>
+                        <span asp-validation-for="NavColor"></span>
+
+                    </div> 
+                    <div class="input-field col s3">
+                        <input asp-for="NavTitleColor" type="color" class="validate">
+                        <label asp-for="NavTitleColor">Nav Title Color</label>
+                        <span asp-validation-for="NavTitleColor"></span>
+
+                    </div>
+                    <div class="input-field col s3">
+                        <input asp-for="HeadingColor" type="color" class="validate">
+                        <label asp-for="HeadingColor">HeadingColor</label>
+                        <span asp-validation-for="HeadingColor"></span>
+                    </div>
+                    <div class="input-field col s3">
+                        <input asp-for="SecondNavColor" type="color" class="validate">
+                        <label asp-for="SecondNavColor">Second Nav Color</label>
+                        <span asp-validation-for="SecondNavColor"></span>
+                    </div>
+                    <div class="input-field col s3">
+                        <input asp-for="IconColor" type="color" class="validate">
+                        <label asp-for="IconColor">IconColor</label>
+                        <span asp-validation-for="IconColor"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s3">
+                        <input asp-for="ButtonColor" type="color" class="validate">
+                        <label asp-for="ButtonColor">Button Color</label>
+                        <span asp-validation-for="ButtonColor"></span>
+
+                    </div>
+                    <div class="input-field col s3">
+                        <input asp-for="ButtonFontColor" type="color" class="validate">
+                        <label asp-for="ButtonFontColor">Button Font Color</label>
+                        <span asp-validation-for="ButtonFontColor"></span>
+
+                    </div>
+                    <div class="input-field col s3">
+                        <input asp-for="BackgroundColor" type="color" class="validate">
+                        <label asp-for="BackgroundColor">Background Color</label>
+                        <span asp-validation-for="BackgroundColor"></span>
+                    </div>
+                    <div class="input-field col s3">
+                        <input asp-for="TitleColor" type="color" class="validate">
+                        <label asp-for="TitleColor">Title Color</label>
+                        <span asp-validation-for="TitleColor"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="Facebook" type="text" class="validate">
+                        <label for="Facebook">Facebook</label>
+                        <span asp-validation-for="Facebook"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="Twitter" type="text" class="validate">
+                        <label for="Twitter">X</label>
+                        <span asp-validation-for="Twitter"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="Linkedin" type="text" class="validate">
+                        <label for="Linkedin">Linkedin</label>
+                        <span asp-validation-for="Linkedin"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="Youtube" type="text" class="validate">
+                        <label for="Youtube">Youtube</label>
+                        <span asp-validation-for="Youtube"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="Whatsapp" type="text" class="validate">
+                        <label for="Whatsapp">Whatsapp</label>
+                        <span asp-validation-for="Whatsapp"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="Viber" type="text" class="validate">
+                        <label for="Viber">Viber</label>
+                        <span asp-validation-for="Viber"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="TikTok" type="text" class="validate">
+                        <label asp-for="TikTok">TikTok</label>
+                        <span asp-validation-for="TikTok"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s6">
+                        <input asp-for="Instagram" type="text" class="validate">
+                        <label for="Instagram">Instagram</label>
+                        <span asp-validation-for="Instagram"></span>
+                    </div>
+                    @* <div class="input-field col s6">
+                        <input asp-for="InstagramPageName" type="text" class="validate">
+                        <label for="Instagram">Instagram Page Name</label>
+                        <span asp-validation-for="InstagramPageName"></span>
+                    </div> *@
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <textarea asp-for="GoogleAnalytics" type="text" class="validate materialize-textarea" rows="10" cols="10" style="height:200px"> </textarea>
+                        <label for="GoogleAnalytics">Google Analytics</label>
+                        <span asp-validation-for="GoogleAnalytics"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="GoogleMap" type="text" class="validate">
+                        <label asp-for="GoogleMap">Google Map</label>
+                        <span asp-validation-for="GoogleMap"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="WebsiteName" type="text" class="validate">
+                        <label asp-for="WebsiteName">Website Name</label>
+                        <span asp-validation-for="WebsiteName"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <label asp-for="Description">Description</label>
+                        <input asp-for="Description" type="text" class="validate">
+                        <span asp-validation-for="Description"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s6">
+                        <input asp-for="GoogleApiKey" type="text" class="validate">
+                        <label for="GoogleApiKey">Google API Key</label>
+                        <span asp-validation-for="GoogleApiKey"></span>
+                    </div>
+                    <div class="input-field col s6">
+                        <input asp-for="GooglePlaceId" type="text" class="validate">
+                        <label for="GooglePlaceId">Google Place ID</label>
+                        <span asp-validation-for="GooglePlaceId"></span>
+                    </div>
+                    <div class="row">
+                        <div class="input-field col s6">
+                            <input asp-for="PageId" type="text" class="validate">
+                            <label for="PageId">Facebook Page ID</label>
+                            <span asp-validation-for="PageId"></span>
+                        </div>
+                        <div class="input-field col s6">
+                            <input asp-for="AccessToken" type="text" class="validate">
+                            <label for="AccessToken">Facebook Access Token</label>
+                            <span asp-validation-for="AccessToken"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field btn_safe_cnc col s12">
+                        <button type="submit" class="btn   btn-primary">Submit</button>
+                        <a href="javascript:void(0)" class="btn cancelsiteinfobtn   btn-danger">Cancel</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section scripts{
+}

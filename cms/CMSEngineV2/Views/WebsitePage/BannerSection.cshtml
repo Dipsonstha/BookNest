@@ -1,0 +1,109 @@
+﻿@model ModelEntities.BannerInfos.BannerSectionPage
+@{
+    var data = ViewBag.CurrentItems;
+    ViewData["Title"] = "Create Banner";
+    //TravelBoss.Models.AppMenuSummary DDD = ViewBag.MenuList;
+}
+
+@section css{
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap/dist/css/bootstrap-grid.min.css" rel="stylesheet" />
+
+}
+<div class="dragable_section">
+    <div class="inner_dragable_section">
+        <div class="row">
+            <div class="col-md-9">
+                <div class="mdl_card_left">
+                    <div class="mdl-card__title">
+                        <h2 class="mdl-card__title-text">@ViewData["Title"]</h2>
+                    </div>
+
+                    <div class="boarder-color-light-blue drag-height DragDrop">
+                        <div class="span4 Page">
+                            <ol class='simple_with_drop first vertical' id="Dropped">
+                                @*@if (ViewBag.CurrentItems != null )
+                                    {
+                                        @foreach (var item in Model.BannerMakeList)
+                                        {
+                                            <li id="dropcheck_@item.BannerID" data-content="@item.BannerName" class="">
+                                                <i class="fa fa-arrows-alt "></i>
+                                                <div class="sectionid" data-sectionid="@item.BannerID" hidden></div>
+                                                <span class="sectionname" data-name="@item.BannerName">@item.BannerName</span>
+                                                <div class="description" hidden>@item.Bannerhtml</div>
+
+                                                <i class="fa fa-trash delete float-right"></i>
+                                            </li>
+                                        }
+                                    }*@
+
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="mdl-card__supporting-text">
+                        <ul class="mdl-list pull-left">
+                            <li class="mdl-list__item">
+                                <button id="saverBanner_button" class="btn btn-primary">
+                                    save
+                                </button>
+                            </li>
+
+                        </ul>
+                        <ul class="mdl-list pull-left">
+                            <li class="mdl-list__item">
+                                <a href="/websitepage/bannerlist" type="button" class="btn mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect btn-danger">Cancel</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 float-right">
+                <div class="right_drag_list_wrapper">
+                    <div class="search-keyword rfr">
+                        <input class="inputdata rounded" type="text" id="searchEvent" placeholder="Search here..." />
+                    </div>
+                    <div class="mdl-card mdl-shadow--2dp panel-group wrap" id="accordion" role="tablist" aria-multiselectable="true">
+
+                        <div class="pannel-heading mdl-card__title mainclickdiv" role="tab" id="headingOne_panel_one">
+
+                            <div role="button" data-toggle="collapse" href="#panel_one" aria-expanded="false" aria-controls="panel_one" data-parent="#accordion">
+
+                                <i class="more-less fa fa-plus"></i> Banners
+
+                            </div>
+
+                        </div>
+                        <div id="panel_one" class="collapse hide list headingOne_panel_one" aria-labelledby="headingOne_panel_one" role="tabpanel">
+                            <ol class='simple_with_no_drop vertical'>
+                                @if (Model.Page != null)
+                                {
+                                    @foreach (var item in Model.Page)
+                                    {
+
+                                        <li id="dropcheck_@item.BannerID" data-content="@item.BannerName" class="">
+                                            <i class="fa fa-arrows-alt "></i>
+                                            <div class="sectionid" data-sectionid="@item.BannerID" hidden></div>
+                                            <span class="sectionname" data-name="@item.BannerName">@item.BannerName</span>
+                                            <div class="description" hidden>@item.Bannerhtml</div>
+                                            <i class="fa fa-trash delete float-right"></i>
+                                        </li>
+                                    }
+                                }
+
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/AdminSide/js/jquery-sortable.js"></script>
+    <script src="~/AdminSide/js/dragdrop.js"></script>
+}
+
+

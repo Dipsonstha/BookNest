@@ -1,0 +1,38 @@
+﻿@using ModelEntities.MenuEntities
+@{
+    AppMenuSummary menu = (AppMenuSummary)ViewBag.MenuList;
+}
+<div class="sb2-13 side-full-height">
+    <a href="javascript:void(0)" class="btn_close"><span class="lnr lnr-cross"></span></a>
+    <!-- <ul class="collapsible" data-collapsible="accordion"> -->
+    <ul class="collapsible_menu" data-collapsible="accordion">
+        @if (menu != null)
+        {
+            @foreach (var item in menu.lstMainmenu)
+            {
+                <li>
+                    <a href="@item.MenuUrl" id="@item.MenuID" data-menuid="close-menu" class="collapsible-header "><i class="@item.MenuIcon" aria-hidden="true"></i>@item.MenuName</a>
+                    <!-- <div class="collapsible-body left-sub-menu hide"> -->
+                    <div class="collapsible-body-content">
+                        @{
+                            menu.lstSelectmenu = menu.lstSubMainmenu.Where(x => x.ParentID == item.MenuID).ToList();
+                        }
+                        <ul>
+                            @foreach (var sel in menu.lstSelectmenu)
+                            {
+                                <li>
+                                    <a class="menuclick" data-menuid="@sel.MenuID" href="@sel.MenuUrl">@sel.MenuName</a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </li>
+            }
+        }
+
+        <li>
+            <a href="@Url.Action("Logout","account")"><i class="fa fa-user-circle" aria-hidden="true"></i>LogOut</a>
+        </li>
+
+    </ul>
+</div>

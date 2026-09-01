@@ -1,0 +1,140 @@
+﻿<!--@model ModelEntities.WebsitePageManagement.SummaryWebsiteSection
+
+@{
+    ViewData["Title"] = "Create Page";
+    string html = string.Empty;
+    string categoryname = string.Empty;
+}
+
+@section css{-->
+
+    @*<link href="~/datagrid/css/datagrid.css" rel="stylesheet" />
+    <link href="~/datagrid/css/fontAwesome.min.css" rel="stylesheet" />
+    <link href="~/datagrid/css/main.css" rel="stylesheet" />*@
+    @*<link href="~/datagrid/css/application.css" rel="stylesheet" />*@
+    <!--<link href="~/searchflight/css/style.css" rel="stylesheet" />
+}
+
+<div class="sb2-2-3 create_page">
+    <div class="row">
+        <div class="col s8">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h2 class="mdl-card__title-text">@ViewData["Title"]</h2>
+                </div>
+                <div class="mdl-grid">
+                    <div class="row">
+                        <div class="col s4">
+                            <select id="selected" asp-items="await dropdown.WebsiteMenuDrop();"></select>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+                <div class="row dragable_content">
+                    <div class="boarder-color-light-blue drag-height DragDrop">
+                        <div class="drag_txt">
+                            <div class="center_content">
+                                <span>Drop Section...</span>
+                                <img src="~/images/file.svg">
+                            </div>
+                        </div>
+                        <div class="span4 Page">
+                            <ol class='simple_with_drop vertical' id="Dropped">
+                                @if (Model != null && Model.Sections != null)
+                                {
+                                    @foreach (var item in Model.Sections)
+                                    {
+                                        <li id="trash" class="">
+                                            <i class="fa fa-arrows-alt "></i>
+                                            <div class="sectionid" data-sectionid="@item.SectionGUID" hidden></div>
+                                            <span class="sectionname" data-name="@item.SectionName">@item.SectionName</span>
+                                            <div class="description" hidden>@item.Description</div>
+                                            <i class="fa fa-trash delete float-right"></i>
+                                        </li>
+                                    }
+                                }
+
+                            </ol>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="btn_wrapper input-field btn_safe_cnc col s12">
+                        <button type="submit" class="btn btn-success" id="saveButton">Save</button>
+                        <a type="button" href="javascript:void(0)" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                        <a type="button" href="javascript:void(0)" id="preview" class="waves-effect waves-light btn btn-default">Preview</a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col s4">
+            <div class="box-inn-sp">
+                <div class="ds-grd-fltr">
+                    <div class="sfContainer-full">
+                        <div class="ds-grd-row sfRow">
+                            <div class="ds-grd-sub-col">
+                                <div class="grd-fltr-search">
+                                    <div class="inn-title">
+                                        <h2>Section List</h2>
+                                    </div>
+                                    <div class="search-keyword rfr">
+                                        <input class="inputdata rounded" type="text" id="searchEvent" placeholder="Search here..." />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mdl-card mdl-shadow--2dp panel-group wrap" id="accordion" role="tablist" aria-multiselectable="true">
+                    @if (Model != null && Model.Homelist != null)
+                    {
+                        @foreach (var item in Model.Homelist)
+                        {
+                            if (item.Category == 1)
+                            {
+                                categoryname = "Body";
+                            }
+                            else if (item.Category == 2)
+                            {
+                                categoryname = "Footer";
+                            }
+
+                            <div class="pannel-heading mdl-card__title mainclickdiv" role="tab" id="headingOne_@categoryname">
+                                <div role="button" data-toggle="collapse" href="#@categoryname" aria-expanded="false" aria-controls="@categoryname" data-parent="#accordion" class="button">@categoryname</div>
+                            </div>
+                            <div id="@categoryname" class="collapse hide list headingOne_@categoryname" aria-labelledby="headingOne_@categoryname" role="tabpanel">
+                                <ol class='simple_with_no_drop vertical'>
+                                    @foreach (var items in Model.Homelist)
+                                    {
+                                        @if (item.Category == items.Category)
+                                        {
+                                            <li id="dropcheck_@items.SectionGUID" data-content="@categoryname" class="">
+                                                <i class="fa fa-arrows-alt"></i>
+                                                <div class="sectionid" data-sectionid="@items.SectionGUID" hidden></div>
+                                                <span class="sectionname" data-name="@items.SectionName">@items.SectionName</span>
+                                                <div class="description" hidden>@items.Description</div>
+                                                <i class="fa fa-trash delete float-right"></i>
+                                            </li>
+                                        }
+                                    }
+                                </ol>
+                            </div>
+                        }
+                    }
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/Adminside/js/jquery-sortable.js"></script>
+    <script src="~/Adminside/js/make-banner.js"></script>
+    <script src="~/searchflight/js/init.js"></script>
+    
+}-->

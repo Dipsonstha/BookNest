@@ -1,0 +1,337 @@
+﻿@using ModelEntities.EmailTemplateEntities
+@model EmailTemplateInfo
+@{
+    ViewData["Title"] = "New Email Template";
+
+    int TemplateId = 0;
+    string templatename = "Create Template";
+    if (Model != null && Model.TemplateID != 0)
+    {
+        TemplateId = Model.TemplateID;
+        templatename = Model.TemplateName + " Edit";
+        ViewData["Title"] = templatename;
+    }
+}
+@section Css{
+    <style>
+        td {
+            padding: 0px;
+        }
+    </style>
+    <link href="/adminside/emailtemplate/css/style.css" rel="stylesheet" />
+    <link href="/ckeditor/plugins/codesnippet/lib/highlight/styles/monokai_sublime.css" rel="stylesheet" />
+}
+<section id="template-section">
+    <div class="template-container">
+        <h1 class="template-heading mr-b-24">@templatename</h1>
+        <div class="template-container-box">
+            <div class="template-edit-display b-shadow-d">
+
+                <div class="edit-email-template" id="emailtemplatebody">
+                    @if (TemplateId == 0)
+                    {
+                        <div style="background-color:#fff; margin:auto; max-width:640px; border: 1px solid #DEE2E6;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <div id="headerbody" style="background-color:#fff; margin:auto; max-width:640px; border: 1px solid #DEE2E6;">
+                                                <div style="background:#fff;padding: 20px;border-bottom: 1px solid #DEE2E6;">
+                                                    <a href="{{DomainUrl}}">
+                                                        <img src="@ViewBag.SiteInfo.Logo" style=" margin:auto; width:300px; display:block;" />
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="emailbody" style="background-color:#fff; margin:auto; max-width:640px; border: 1px solid #DEE2E6;">
+                                    <tr>
+                                        <td>
+                                            <table style="width:100%">
+                                                <tbody id="testbody">
+                                                    <tr class="h1_remove">
+                                                        <td>
+                                                            <div class="content-drop-box">
+                                                                <img src="~/adminside/emailtemplate/img/block-add.svg" alt="" class="mr-b-8" width="80" height="80" />
+                                                                <div class="content-drop-box-text">
+                                                                    <p class="p-heading-bold">
+                                                                        Drag & drop <span>Content Block</span> here
+                                                                    </p>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    <tr />
+                                                </tbody>
+
+                                            </table>
+                                        </td>
+
+                                    </tr>
+                                </tbody>
+                                <tfoot id="footer">
+                                    <tr>
+                                        <td>
+                                            <div class="block">
+                                                @* <div class="edit-block">
+                                            <a href="javascript:void(0);"> <img src="/themes/shared/admin/emailtemplate/img/pen.svg" alt=""></a>
+                                            </div>*@
+                                                <div class="email-template-footer" style="background:#1b3977;text-align: center;padding: 20px;border-top: 7px solid #00A3CC;">
+                                                    <div class="email-template-footer-social" style="padding: 20px 0;display: flex;justify-content: center;gap: 20px;align-items: center;">
+                                                        <a href="https://www.facebook.com/CMSEngineV2" style="margin-left:auto;"><img src="/adminside/emailtemplate/img/fb.png" alt="" style="max-width: 20px;max-height: 20px;"></a>
+                                                        <a href="javascript:void(0)" style="margin-left:10px;"><img src="/adminside/emailtemplate/img/twitter.png" alt="" style="max-width: 20px;max-height: 20px;"></a>
+                                                        <a href="javascript:void(0)" style="margin-left:10px;"><img src="/adminside/emailtemplate/img/insta.png" alt="" style="max-width: 20px;max-height: 20px;"></a>
+                                                        <a href="javascript:void(0)" style="margin-left:10px; margin-right:auto;">
+                                                            <img src="/adminside/emailtemplate/img/yt.png" alt="" style="padding-top:3px; max-width: 20px;max-height: 20px;">
+                                                        </a>
+                                                    </div>
+                                                    <div class="email-template-footer-content email-footer-text mr-b-16" style="padding: 20px;padding-top: 0;font-size: 14px;color: #fff;margin-bottom: 16px;">
+                                                        If you have any questions, feel free message us at <a href="{{EmailPreferenceUrl}}" style="color:#007bff">info@eCMSEngineV2.com</a>
+                                                        Update <a href="#" style="color:#007bff"> email preferences</a> or <a href="{{UnSubscribeUrl}}" style="color:#007bff"> unsubscribe</a>.
+                                                    </div>
+                                                    <div class="email-template-divider mr-b-24" style="width: 100%;background: rgb(151, 151, 151);height: 1px;margin-bottom: 24px;"></div>
+                                                    <div class="email-template-copyright-text email-footer-text" style="font-size: 14px;color: #979797;">
+                                                        CMSEngineV2 © @DateTime.Now.Year
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        @Html.Raw(Model.Template)
+                    }
+                </div>
+
+            </div>
+
+            <div class="template-block b-shadow-d">
+                <!--bootstrap tabs -->
+                <div class="theme-tabs-container">
+                    <nav>
+                        <div class="nav nav-tabs md-tabs" id="nav-tab" role="tablist">
+                            <a class="nav-item nav-link active" id="nav-home-tab" data-toggle="tab" href="#nav-home"
+                               role="tab" aria-controls="nav-home" aria-selected="true">Blocks</a>
+                            <a class="nav-item nav-link" id="nav-profile-tab" data-toggle="tab" href="#nav-profile"
+                               role="tab" aria-controls="nav-profile" aria-selected="false">Style</a>
+                        </div>
+                    </nav>
+                    <div class="tab-content pt-5" id="nav-tabContent">
+                        <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                            <div class="blocks-container mr-b-40">
+                                <div class="block-box draggable block-item" data-sectionname="text">
+                                    <div class="block-contents">
+                                        <img src="/adminside/emailtemplate/img/text.svg" alt="" class="mr-b-16">
+                                        <p class="theme-p">Text</p>
+                                    </div>
+                                    <div class="description" id="text" hidden>Description</div>
+                                </div>
+                                <div class="block-box draggable block-item" data-sectionname="image">
+                                    <div class="block-contents">
+                                        <img src="/adminside/emailtemplate/img/image.svg" alt="" class="mr-b-16">
+                                        <p class="theme-p">Image</p>
+                                    </div>
+                                    <div class="description" id="image" hidden>Description</div>
+                                </div>
+                                <div class="block-box draggable block-item" data-sectionname="Divider">
+                                    <div class="block-contents">
+                                        <img src="/adminside/emailtemplate/img/divider.svg" alt="" class="mr-b-16">
+                                        <p class="theme-p">Divider</p>
+                                    </div>
+                                    <div class="description" id="Divider" hidden>Description</div>
+                                </div>
+                                <div class="block-box draggable block-item" data-sectionname="button">
+                                    <div class="block-contents">
+                                        <img src="/adminside/emailtemplate/img/button.svg" alt="" class="mr-b-16">
+                                        <p class="theme-p">Button</p>
+                                    </div>
+                                    <div class="description" id="button" hidden>Description</div>
+                                </div>
+                            </div>
+                            <div class="blocks-btn-container">
+                                <button type="button" class="email-block-btn email-block-btn-save" data-toggle="modal" data-target="#emailtemplatepopup">
+                                    <img src="/adminside/emailtemplate/img/save.svg" alt=""> Save
+                                </button>
+                                <a href="/email/emailtemplatelist" class="email-block-btn email-block-btn-cancel">Cancel </a>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="nav-profile" role="tabpanel"
+                             aria-labelledby="nav-profile-tab">
+                            <div class="block-styles">
+
+                                <div id="emailBodyDiv">
+                                    <div class="block-style-form mr-b-16">
+                                        <label for="btnbgColor" class="block-template-label">Background Color</label>
+                                        <input type="color" id="btnemailbgColor" class="color-input">
+                                    </div>
+                                </div>
+
+
+                                <div id="texteditor" style="display:none;">
+                                    <textarea id="Content"></textarea>
+                                    <button class="email-block-btn email-block-btn-save" id="btn_texteditor">
+                                        <img src="/adminside/emailtemplate/img/save.svg" alt=""> Save and Continue
+                                    </button>
+                                </div>
+                                <!-- button styles -->
+                                <div class="block-style-cont" id="btn_div" style="display:none;">
+                                    <h4 class="template-h-secondary mr-b-24">Button</h4>
+                                    <div class="block-style-form mr-b-16">
+                                        <label for="btntxtval" class="block-template-label ">Content</label>
+                                        <input type="text" id="btntxtval" placeholder="This is Button">
+                                    </div>
+                                    <div class="block-style-form mr-b-16">
+                                        <label for="btnLinkval" class="block-template-label">Link</label>
+                                        <input type="text" id="btnLinkval" placeholder="#">
+                                    </div>
+                                    <div class="block-input-single-row">
+                                        <div class="block-style-form mr-b-16">
+                                            <label for="btnbgColor" class="block-template-label">Background Color</label>
+                                            <input type="color" id="btnbgColor" value="#00145b" class="color-input">
+                                        </div>
+                                        <div class="block-style-form mr-b-16">
+                                            <label for="textColor" class="block-template-label">Text Color</label>
+                                            <input type="color" id="textColor" value="#fff" class="color-input">
+                                        </div>
+                                    </div>
+
+                                    <div class="block-style-form mr-b-16">
+                                        <label for="roundedcorner" class="block-template-label">Rounded Corners</label>
+                                        <input type="range" id="roundedcorner" min="1" max="100" value="0" class="block-slider">
+                                    </div>
+                                    <div class="block-style-form mr-b-16">
+                                        <label for="paddingButton" class="block-template-label">Padding</label>
+                                        <input type="range" id="paddingButton" min="1" max="100" value="0" class="block-slider">
+                                    </div>
+
+                                    <div class="block-style-form mr-b-16">
+                                        <label for="padding" class="block-template-label">Button Style</label>
+                                        <div class="block-input-single-row">
+                                            <div class="block-email-select">
+                                                <select name="position" id="btnalignment">
+                                                    <option value="start" selected>Left</option>
+                                                    <option value="Center">Center</option>
+                                                    <option value="end">Right</option>
+                                                </select>
+                                            </div>
+                                            <div class="block-email-select">
+                                                <select name="width" id="btnsize">
+                                                    <option value="fitText">Fit to Text</option>
+                                                    <option value="F">Full Width</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="email-block-btn email-block-btn-save" id="btnsavebtn" data-btnid="">
+                                        <img src="/adminside/emailtemplate/img/save.svg" alt=""> Save and Continue
+                                    </button>
+                                </div>
+                                <!-- image styles  -->
+                                <div id="imagestyle" style="display:none;">
+                                    <div class="block-style-cont">
+                                        <h4 class="template-h-secondary mr-b-24">Image</h4>
+                                        <div class="">
+                                            <img src="/adminside/emailtemplate/img/editimage.svg" height="150" width="150" style="object-fit:cover" id="imagepreview" alt="Alternate Text" />
+                                        </div>
+                                    </div>
+
+                                    <div class="block-style-form mr-b-16">
+                                        <label for="file-img" class="block-template-label ">Select File</label>
+                                        <input type="file" id="imageupload" />
+                                    </div>
+
+                                    <div class="block-style-form mr-b-16">
+                                        <label for="width" class="block-template-label">Width</label>
+                                        <input type="range" id="imageresize" min="1" data-imageid="" max="100" value="0" class="block-slider">
+                                    </div>
+                                    <div class="block-style-form mr-b-24">
+                                        <label for="rounded-corners" class="block-template-label">Rounded Corners</label>
+                                        <input type="range" id="imageRoundedCorner" data-imageid="" min="1" max="100" value="0" class="block-slider">
+                                    </div>
+
+                                    <button class="email-block-btn email-block-btn-save" id="btnimage_btn_editor">
+                                        <img src="/adminside/emailtemplate/img/save.svg" alt=""> Save and Continue
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+
+@section scripts{
+    <script type="text/html" id="emptyblock">
+                 <tr class="h1_remove">
+               <td>
+                   <div class="content-drop-box">
+                   <img src="~/adminside/emailtemplate/img/block-add.svg" alt="" class="mr-b-8" width="80" height="80"/>
+                   <div class="content-drop-box-text">
+                       <p class="p-heading-bold">
+                           Drag & drop <span>Content Block</span> here
+                       </p>
+                   </div>
+               </div>
+           </td>
+        <tr/>
+    </script>
+    <script src="/adminside/emailtemplate/js/jquery-ui.js"></script>
+    <script src="https://raw.githack.com/SortableJS/Sortable/master/Sortable.js"></script>
+    <script src="/ckeditor/ckeditor.js"></script>
+    <script src="/ckeditor/plugins/codesnippet/lib/highlight/highlight.pack.js"></script>
+    <script src="/adminside/emailtemplate/js/email.js"></script>
+
+    <div class="modal" id="emailtemplatepopup">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Template Details</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group d-none">
+                        <input id="TemplateID" value="@Model.TemplateID" class="d-none" />
+                    </div>
+                    <div class="form-group">
+                        <lable for="TemplateName">Email Tempalete Name</lable>
+                        <input class="form-control" type="text" id="TemplateName" value="@Model.TemplateName" placeholder="Template Name" />
+                        <span class="TemplateNameerror"></span>
+                    </div>
+                    <div class="form-group">
+                        <lable for="subjectid">Email Subject</lable>
+                        <input class="form-control" type="text" id="subjectid" value="@Model.EmailSubject" placeholder="Email Subject" />
+                        <span class="subjecterror"></span>
+                    </div>
+                    <div class="form-group">
+                        <lable for="TemplateTypeid">Template Type</lable>
+                        <select id="TemplateTypeid">
+                            <option value="Sys">System Template</option>
+                            <option value="normal">Normal</option>
+                        </select>
+                        <span class="tempalteerror"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="submitemailtemplate">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+

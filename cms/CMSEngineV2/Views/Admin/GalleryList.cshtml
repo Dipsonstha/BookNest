@@ -1,0 +1,166 @@
+﻿@model ModelEntities.SystemManageModel.GallerySummary
+
+@{
+    ViewData["Title"] = "Gallery List";
+    int i = 0;
+    if (Model != null && Model.Filter != null)
+    {
+        i = (Model.Filter.Row * (Model.Filter.Fetch - 1)) - (Model.Filter.Fetch - 1);
+        if (i < 0)
+        {
+            i = 0;
+        }
+    }
+    string url = "/admin/gallerylist";
+}
+
+@section Filter {
+    <div class="filter_popup_wrapper">
+        <div class="close_btn_wrapper">
+            <a href="javascript:void(0)"><span class="lnr lnr-cross"></span></a>
+        </div>
+        <h3 class="filter_title">Filter</h3>
+        <form action="@url" method="get">
+            <div class="input-field">
+                <input asp-for="Filter.Search" type="text" class="validate">
+                <label asp-for="Filter.Search">Search</label>
+            </div>
+
+            <div class="input-field">
+                <input asp-for="Filter.IsVideo" type="checkbox" class="validate">
+                <label asp-for="Filter.IsVideo">Is Video</label>
+            </div>
+
+            <div class="input-field">
+                <button class="btn btn-primary">Search</button>
+            </div>
+        </form>
+    </div>
+}
+
+@section ListAction {
+    <section>
+        <div class="fixed-action-btn vertical">
+            <a class="btn-floating btn-large red pulse">
+                <i class="large material-icons">mode_edit</i>
+            </a>
+            <ul>
+                <li>
+                    <a class="btn-floating yellow darken-1 filter_list">
+                        <i class="fa fa-filter" aria-hidden="true"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/addalbum" class="btn-floating blue">
+                        <span class="lnr lnr-plus-circle"></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="inn-title">
+                <h4>@ViewData["Title"]</h4>
+            </div>
+            <div class="table_list_wrapper">
+                <table>
+                    <tr>
+                        <th>SN</th>
+                        <th>Cover Image</th>
+                        <th>Album Name</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                    @if (Model != null && Model.PageGallery != null && Model.PageGallery.Any())
+                    {
+                        @foreach (var item in Model.PageGallery)
+                        {
+                            i++;
+                            <tr class="dropdown_">
+                                <td>
+                                    <div class="serial_wrapper">
+                                        <span class="loop_num">@i</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <img src="@item.CoverImage" height="100" alt="Cover Image" />
+                                </td>
+                                <td>
+                                    <strong>@item.GalleryName</strong>
+                                    <div>
+                                        <span class="pills caps rounded @(item.IsActive ? "primary" : "danger")">
+                                            @(item.IsActive ? "Active" : "Inactive")
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <p>@StringManuplation.ConvertDate(item.AddedOn)</p>
+                                </td>
+                                <td>
+                                    <div class="drop_menu_wrapper">
+                                        <a class='dropdown-trigger btn' href='javascript:void(0)' data-activates='drop_1_inner_@item.GalleryID'>
+                                            <i class="material-icons">more_vert</i>
+                                        </a>
+                                        <ul id='drop_1_inner_@item.GalleryID' class='dropdown-content'>
+                                            <li>
+                                                <a href="/admin/updatealbum?GalleryID=@item.GalleryID">
+                                                    <i class="fa fa-pencil" aria-hidden="true"></i> Edit
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:void(0);" data-id="@item.GalleryID" class="delete-gallery">
+                                                    <i class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5">No Data</td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(".delete-gallery").click(function () {
+                var galleryId = $(this).data("id");
+                var deleteUrl = '/admin/deletegallery'; // Adjust this URL if necessary
+
+                if (confirm("Are you sure you want to delete this gallery?")) {
+                    $.ajax({
+                        type: "POST",
+                        url: deleteUrl,
+                        data: JSON.stringify({ GalleryID: galleryId }),
+                        contentType: "application/json; charset=utf-8",
+                        success: function (response) {
+                            if (response.success) {
+                                alert("Gallery deleted successfully.");
+                                location.reload(); // Reload the page to reflect changes
+                            } else {
+                                alert("Failed to delete gallery. Please try again.");
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            alert("An error occurred while deleting the gallery.");
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}

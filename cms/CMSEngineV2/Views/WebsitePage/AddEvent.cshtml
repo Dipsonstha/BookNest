@@ -1,0 +1,179 @@
+﻿@model ModelEntities.BlogEntities.AppEventInfo
+@{
+
+    ViewData["Title"] = "Create Event";
+    Guid BlogID = Guid.Empty;
+    int i = 0;
+    string seologo = string.Empty;
+    int Length = 0; ;
+    string chkd = string.Empty;
+    if (Model != null && Model.Id != Guid.Empty)
+    {
+        BlogID = Model.Id;
+        ViewData["Title"] = "Update Event";
+    }
+
+}
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="addevent" asp-controller="WebsitePage" method="post" enctype="multipart/form-data">
+                        <div class="row" hidden>
+                            <div class="input-field col s6">
+                                <input asp-for="Id" value="@BlogID">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <input asp-for="EventName" class="validate" required>
+                                <label asp-for="EventName">Name</label>
+                                <span asp-validation-for="EventName" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <select asp-for="EventType" class='fstdropdown-select' asp-items="await dropdown.CollectionDrop(StaticKeys.EventType,false)">
+                                    <option value="">Select Event Type</option>
+                                </select>
+                                <label asp-for="EventType">Event Type</label>
+                            </div>
+
+                            <div class="input-field col s6">
+                                <input asp-for="Location" class="validate" required>
+                                <label asp-for="Location">Location</label>
+                                <span asp-validation-for="Location" class="text-danger"></span>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <textarea asp-for="Details" maxlength="500" class="materialize-textarea"></textarea>
+                                <label asp-for="Details">Description</label>
+                            </div>
+                        </div>
+                        @*  <div class="row">
+                            <div class="input-field col s12 m-20">
+                                <textarea asp-for="Content" class="materialize-textarea"></textarea>
+                                <label asp-for="Content">Description</label>
+                            </div>
+                        </div> *@
+                        @*  <div class="row">
+                            <div class="input-field col s12">
+                                <input asp-for="Keyword" class="validate">
+                                <label asp-for="Keyword">Keyword</label>
+                                <span asp-validation-for="Keyword" class="text-danger"></span>
+                            </div>
+                        </div> *@
+                        @* <div class="row upload_section ">
+                            <div class="input-field col s4">
+                                <h4>Seo Image</h4>
+                                <div class="file-field btn btn-upload">
+                                    <strong><span class="lnr lnr-cloud-upload"></span>Upload</strong>
+                                    <input name="seoimagepath" id="seoimagepath_file" type="file" data-imgid="seoimage" accept=".png, .jpg, .jpeg, .gif" class="btn tooltipped form-image-inputs" data-position="bottom" data-margin="100" data-tooltip="Seo Image">
+                                </div>
+
+                                @if (Model == null)
+                                {
+                                    <div class="file-path-wrapper hide">
+                                        <input asp-for="SeoImage" id="removeseoimage" class="file-path validate" type="text">
+                                    </div>
+                                }
+                                else
+                                {
+                                    if (!string.IsNullOrEmpty(Model.SeoImage))
+                                    {
+                                        seologo = Model.SeoImage;
+                                    }
+                                    <div class="file-path-wrapper ">
+                                        <input asp-for="SeoImage" id="removeseoimage" hidden class="file-path validate" value="@seologo" type="text">
+
+                                    </div>
+
+                                }
+                                <span asp-validation-for="SeoImage" class="text-danger"></span>
+                            </div>
+                            @if (!string.IsNullOrEmpty(seologo))
+                            {
+                                <div class="container input-field img-wrap">
+                                    <a href="@seologo" data-lightbox="seoimagepath" class="img-a-div">
+                                        <img src="@seologo" height="70" id="seoimage" class="img-a-div" />
+                                    </a>
+                                    <button type="button" class="img-remove cross-button" data-remove="removedocumentheader">&times;</button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="container input-field img-wrap">
+                                    <a href="#" data-lightbox="seoimagepath" class="img-a-div">
+                                        <img src="~/images/collection/coll-3.jpg" height="70" id="seoimage" class="img-a-div" />
+                                    </a>
+                                    <button type="button" class="img-remove cross-button hide" data-remove="removeseoimage">&times;</button>
+                                </div>
+                            }
+
+                        </div> *@
+
+                        <div class="row">
+                            <div class="input-field col s4">
+                                <input asp-for="EventDate" type="date" class="validate" required>
+                                <label asp-for="EventDate">Event Date</label>
+                                <span asp-validation-for="EventDate" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="EventStart" type="time" class="validate" required>
+                                <label asp-for="EventStart"> Start Time</label>
+                                <span asp-validation-for="EventStart" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="EventEnd" type="time" class="validate" required>
+                                <label asp-for="EventEnd">Event End</label>
+                                <span asp-validation-for="EventEnd" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="OrderNo" class="validate" required>
+                                <label asp-for="OrderNo">Order Number (e.g., 1,2,3)</label>
+                                <span asp-validation-for="OrderNo" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="input-label-check col s12">
+                                <input asp-for="IsActive" type="checkbox" class="filled-in" />
+                                <label asp-for="IsActive">Active</label>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a type="button" href="/websitepage/eventlist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/ckeditor/ckeditor.js"></script>
+    <script src="/ckeditor/plugins/codesnippet/lib/highlight/highlight.pack.js"></script>
+    <script src="~/ckeditor/styles.js"></script>
+    <script>
+        $(document).ready(function () {
+            var location = window.location.protocol + "//" + window.location.host;
+            CKEDITOR.replace('Content', {
+                filebrowserBrowseUrl: location + "/FileUpload/GetAllUploadedVideos",
+                filebrowserUploadUrl: location + "/FileUpload/UploadVideo",
+                filebrowserImageBrowseUrl: location + "/FileUpload/GetAllUploadedImages",
+                filebrowserImageUploadUrl: location + "/FileUpload/UploadSiteImage",
+            });
+        })
+    </script>
+}

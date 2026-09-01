@@ -1,0 +1,17 @@
+﻿@{
+}
+@if (ViewBag.Message != null)
+{
+    <div id="alert-div" class="alert @ViewBag.MC" role="alert">
+        <span class="closebtn btn_cross" data-modal="close " onclick="this.parentElement.style.display='none';">&times;</span>
+        <p>@ViewBag.Message</p>
+        <a href="javascript:void(0)" class="btn_cross closebtn" onclick="this.parentElement.style.display='none';"><img src="~/adminside/images/btn_cross.png" alt=""></a>
+        @*<a href="javascript:void(0)" class="btn_cross"><span class="lnr lnr-cross"></span></a>*@
+        <script>
+            setTimeout(function () {
+                $("#alert-div").remove();
+            }, 5000);
+        </script>
+    </div>
+
+}

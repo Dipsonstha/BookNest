@@ -1,0 +1,130 @@
+﻿@model ModelEntities.CommonEntities.CountryInfo
+@{
+    int countryid = 0;
+    int parentid = 0;
+    string parentname = string.Empty;
+    string flag = string.Empty;
+    string title = "Add Country";
+
+    bool state = true;
+    if (Model != null && Model.CountryID != 0 || Model != null && Model.ParentID != 0)
+    {
+        countryid = Model.CountryID;
+        parentid = Model.ParentID;
+        parentname = Model.CountryName;
+        flag = Model.Flag;
+
+    }
+    if (Model != null && Model.CountryID == 0 && Model.ParentID != 0)
+    {
+        title = "Add State";
+        state = false;
+    }
+    if (Model != null && Model.CountryID != 0 && Model.ParentID != 0)
+    {
+        title = "Add State";
+        state = false;
+    }
+
+}
+
+
+<div class="sb2-2-3">
+    <div class="row">
+
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@title</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="AddCountry" asp-controller="Collection" method="post" enctype="multipart/form-data">
+                        <div class="row" hidden>
+                            <div class="input-field col s6">
+                                <input asp-for="CountryID" value="@countryid">
+                                <input asp-for="ParentID" value="@parentid" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <input asp-for="Name" class="validate" required>
+                                <label asp-for="Name">Name</label>
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s6">
+                                <input asp-for="Nationality" class="validate">
+                                <label asp-for="Nationality">Nationality</label>
+                                <span asp-validation-for="Nationality" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s4">
+                                <input asp-for="Code" class="validate">
+                                <label asp-for="Code">Code</label>
+                                <span asp-validation-for="Code" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="Price" class="validate">
+                                <label asp-for="Price">Price</label>
+                                <span asp-validation-for="Price" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s4">
+                                <input asp-for="CurrencySymbol" class="validate">
+                                <label asp-for="CurrencySymbol">Currency Symbol</label>
+                                <span asp-validation-for="CurrencySymbol" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+
+                        </div>
+                        @*<div class="row hidden" >
+                                <div class="input-field col s12">
+                                    <select asp-for="ParentID" asp-items="@await new DropDown(appCollection).CollectionDrop();" class=""></select>
+
+                                    <label>Parent Name</label>
+                                </div>
+                            </div>*@
+                        @if (state)
+                        {
+                            <div class="row">
+                                <div class="file-field input-field">
+                                    <div class="btn">
+                                        <span>Upload</span>
+                                        <input name="countryFlag" type="file" class="btn tooltipped" data-position="bottom" data-tooltip="Flag">
+                                    </div>
+
+                                    @if (Model == null)
+                                    {
+                                        <div class="file-path-wrapper">
+                                            <input asp-for="Flag" class="file-path validate" type="text">
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        if (string.IsNullOrEmpty(Model.Flag))
+                                        {
+                                            flag = Model.Flag;
+                                        }
+                                        <div class="file-path-wrapper">
+                                            <input asp-for="Flag" class="file-path validate" hidden value="@flag" type="text">
+                                            <img src="@flag" height="70" width="auto" />
+                                        </div>
+
+                                    }
+                                    <span asp-validation-for="Flag" class="text-danger"></span>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="waves-effect waves-light btn">Save</button>
+                                <a type="button" href="/collection/countrylist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

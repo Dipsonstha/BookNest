@@ -1,0 +1,20 @@
+@model ModelEntities.CmsBuilder.CmsPageInfo
+@{
+    var pageId = Model?.PageID ?? Guid.Empty;
+    ViewData["Title"] = pageId == Guid.Empty ? "Add Page" : "Update Page";
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    @await Html.PartialAsync("_PageForm", Model)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

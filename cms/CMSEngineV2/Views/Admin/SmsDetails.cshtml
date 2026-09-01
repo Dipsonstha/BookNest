@@ -1,0 +1,21 @@
+﻿@model ModelEntities.SystemManageModel.Sms
+<div class="row">
+    <div class="col s12">
+        <div class="tab-inn">
+            <form id="smsform" method="post" action="/admin/updatesms">
+                <div class="form-group row">
+                    <b asp-for="Url" class="col label_wrapper col-form-label">Url</b>
+                    <span class="form-control-plaintext">@Model.Url</span>
+                </div>
+                <div class="form-group row">
+                    <b asp-for="Token" class="col label_wrapper col-form-label">Token</b>
+                    <span class="form-control-plaintext">@Model.Token</span>
+                </div>
+                <div class="form-group row">
+                    <b asp-for="From" class="col label_wrapper col-form-label">From</b>
+                    <span class="form-control-plaintext">@Model.From</span>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

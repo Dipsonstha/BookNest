@@ -1,0 +1,101 @@
+﻿@model ModelEntities.SystemManageModel.SiteInfo
+
+<div class="row">
+    <div class="col s12">
+        <div class="tab-inn">
+            <form id="siteinfo" method="post" action="/appsettings/UpdateSms">
+                <div class="form-group row">
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Phone No</b>
+                        <span class="form-control-plaintext">@Model.PhoneNumber</span>
+                    </div>
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Email</b>
+                        <span class="form-control-plaintext">@Model.Email</span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Location</b>
+                        <span class="form-control-plaintext">@Model.Location</span>
+                    </div>
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">City</b>
+                        <span class="form-control-plaintext">@Model.City</span>
+                    </div>
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Postal Code</b>
+                        <span class="form-control-plaintext">@Model.PostalCode</span>
+                    </div>
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Country</b>
+                        <span class="form-control-plaintext">@Model.Country</span>
+                    </div>
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Facebook</b>
+                        <span class="form-control-plaintext">@Model.Facebook</span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Logo</b>
+                        <img src="@Model.Logo" height="70" />
+                    </div>
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Twitter</b>
+                        <span class="form-control-plaintext">@Model.Twitter</span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Instagram</b>
+                        <span class="form-control-plaintext">@Model.Instagram</span>
+                    </div>
+                    @* <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Instagram Page Name</b>
+                        <span class="form-control-plaintext">@Model.InstagramPageName</span>
+                    </div> *@
+                </div>
+                <div class="form-group  row">
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">GoogleAnalytics</b>
+                        <span class="form-control-plaintext">@Model.GoogleAnalytics</span>
+                    </div>
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Website Name</b>
+                        <span class="form-control-plaintext">@Model.WebsiteName</span>
+                    </div>
+                </div>
+                <div class="form-group  row">
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Description</b>
+                        <span class="form-control-plaintext">@Model.Description</span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Google API Key</b>
+                        <input type="text" class="form-control" name="GoogleApiKey" value="@Model.GoogleApiKey" placeholder="Enter Google API Key" />
+                    </div>
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Google Place ID</b>
+                        <input type="text" class="form-control" name="GooglePlaceId" value="@Model.GooglePlaceId" placeholder="Enter Google Place ID" />
+                    </div>
+                </div>
+
+                <!-- Adding PageId and AccessToken fields here -->
+                <div class="form-group row">
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Facebook Page ID</b>
+                        <input type="text" class="form-control" name="PageId" value="@Model.PageId" placeholder="Enter Facebook Page ID" />
+                    </div>
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Facebook Access Token</b>
+                        <input type="text" class="form-control" name="AccessToken" value="@Model.AccessToken" placeholder="Enter Facebook Access Token" />
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

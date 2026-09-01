@@ -1,0 +1,63 @@
+@model ModelEntities.CmsBuilder.CmsPageInfo
+@{
+    var pageId = Model?.PageID ?? Guid.Empty;
+    bool returnToBuilder = ViewData["ReturnToBuilder"] as bool? ?? false;
+    string cancelUrl = ViewData["CancelUrl"] as string ?? "/cmsbuilder/pagelist";
+}
+<form asp-action="AddPage" asp-controller="CmsBuilder" method="post">
+    @if (returnToBuilder)
+    {
+        <input type="hidden" name="returnToBuilder" value="true" />
+    }
+    <div class="row" hidden>
+        <div class="input-field col s6">
+            <input asp-for="PageID" value="@pageId">
+        </div>
+    </div>
+    <div class="row">
+        <div class="input-field col s6">
+            <input asp-for="Title" class="validate" required>
+            <label asp-for="Title">Title</label>
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div class="input-field col s6">
+            <input asp-for="Slug" class="validate" required>
+            <label asp-for="Slug">Slug (used in /page/{slug})</label>
+            <span asp-validation-for="Slug" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="input-field col s6">
+            <select asp-for="Status">
+                <option value="0">Draft</option>
+                <option value="1">Published</option>
+            </select>
+            <label asp-for="Status">Status</label>
+        </div>
+        <div class="input-field col s6">
+            <select asp-for="PageType">
+                <option value="Generic">Generic</option>
+                <option value="Home">Home</option>
+                <option value="Landing">Landing</option>
+                <option value="About">About</option>
+                <option value="Services">Services</option>
+                <option value="Contact">Contact</option>
+                <option value="Gallery">Gallery</option>
+                <option value="Blog">Blog</option>
+            </select>
+            <label asp-for="PageType">Page Type</label>
+        </div>
+    </div>
+    <div class="row">
+        <div class="input-label-check col s12">
+            <input asp-for="IsActive" type="checkbox" class="filled-in" />
+            <label asp-for="IsActive">Active</label>
+        </div>
+    </div>
+    <div class="row">
+        <div class="input-field btn_safe_cnc col s12">
+            <button type="submit" class="btn btn-success">Save</button>
+            <a type="button" href="@cancelUrl" class="waves-effect waves-light btn btn-danger">Cancel</a>
+        </div>
+    </div>
+</form>

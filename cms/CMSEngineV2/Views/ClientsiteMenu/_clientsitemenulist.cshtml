@@ -1,0 +1,88 @@
+﻿@model IEnumerable<ModelEntities.WebClientMenuInfo.ClientMenuInfo>
+@{
+
+    string parent = string.Empty;
+    string subparent = string.Empty;
+}
+
+<div class="col s12 l6">
+    <div class="box-inn-sp">
+        <div class="inn-title">
+            <h4>Client Menu List</h4>
+        </div>
+        <div class="tab-inn">
+            <div class="table-responsive table-desi">
+                <div class="sb2-13">
+                    <ul class="collapsible" data-collapsible="accordion" id="menuparentsortable">
+                        @if (Model != null)
+                        {
+                            @foreach (var item in Model)
+                            {
+                                @if (item.MenuName != parent && item.ParentID == Guid.Empty)
+                                {
+                                    parent = item.MenuName;
+                                    <li data-index="@item.MenuGUID" data-position="@item.OrderID" class="parent_list">
+                                        <a href="javascript:void(0);" class="collapsible-header">
+
+                                            @if (item.MenuType == 1)
+                                            {
+                                                @item.MenuName <span>(H)</span>
+                                            }
+                                            else if (item.MenuType == 5)
+                                            {
+                                                <span>@item.MenuName (F)</span>
+                                            }
+                                            else
+                                            {
+                                                @item.MenuName
+                                            }
+                                            <span class="btn_action">
+                                                <i data-id="@item.MenuGUID" data-deleteurl="/clientsitemenu/deletewebsiteparentmenu" class="fa fa-trash deletethis" id="icon-place">  </i>
+                                                <i data-MenuID="@item.MenuGUID" class="fa fa-pencil editwebsitemenuthis" id="icon-place"></i>
+                                            </span>
+                                        </a>
+                                        <div class="collapsible-body left-sub-menu">
+                                            <ul id="menuchildsortable" class="collapsible menuchildsortable" data-collapsible="accordion">
+                                                @foreach (var submenu in Model)
+                                                {
+                                                    @if (submenu.ParentID == item.MenuGUID)
+                                                    {
+                                                        <li data-index="@submenu.MenuGUID" data-position="@submenu.OrderID" class="child_list">
+                                                            <a href="javascript:void(0);" class="collapsible-header">
+                                                                @submenu.MenuName
+                                                                <i data-id="@submenu.MenuGUID" data-deleteurl="/clientsitemenu/deletewebsiteparentmenu" class="fa fa-trash deletethis" id="icon-place">  </i>
+                                                                <i data-MenuID="@submenu.MenuGUID" class="fa fa-pencil editwebsitemenuthis" id="icon-place"></i>
+                                                            </a>
+                                                            <div class="collapsible-body left-sub-menu">
+                                                                <ul id="menuchildsortable" class="collapsible menuchildsortable" data-collapsible="accordion">
+                                                                    @foreach (var itemMenu in Model)
+                                                                    {
+                                                                        @if (itemMenu.ParentID == submenu.MenuGUID)
+                                                                        {
+                                                                            <li data-index="@itemMenu.MenuGUID" data-position="@itemMenu.OrderID" class="child_list">
+                                                                                <a href="javascript:void(0);" class="collapsible-header">
+                                                                                    @itemMenu.MenuName
+                                                                                    <i data-id="@itemMenu.MenuGUID" data-deleteurl="/clientsitemenu/deletewebsiteparentmenu" class="fa fa-trash deletethis" id="icon-place">  </i>
+                                                                                    <i data-MenuID="@itemMenu.MenuGUID" class="fa fa-pencil editwebsitemenuthis" id="icon-place"></i>
+                                                                                </a>
+                                                                            </li>
+                                                                        }
+                                                                    }
+                                                                </ul>
+                                                            </div>
+                                                        </li>
+                                                    }
+                                                }
+                                            </ul>
+                                        </div>
+
+                                    </li>
+                                }
+                            }
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

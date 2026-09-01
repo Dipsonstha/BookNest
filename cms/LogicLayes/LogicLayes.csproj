@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CommonServices\CommonServices.csproj" />
+    <ProjectReference Include="..\DapperCrud\DapperCrud.csproj" />
+    <ProjectReference Include="..\ModelEntities\ModelEntities.csproj" />
+    <ProjectReference Include="..\SQLHelpers\SQLHelpers.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="GetAppSettingData\" />
+    <Folder Include="Services\Gallery\" />
+  </ItemGroup>
+
+</Project>

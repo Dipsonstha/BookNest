@@ -1,0 +1,98 @@
+﻿@model IEnumerable<ModelEntities.MenuEntities.ParentMenuManagement>
+
+    @{
+        string parent = string.Empty;
+        string subparent = string.Empty;
+    }
+
+    <div class="box-inn-sp">
+        <div class="inn-title">
+            <h4>Menu List</h4>
+        </div>
+        <div class="tab-inn">
+            <div class="table-responsive table-desi">
+                <div class="sb2-13">
+                    <ul class="collapsible" data-collapsible="accordion" id="parentsortable">
+                        @if (Model != null)
+                        {
+                            @foreach (var item in Model)
+                            {
+                                @if (item.MenuName != parent && item.ParentID == Guid.Empty)
+                                {
+                                    parent = item.MenuName;
+                                    <li data-index="@item.MenuID"  data-position="@item.OrderID">
+                                        <a href="javascript:void(0);" class="collapsible-header">
+                                            @item.MenuName
+                                            <i data-id="@item.MenuID" data-deleteurl="/admin/deleteparentmenu" class="fa fa-trash deletethis" id="icon-place">  </i>
+                                            <i data-menuID="@item.MenuID" class="fa fa-pencil editmenuthis" id="icon-place"></i>
+                                        </a>
+                                        <div class="collapsible-body left-sub-menu" style=" padding-left: 10px;">
+                                            <ul id="childsortable" class="collapsible childsortable" data-collapsible="accordion">
+                                                @foreach (var submenu in Model.OrderBy(x=>x.OrderID))
+                                                {
+                                                    @if (submenu.ParentID == item.MenuID)
+                                                    {
+                                                        <li data-index="@submenu.MenuID" data-position="@submenu.OrderID">
+                                                            <a href="javascript:void(0);" class="collapsible-header">
+                                                                @submenu.MenuName 
+                                                                <i data-id="@submenu.MenuID" data-deleteurl="/admin/deleteparentmenu" class="fa fa-trash deletethis" id="icon-place">  </i>
+                                                                <i data-menuID="@submenu.MenuID" class="fa fa-pencil editmenuthis" id="icon-place"></i>
+                                                            </a>
+                                                            <div class="collapsible-body left-sub-menu" style=" padding-left: 10px;">
+                                                                <ul class="collapsible navmenu" data-collapsible="accordion">
+                                                                    @foreach (var child in Model)
+                                                                    {
+                                                                        @if (child.ParentID == submenu.MenuID)
+                                                                        {
+                                                                            <li data-index="@child.MenuID" data-position="@child.OrderID">
+                                                                                <a href="javascript:void(0);" class="collapsible-header">
+                                                                                    @child.MenuName
+                                                                                    <i data-id="@child.MenuID" data-deleteurl="/admin/deleteparentmenu" class="fa fa-trash deletethis" id="icon-place">  </i>
+                                                                                    <i data-menuID="@child.MenuID" class="fa fa-pencil editmenuthis" id="icon-place"></i>
+                                                                                </a>
+                                                                                <div class="collapsible-body left-sub-menu" style=" padding-left: 10px;">
+                                                                                    <ul class="navsubmenu">
+                                                                                        @foreach (var subchild in Model)
+                                                                                        {
+                                                                                            @if (subchild.ParentID == child.MenuID)
+                                                                                            {
+                                                                                                <li data-index="@subchild.MenuID" data-position="@subchild.OrderID">
+                                                                                                    <a href="javascript:void(0);" class="collapsible-header">
+                                                                                                        @subchild.MenuName
+                                                                                                        <i data-id="@subchild.MenuID" data-deleteurl="/admin/deleteparentmenu" class="fa fa-trash deletethis" id="icon-place">  </i>
+                                                                                                        <i data-menuID="@subchild.MenuID" class="fa fa-pencil editmenuthis" id="icon-place"></i>
+                                                                                                    </a>
+                                                                                                </li>
+                                                                                            }
+                                                                                        }
+                                                                                    </ul>
+                                                                                </div>
+
+                                                                            </li>
+                                                                        }
+                                                                    }
+                                                                </ul>
+                                                            </div>
+
+                                                        </li>
+                                                    }
+                                                }
+                                            </ul>
+                                        </div>
+
+                                    </li>
+                                }
+                            }
+                        }
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <style>
+
+    #icon-place {
+        float: right;
+    }
+</style>

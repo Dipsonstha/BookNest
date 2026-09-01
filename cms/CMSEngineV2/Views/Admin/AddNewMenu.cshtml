@@ -1,0 +1,20 @@
+﻿@model IEnumerable<ModelEntities.MenuEntities.ParentMenuManagement>
+@{
+    ModelEntities.MenuEntities.ParentMenuManagement menuModel = new ModelEntities.MenuEntities.ParentMenuManagement();
+    ViewData["Title"]= "Admin Menu";
+}
+<div class="sb2-2-3">
+    <div class="row add_menu_parent">
+        <div class="col m12 l6">
+            <div id="menuAddSection">
+                @await Html.PartialAsync("_AddMenu", menuModel)
+            </div>
+        </div>
+        <div class="col m12 l6">
+            @await Html.PartialAsync("ListMenu")
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/AdminSide/js/jquery-ui.min.js"></script>
+}

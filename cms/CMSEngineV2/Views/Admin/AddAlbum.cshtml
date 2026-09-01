@@ -1,0 +1,227 @@
+﻿@model ModelEntities.SystemManageModel.GalleryInfo
+
+@{
+    ViewData["Title"] = Model.GalleryID != Guid.Empty ? "Update Gallery" : "Add Gallery";
+    string actionName = Model.GalleryID != Guid.Empty ? "UpdateAlbum" : "AddAlbum";
+}
+
+<div class="box-inn-sp form_wrapper">
+    <div class="inn-title">
+        <h4>@ViewData["Title"]</h4>
+    </div>
+    <div class="box">
+        <form asp-action="@actionName" asp-controller="Admin" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="GalleryID" value="@Model.GalleryID" />
+
+            <div class="row">
+                <div class="input-field col s12">
+                    <label asp-for="GalleryName">Gallery Name</label>
+                    <input asp-for="GalleryName" class="validate"  />
+                    <span asp-validation-for="GalleryName" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="input-field col s6">
+                    <label asp-for="Category">Category (e.g. Events, Team, Products)</label>
+                    <input asp-for="Category" class="validate" />
+                </div>
+                <div class="input-label-check col s6">
+                    <input asp-for="IsFeatured" type="checkbox" class="filled-in" />
+                    <label asp-for="IsFeatured">Featured</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="input-field col s12">
+                    <input type="checkbox" asp-for="IsVideo" />
+                    <label asp-for="IsVideo">Is Video</label>
+                </div>
+            </div>
+            <div class="row videoshow">
+                <div class="input-field col s12">
+                    <p>Note: only paste the Embed link. eg:https://www.youtube.com/embed/PkjeuHyerr  </p>
+                    <label asp-for="VideoLink">Video Link</label>
+                    <input asp-for="VideoLink" class="validate"  />
+                    <span asp-validation-for="VideoLink" class="text-danger"></span>
+                 
+                </div>
+               
+            </div>
+
+            <div class="row imageshow">
+                <div class="input-field col s12">
+                    <label>Cover Image</label>
+                    @if (Model != null && !string.IsNullOrEmpty(Model.CoverImage))
+                    {
+                        <img height="100" src="@Model.CoverImage" />
+                        <input type="hidden" asp-for="CoverImage" value="@Model.CoverImage" />
+                    }
+                    <input type="file" name="CoverImage" class="form-control-file" />
+                    <span asp-validation-for="CoverImage" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row imageshow">
+                <div class="input-field col s12">
+                    <label>Images</label>
+                    <input type="file" name="file" multiple class="form-control-file" />
+                    @if (Model != null && !string.IsNullOrEmpty(Model.Image))
+                    {
+                        <div class="image-preview">
+                            @foreach (var item in StringManuplation.GetArray(Model.Image))
+                            {
+                                <div class="image-container">
+                                    <img height="100" src="@item" />
+                                    <button type="button" data-url="@item" class="btn-remove">
+                                        Remove
+                                    </button>
+                                </div>
+                            }
+                        </div>
+                        <input type="hidden" asp-for="Image" value="@Model.Image" />
+                        <input type="hidden" asp-for="DeleteImg" value="@Model.DeleteImg" />
+                    }
+                    <span asp-validation-for="Image" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-field col s12">
+                    <input type="checkbox" asp-for="IsActive" />
+                    <label asp-for="IsActive">Is Active</label>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-field btn_safe_cnc col s12">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a href="/admin/gallerylist" class="btn btn-danger">Cancel</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var deleteimg = "@Model.DeleteImg";
+            $("button[data-url]").click(function () {
+                var currenturl = $(this).attr('data-url');
+                deleteimg = deleteimg + "," + currenturl;
+                var img = $("input[name='Image']").val();
+                img = img.replace(currenturl + ",", "").replace(currenturl, "");
+                $("input[name='Image']").val(img);
+                $("input[name='DeleteImg']").val(deleteimg);
+                $(this).closest('div').remove();
+            });
+        });
+
+        $("#IsVideo").click(function(){
+
+            let isvideo= $(this).is(':checked');
+             $(".videoshow").hide();
+             $(".imageshow").show();
+            if(isvideo){
+                $(".videoshow").show();
+                $(".imageshow").hide();
+            }
+
+        })
+
+
+    </script>
+}
+
+<style>
+    .box-inn-sp {
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background-color: #fff;
+        margin-top: 20px;
+    }
+
+    .inn-title {
+        background-color: rgba(42, 52, 107, 0.86);
+        color: white;
+        padding: 10px;
+        text-align: center;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .input-field {
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    input[type="text"], input[type="file"], select, textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    .form-control-file {
+        padding: 5px;
+    }
+
+    .text-danger {
+        color: red;
+        font-size: 0.9em;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        color: white;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .btn:hover {
+        opacity: 0.8;
+    }
+
+    .image-preview {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .image-container {
+        position: relative;
+    }
+
+        .image-container img {
+            height: 100px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+    .btn-remove {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        background-color: red;
+        color: white;
+        border: none;
+        padding: 3px 5px;
+        cursor: pointer;
+        border-radius: 3px;
+    }
+</style>

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cmsenginev2-web",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "CMSEngineV2/CMSEngineV2.csproj", "--urls", "http://localhost:5183"],
+      "port": 5183
+    }
+  ]
+}

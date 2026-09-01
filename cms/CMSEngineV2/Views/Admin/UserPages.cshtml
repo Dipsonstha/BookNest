@@ -1,0 +1,25 @@
+﻿@model List<ModelEntities.SystemManageModel.UserPage>
+
+@{
+    ViewData["Title"] = "User Pages";
+}
+
+<h2>Facebook Pages</h2>
+
+@if (Model != null && Model.Any())
+{
+    <ul class="list-group">
+        @foreach (var pageItem in Model)  
+        {
+            <li class="list-group-item">
+                <h4>@pageItem.PageName</h4>  
+                <p>Page ID: @pageItem.PageId</p>  
+                <a href="@Url.Action("PageFeed", "Admin", new { pageId = pageItem.PageId })" class="btn btn-info">View Feed</a>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p>No pages found.</p>
+}

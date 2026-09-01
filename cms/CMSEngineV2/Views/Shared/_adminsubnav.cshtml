@@ -1,0 +1,84 @@
+﻿@using ModelEntities.MenuEntities
+@{
+    AppMenuSummary menu = (AppMenuSummary)ViewBag.MenuList;
+    string breadcrum = string.Empty;
+    string navactive = string.Empty;
+    string hassubmenu=string.Empty;
+}
+<div class="extra_menu_list">
+    @if (menu != null)
+    {
+        if (menu.lstshowmenunav.Where(x => x.MenuType == 3).Any())
+        {
+            <button class="sub_nav_toggle" type="button"><span class="lnr lnr-menu-circle"></span></button>
+        }
+        @foreach (var item in menu.lstmenu.Where(x => x.MenuType == 2))
+        {
+            <ul class="parent_menu hide @item.MenuID">
+                @foreach (var sub in menu.lstmenu.Where(x => x.MenuType == 3 && x.ParentID == item.MenuID))
+                {
+                    <li>
+                        <a href="@sub.MenuUrl">@sub.MenuName</a>
+                        @{
+                            menu.lstSelectmenu = menu.lstmenu.Where(x => x.ParentID == sub.MenuID).ToList();
+                        }
+                        @if (menu.lstSelectmenu != null && menu.lstSelectmenu.Count != 0)
+                        {
+                            <ul class="sub_menu">
+                                @foreach (var itm in menu.lstSelectmenu)
+                                {
+                                    <li><a href="@itm.MenuUrl">@itm.MenuName</a></li>
+                                }
+                            </ul>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+        
+        {
+            if(menu.lstSelectmenu.Count<0){
+                hassubmenu="sub_menu_parent";
+
+        }
+            
+
+        }
+        <ul class="parent_menu @hassubmenu">
+            @foreach (var sub in menu.lstshowmenunav.Where(x => x.MenuType == 3))
+            {
+                {
+                    navactive = string.Empty;
+                }
+                if (sub.MenuID == menu.objnavmenu.MenuID)
+                {
+                    navactive = "parent_menu_active";
+                }
+                <li class="@navactive">
+                    <a href="@sub.MenuUrl">@sub.MenuName</a>
+                    @{
+                        menu.lstSelectmenu = menu.lstSubnavmenu.Where(x => x.ParentID == sub.MenuID).ToList();
+                    }
+                    @if (menu.lstSelectmenu != null && menu.lstSelectmenu.Count != 0)
+                    {
+                        <ul class="sub_menu">
+                            @foreach (var itm in menu.lstSelectmenu)
+                            {
+                                if (itm.MenuUrl.ToLower() == menu.CurrentUrl)
+                                {
+                                    <li><a class="list_active" href="@itm.MenuUrl">@itm.MenuName</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="@itm.MenuUrl">@itm.MenuName</a></li>
+                                }
+
+                            }
+                        </ul>
+                    }
+                </li>
+            }
+        </ul>
+    }
+
+</div>

@@ -1,0 +1,86 @@
+﻿@using ModelEntities.CommonEntities
+@using ModelEntities.Users
+@model SummaryPermission
+@{
+    List<AppRoleInfo> lstRole = new List<AppRoleInfo>();
+    ViewData["Title"] = "Permission Group";
+    string check = string.Empty;
+    int i = 0;
+    int index = 0;
+    string value = "false";
+    string controllername = string.Empty;
+
+}
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <form action="/permission/SavePermisson" method="post">
+                        <div class="row">
+                            
+                                <div class="input-label-radio col s6">
+                                    <select asp-for="RoleID" asp-items="await dropdown.GetRoleAsync()"></select>
+                                    <label asp-for="RoleID">Select Role</label>
+                                </div>
+
+                        </div>
+                        <div class="row">
+                            @foreach (var item in Model.LstPermissionGroup)
+                            {
+                                check = string.Empty;
+                                value = "false";
+                                int[] urlids = StringManuplation.StringToArrayInt(item.UrlID);
+                                if (PermissionServices.IsThisGroup(Model.RolePermission, urlids, item.PermissionName))
+                                {
+                                    check = "checked";
+                                    value = "true";
+                                }
+                                <div class="input-label-radio col s3">
+                                    <input name="urlids" id="checkbox-@item.PermissionID" value="@item.PermissionID" data-id="@item.PermissionID" type="checkbox" class="checksubcheckbox filled-in" @check>
+                                    <label for="checkbox-@item.PermissionID">@item.PermissionName</label>
+                                    @foreach (var itm in urlids)
+                                    {
+                                        {
+                                            index = Model.RolePermission.IndexOf(Model.RolePermission.Where(x => x.ACLKeyID == itm).FirstOrDefault());
+                                        }
+                                        <input type="hidden" name="RoleManageArray[@i].ACLKeyID" value="@Model.RolePermission[index].ACLKeyID">
+                                        <input type="hidden" name="RoleManageArray[@i].RoleID" value="@Model.RoleID">
+                                        <input type="hidden" name="RoleManageArray[@i].RoleACLID" value="@Model.RolePermission[index].RoleACLID">
+                                        <input type="hidden" data-val="@value" name="RoleManageArray[@i].Type" id="subcheckbox-@itm" value="@value" @check class="checkbox-@item.PermissionID">
+                                        i++;
+                                    }
+                                </div>
+                            }
+                            <div class="row">
+                                <div class="input-field btn_safe_cnc col s12">
+                                    <button type="submit" class="btn btn-success">Save</button>
+                                    <a href="@Url.Action("grouplist","permission")" class="btn btn-danger">Cancel</a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>
+        $("#RoleID").change(function () {
+            var roleid = $(this).val();
+            window.location.href = '/permission/givepermission?RoleID=' + roleid;
+        });
+        $(".checksubcheckbox").click(function () {
+            var id = $(this).attr('id');
+            if ($("." + id).val() == "true") {
+                $("." + id).val(false);
+            } else {
+                $("." + id).val(true);
+            }
+        });
+    </script>
+}

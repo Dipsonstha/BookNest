@@ -1,0 +1,72 @@
+﻿@model ModelEntities.Users.AppRoleInfo
+@{
+    List<ModelEntities.Users.AppRoleInfo> lstRole = new List<ModelEntities.Users.AppRoleInfo>();
+    int roleId = 0;
+    if (Model != null)
+    {
+        roleId = Model.RoleID;
+    }
+}
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box-inn-sp  form_wrapper">
+                <div class="inn-title">
+                    <h4>Add Role</h4>
+                </div>
+                <div class="tab-inn">
+                    <form method="post" asp-action="addrole" asp-controller="admin">
+                        <div class="row">
+                            @*<div class="input-field col s12">
+                                <select asp-for="CompanyGUID" asp-items="await dropdown.CompanyDropWithGuid(ViewBag.Profile.CompanyGUID)" required>
+                                    <option value="@Guid.Empty">@objRoleLanguageInfo.CompanyName</option>
+                                </select>
+                                <label asp-for="CompanyGUID">@objRoleLanguageInfo.CompanyName</label>
+                            </div>*@
+                        </div>
+
+                        @*<div class="row">
+                            <div class="input-field col s12">
+                                <select asp-for="AccessLevel"  required>
+                                    <option value="">Select Access Level</option>
+                                    <option value="1">Level 1</option>
+                                    <option value="2">Level 2</option>
+                                    <option value="3">Level 3</option>
+                                    <option value="4">Level 4</option>
+                                </select>
+                                <label asp-for="AccessLevel">Access Level</label>
+                            </div>
+                        </div>*@
+                        <div>
+                            <input asp-for="RoleID" value="@roleId" type="number" class="validate hide">
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <input asp-for="RoleName" type="text" class="validate" required>
+                                <label asp-for="RoleName">RoleName</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-label-radio col s12">
+                                <input type="checkbox" class="filled-in" asp-for="IsSystemRole" />
+                                <label asp-for="IsSystemRole">Is System Role</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-label-radio col s12">
+                                <input type="checkbox" class="filled-in" asp-for="IsActive" />
+                                <label asp-for="IsActive">Is Active</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="@Url.Action("rolelist","admin")" class="btn btn-danger">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

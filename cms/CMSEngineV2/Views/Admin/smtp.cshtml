@@ -1,0 +1,64 @@
+﻿@model ModelEntities.SystemManageModel.Smtp
+@{
+
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="tab-inn">
+            <form id="smtpform" method="post" action="/admin/updatesmtp">
+                <div class="row">
+                    <input type="hidden" value="@ViewBag.smtpAppId" asp-for="AppId" />
+                    <div class="input-field col s6">
+                        <input asp-for="SmtpServerAddress" required="required" type="text" class="validate">
+                        <label for="SmtpServerAddress">SMTP Server Address</label>
+                        <span asp-validation-for="SmtpServerAddress"></span>
+                    </div>
+                    <div class="input-field col s6">
+                        <input asp-for="SmtpPort" type="text" required="required" class="validate">
+                        <label for="Smtpport">SMTP Port</label>
+                        <span asp-validation-for="SmtpPort"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s6">
+                        <input asp-for="Email" type="email" required="required" class="validate">
+                        <label for="Email">Email Address</label>
+                        <span asp-validation-for="Email"></span>
+
+                    </div>
+                    <div class="input-field col s6">
+                        <input asp-for="Password" type="text" required="required" class="validate">
+                        <label for="Password">Password</label>
+                        <span asp-validation-for="Password"></span>
+
+                    </div>
+                    <div class="input-field col s12">
+                        <input asp-for="Name" type="text" required="required" class="validate">
+                        <label for="Name">Name</label>
+                        <span asp-validation-for="Name"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s6">
+                        <input asp-for="CCEmail" type="email" required="required" class="validate">
+                        <label for="CCEmail">CC Email Address</label>
+                        <span asp-validation-for="CCEmail"></span>
+
+                    </div>
+                    <div class="input-field col s6">
+                        <input asp-for="CCName" type="text" required="required" class="validate">
+                        <label for="CCName">CC Name</label>
+                        <span asp-validation-for="CCName"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field btn_safe_cnc col s12">
+                        <button type="submit" class="btn  btn-sm  btn-primary">Submit</button>
+                        <a href="javascript:void(0)" class="btn btn-red cancelsmtpbtn btn-sm  btn"> Cancel</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

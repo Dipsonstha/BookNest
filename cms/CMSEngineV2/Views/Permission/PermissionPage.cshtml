@@ -1,0 +1,106 @@
+﻿@model IEnumerable<RolePermission>
+
+@{
+    int i = 0;
+    long roleid = 0;
+    if (Model != null && Model.Count() > 0 && Model.FirstOrDefault().RoleId != 0)
+    {
+        roleid = Model.FirstOrDefault().RoleId;
+    }
+    string chkd = string.Empty;
+    string val = "false";
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box-inn-sp">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <form action="/permission/updatepermissionpage" id="permisionform" method="post">
+                        <div class="row">
+                            <div class="col s12">
+                                <label for="rolePermssionselect">Select Role </label>
+                                <select id="rolePermssionselect" name="RolePermission[@i].RoleId" data-roleid="@Model.FirstOrDefault().RoleId" asp-items="await dropdown.GetRoleAsync()"></select>
+                            </div>
+                        </div>
+                        @foreach (var item in Model.GroupBy(x => x.ControllerName))
+                        {
+                            {
+                                chkd = string.Empty;
+                            }
+                            <div class="row ">
+                                <div class="col s12">
+                                    <input type="checkbox" class="@item.Key input_check select_all filled-in" data-id="@item.Key" id="@item.Key" value="@val" name="RolePermission[@i].HavePermission" @chkd>
+                                    <label for="@item.Key" style="font-weight:600;color:black;"> Controller @item.Key  Select All</label><br>
+                                </div>
+                            </div>
+
+                            <div class="row" style="padding:30px;">
+
+                                @foreach (var route in Model.Where(x => x.ControllerName == item.Key))
+                                {
+                                    route.RouteUrl = route.ActionUrl;
+                                    {
+                                        chkd = string.Empty;
+                                        val = "false";
+                                    }
+                                    if (route.HavePermission)
+                                    {
+                                        val = "true";
+                                        chkd = "checked";
+                                    }
+                                    <div class="col s6">
+                                        <input type="hidden" value="@route.AppControllerUrlId" name="RolePermission[@i].AppControllerUrlId">
+                                        <input type="checkbox" class="input_check @item.Key filled-in" id="@route.ActionUrl" value="@val" name="RolePermission[@i].HavePermission" @chkd>
+                                        <label for="@route.RouteUrl"> @route.ActionUrl</label><br>
+                                    </div>
+                                    { i++; }
+                                }
+                            </div>
+                        }
+                        <div class="showlist_btn_wrapper">
+                            <button type="submit" class="btn btn-success">Save</button>
+                            <a href="/permission/showlist" class="btn btn-danger">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            $("#rolePermssionselect").val($("#rolePermssionselect").data("roleid"));
+        $("#rolePermssionselect").material_select();
+        $("#rolePermssionselect").change(function () {
+            let val = $(this).val();
+            window.location.href = "/permission/permissionpage?id=" + val;
+        })
+
+        $(".input_check").click(function () {
+            if ($(this).is(':checked')) {
+                $(this).val(true);
+            } else {
+                $(this).val(false);
+            }
+
+        })
+                });
+
+        $('.select_all').on('click', function () {
+            var id = $(this).attr("data-id")
+            $("." + id).prop("checked", $(this).prop("checked"));
+            if ($("." + id).is(':checked')) {
+                $("." + id).val(true);
+            } else {
+                $("." + id).val(false);
+            }
+        })
+    </script>
+
+}

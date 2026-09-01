@@ -1,0 +1,17 @@
+﻿@model IEnumerable<ModelEntities.WebClientMenuInfo.ClientMenuInfo>
+@{
+    ModelEntities.WebClientMenuInfo.ClientMenuInfo menuModel = new ModelEntities.WebClientMenuInfo.ClientMenuInfo();
+
+}
+<div class="sb2-2-3">
+    <div class="row website_menu_wrapper">
+        <div id="websitemenuAddSection" class="col s12 l6">
+            @await Html.PartialAsync("_editclientsitemenu", menuModel)
+        </div>
+        @await Html.PartialAsync("_clientsitemenulist")
+    </div>
+</div>
+@section Scripts{
+    <script src="~/AdminSide/js/jquery-ui.min.js"></script>
+    <script src="~/AdminSide/js/clientsitemenusortorder.js"></script>
+}

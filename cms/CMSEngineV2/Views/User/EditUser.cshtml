@@ -1,0 +1,84 @@
+﻿@model ModelEntities.Users.EditProfileInfo
+@{
+    string parentname = string.Empty;
+    string image = string.Empty;
+    Guid CategoryGUID = Guid.Empty;
+    string gender = "Gender";
+}
+<div class="sb2-2-2">
+    <ul>
+        <li>
+            <a href="#"><i class="fa fa-home" aria-hidden="true"></i>Home</a>
+        </li>
+        <li class="active-bre">
+            <a href="#">User</a>
+        </li>
+    </ul>
+</div>
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>Edit User</h4>
+                </div>
+                <div class="tab-inn">
+                    <div class="collapse_wrapper">
+                        <div class="collapse_heading">
+                            <strong class="head_txt active">User Info</strong>
+                            <div class="collapse_content">
+                                <form action="/user/updateuser" method="post">
+                                    <input asp-for="UserID" class="validate hide" required>
+                                    <div class="row">
+                                        <div class="input-field col s6">
+                                            <input asp-for="FirstName" class="validate" required>
+                                            <label asp-for="FirstName">First Name</label>
+                                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                                        </div>
+                                        <div class="input-field col s6">
+                                            <input asp-for="LastName" class="validate">
+                                            <label asp-for="LastName">Last Name</label>
+                                            <span asp-validation-for="LastName" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field col s6">
+                                            <label asp-for="RoleID">Role</label>
+                                            <select asp-for="RoleID" asp-items="await dropdown.GetRoleAsync()">
+                                                <option value="0">Select Role</option>
+                                            </select>
+                                        </div>
+                                        <div class="input-field col s6">
+                                            <label asp-for="Gender">Gender</label>
+                                            <select asp-for="Gender" asp-items="await dropdown.CollectionDrop(gender,true)">
+                                                <option value="0">Select Gender</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field col s6">
+                                            <input asp-for="EmailID" class="validate" />
+                                            <label asp-for="EmailID">Email ID</label>
+                                            <span asp-validation-for="EmailID" class="text-danger"></span>
+                                        </div>
+                                        <div class="input-field col s6">
+                                            <input asp-for="MobileNumber" class="validate" required>
+                                            <label asp-for="MobileNumber">Mobile Number</label>
+                                            <span asp-validation-for="MobileNumber" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field btn_safe_cnc col s12">
+                                            <button type="submit" class="waves-effect waves-light btn">Save</button>
+                                            <a type="button" href="/user/userlist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

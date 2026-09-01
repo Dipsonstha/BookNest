@@ -1,0 +1,66 @@
+@model ModelEntities.CmsBuilder.PageRenderModel
+@*
+    The site's design system, written into the page head.
+
+    Three things go out here and nothing else:
+      1. a font request for whatever families the theme actually uses,
+      2. every design token as a CSS custom property,
+      3. a link to the stylesheet that consumes them.
+
+    The token block is generated from the resolved theme, so a token added to
+    ThemeTokenSchema appears here with no change to this file.
+*@
+@{
+    var theme = Model.Theme;
+    var branding = Model.Branding ?? new ModelEntities.SystemManageModel.SiteInfo();
+
+    // Families the font host can serve; anything else is treated as a system stack.
+    var systemFamilies = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    {
+        "Georgia", "Arial", "Helvetica", "Times New Roman", "Courier New", "system-ui"
+    };
+    var webFonts = (theme?.Fonts ?? new List<string>())
+        .Where(f => !string.IsNullOrWhiteSpace(f) && !systemFamilies.Contains(f))
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .ToList();
+
+    string fontHref = null;
+    if (webFonts.Count > 0)
+    {
+        var families = string.Join("&", webFonts.Select(f =>
+            "family=" + Uri.EscapeDataString(f).Replace("%20", "+") + ":wght@300;400;500;600;700;800"));
+        fontHref = "https://fonts.googleapis.com/css2?" + families + "&display=swap";
+    }
+
+    // Retained alongside the token variables: these names predate the design system and
+    // are still referenced by stored documents and by the builder's branding panel.
+    string Legacy(string value, string fallback) => string.IsNullOrEmpty(value) ? fallback : value;
+}
+
+@if (fontHref != null)
+{
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="@fontHref" />
+}
+
+<style>
+    :root {
+    @foreach (var pair in theme?.CssVariables ?? new Dictionary<string, string>())
+    {
+        @Html.Raw(pair.Key + ": " + pair.Value + ";")
+    }
+
+        /* Pre-design-system names, kept so existing content and the branding panel
+           continue to resolve. */
+        --cms-heading-color: @Legacy(branding.HeadingColor, theme?.Value("color.heading"));
+        --cms-title-color: @Legacy(branding.TitleColor, theme?.Value("color.text"));
+        --cms-button-color: @Legacy(branding.ButtonColor, theme?.Value("color.button"));
+        --cms-button-font-color: @Legacy(branding.ButtonFontColor, theme?.Value("color.buttonText"));
+        --cms-background-color: @Legacy(branding.BackgroundColor, theme?.Value("color.background"));
+        --cms-heading-font: '@Legacy(branding.HeadingFont, theme?.Value("font.heading"))', sans-serif;
+        --cms-body-font: '@Legacy(branding.BodyFont, theme?.Value("font.body"))', sans-serif;
+    }
+</style>
+
+<link rel="stylesheet" href="~/css/cms-site.css" asp-append-version="true" />

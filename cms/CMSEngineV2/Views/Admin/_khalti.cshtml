@@ -1,0 +1,51 @@
+﻿@model ModelEntities.SystemManageModel.KhaltiInfo
+
+<div class="row">
+    <div class="col s12">
+        <div class="tab-inn">
+            <form id="siteinfo" method="post" action="/appsettings/UpdateSms">
+                <div class="form-group row">
+                    <div class="col s12 m4">
+                        <b class="col label_wrapper col-form-label">Initiate Payment URL</b>
+                        <span class="form-control-plaintext">@Model.InitiatePaymentURL</span>
+                    </div>
+                    <div class="col s12 m4">
+                        <b class="col label_wrapper col-form-label">Confirm Transaction URL</b>
+                        <span class="form-control-plaintext">@Model.ConfirmTransactionURL</span>
+                    </div>
+                    <div class="col s12 m4">
+                        <b class="col label_wrapper col-form-label">Khalti Verify URL</b>
+                        <span class="form-control-plaintext">@Model.KhaltiVerifyURL</span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Live Public Key</b>
+                        <span class="form-control-plaintext">@Model.LivePublicKey</span>
+                    </div>
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Live Secret key</b>
+                        <span class="form-control-plaintext">@Model.LiveSecretkey</span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Test Public Key</b>
+                        <span class="form-control-plaintext">@Model.TestPublicKey</span>
+                    </div>
+                    <div class="col s12 m6">
+                        <b class="col label_wrapper col-form-label">Test Secret key</b>
+                        <span class="form-control-plaintext">@Model.TestSecretkey</span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col s12 m12">
+                        <b class="col label_wrapper col-form-label">Use Live</b>
+                        <span class="form-control-plaintext">@StringManuplation.BoolToString(Model.UseLive)</span>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

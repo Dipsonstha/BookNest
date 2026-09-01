@@ -1,0 +1,146 @@
+﻿@model ModelEntities.WebClientMenuInfo.AppPagesInfo
+@{
+    var pageguid = Guid.Empty;
+    string seologo = string.Empty;
+    if (Model != null)
+    {
+        pageguid = Model.PageID;
+
+    }
+    var droplist = await dropdown.GetClientMenuListDrop();
+
+
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>Add Page</h4>
+                </div>
+                <div class="tab-inn">
+                    <form asp-action="AddPage" asp-controller="WebsitePage" method="post" enctype="multipart/form-data">
+                        <div class="row" hidden>
+                            <div class="input-field col s6">
+                                <input asp-for="PageID" value="@pageguid">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <input asp-for="Title" class="validate" required>
+                                <label asp-for="Title">Title</label>
+                                <span asp-validation-for="Title" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s6">
+                                <select asp-for="MenuID" asp-items="droplist">
+                                    <option value="@Guid.Empty">Select Menu</option>
+                                  
+                                </select>
+                                <label asp-for="MenuID">Page Type</label>
+                                <span asp-validation-for="MenuID" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s6">
+                                <input asp-for="PageOrder" class="validate">
+                                <label asp-for="PageOrder">Page Order</label>
+                                <span asp-validation-for="PageOrder" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s6">
+                                <select asp-for="PageType">
+                                    <option value="0">Header</option>
+                                    <option value="1">Footer</option>
+
+                                </select>
+                                <label asp-for="PageType">Page Type</label>
+                                <span asp-validation-for="PageType" class="text-danger"></span>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <textarea asp-for="Description" maxlength="500" class="materialize-textarea"></textarea>
+                                <label asp-for="Description">Description</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s12">
+                                <input asp-for="KeyWord" class="validate">
+                                <label asp-for="KeyWord">Keyword</label>
+                                <span asp-validation-for="KeyWord" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row upload_section ">
+                            <div class="input-field col s4">
+                                <h4>Seo Image</h4>
+                                <div class="file-field btn btn-upload">
+                                    <strong><span class="lnr lnr-cloud-upload"></span>Upload</strong>
+                                    <input name="seoimagepath" id="seoimagepath_file" type="file" data-imgid="seoimage" accept=".png, .jpg, .jpeg, .gif" class="btn tooltipped form-image-inputs" data-position="bottom" data-margin="100" data-tooltip="Seo Image">
+                                </div>
+
+                                @if (Model == null)
+                                {
+                                    <div class="file-path-wrapper hide">
+                                        <input asp-for="SeoImage" id="removeseoimage" class="file-path validate" type="text">
+                                    </div>
+                                }
+                                else
+                                {
+                                    if (!string.IsNullOrEmpty(Model.SeoImage))
+                                    {
+                                        seologo = Model.SeoImage;
+                                    }
+                                    <div class="file-path-wrapper ">
+                                        <input asp-for="SeoImage" id="removeseoimage" hidden class="file-path validate" value="@seologo" type="text">
+                                    </div>
+
+                                }
+                                <span asp-validation-for="SeoImage" class="text-danger"></span>
+                            </div>
+                            @if (!string.IsNullOrEmpty(seologo))
+                            {
+                                <div class="container input-field img-wrap">
+                                    <a href="@seologo" data-lightbox="seoimagepath" class="img-a-div">
+                                        <img src="@seologo" height="70" id="seoimage" class="img-a-div" />
+                                    </a>
+                                    <button type="button" class="img-remove cross-button" data-remove="removedocumentheader">&times;</button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="container input-field img-wrap">
+                                    <a href="#" data-lightbox="seoimagepath" class="img-a-div">
+                                        <img src="" height="70" id="seoimage" class="img-a-div" />
+                                    </a>
+                                    <button type="button" class="img-remove cross-button hide" data-remove="removeseoimage">&times;</button>
+                                </div>
+                            }
+
+                        </div>
+                        <div class="row">
+                            <div class="input-label-check col s12">
+                                <input asp-for="IsActive" type="checkbox" class="filled-in" />
+                                <label asp-for="IsActive">Active</label>
+                            </div>
+                        </div>
+                        @*<div class="row">
+                        <div class="input-label-check col s12">
+                        <input asp-for="IncludeInMenu" type="checkbox" class="filled-in" />
+                        <label asp-for="IncludeInMenu">Include In Menu</label>
+                        </div>
+                        </div>*@
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a type="button" href="/websitepage/websitepagelist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

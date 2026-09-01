@@ -1,0 +1,138 @@
+﻿@model ModelEntities.SystemManageModel.SummaryPermissionGroup
+@{
+
+    ViewData["Title"] = "Permission Group List";
+    int i = 0;
+    if (Model != null && Model.Filter != null)
+    {
+        i = Model.Filter.Row;
+    }
+    string url = "/permission/grouplist";
+}
+@section Filter{
+    <div class="filter_popup_wrapper">
+        <div class="close_btn_wrapper"><a href="javascript:void(0)"><span class="lnr lnr-cross"></span></a></div>
+        <h3 class="filter_title">Filter</h3>
+        <form action="@url" method="get">
+            <div class="input-field">
+                <input asp-for="Filter.Search" type="text" class="validate">
+                <label asp-for="Filter.Search">Permission Name</label>
+            </div>
+            <div class="input-field">
+                <button class="btn btn-primary">Search</button>
+            </div>
+        </form>
+    </div>
+}
+@section ListAction{
+    <section>
+        <div class="fixed-action-btn vertical">
+            <a class="btn-floating btn-large red pulse">
+                <i class="large material-icons">mode_edit</i>
+            </a>
+            <ul>
+                <li>
+                    <a class="btn-floating yellow darken-1 filter_list">
+                        <i class="fa fa-filter" aria-hidden="true"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="/permission/updategroup" class="btn-floating blue"><span class="lnr lnr-plus-circle"></span></a>
+                </li>
+            </ul>
+        </div>
+    </section>
+}
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="inn-title">
+                <h4>Permission Group List</h4>
+            </div>
+            <div class="table_list_wrapper">
+                <table>
+                    <tr>
+                        <th>SN</th>
+                        <th>Group Name</th>
+                        <th>Action</th>
+                    </tr>
+                    @if (Model != null && Model.Page != null && Model.Page.Count != 0)
+                    {
+                        @foreach (var item in Model.Page)
+                        {
+                            i++;
+                            <tr class="dropdown_">
+                                <td>
+                                    <div class="serial_wrapper">
+                                        <span class="loop_num">@i</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <p>@item.PermissionName</p>
+                                </td>
+                                <td>
+
+                                    <div class="drop_menu_wrapper">
+                                        <a class="dropdown-trigger btn" href='javascript:void(0)' data-activates='inner_@item.PermissionID'><i class="material-icons">more_vert</i></a>
+                                        <ul id='inner_@item.PermissionID' class='dropdown-content'>
+                                            <li>
+                                                <a href="/permission/updategroup?permissionid=@item.PermissionID">
+                                                    <i class="fa fa-pencil" aria-hidden="true"></i> Edit
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:void(0);" data-id="@item.PermissionID" data-deleteurl="/permission/deletepermission" class="deletethis">
+                                                    <i class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td></td><td>No Data Found</td><td></td></tr>
+                    }
+
+                </table>
+            </div>
+            <div class="row">
+
+                @if (Model != null && Model.Page != null && Model.Page.Count != 0)
+                {
+                    <div class="button_wrapper col s10">
+                        @if (Model.Paging.HasPreviousPage)
+                        {
+                            <form action="@url" method="get">
+                                <input asp-for="Filter.Row" class="hide" value="@Model.Paging.Prev" />
+                                <input asp-for="Filter.Fetch" class="hide" />
+                                <input asp-for="Filter.Search" class="hide" />
+                                <button type="submit" class="btn btn-primary">Prev</button>
+                            </form>
+                        }
+                        @if (Model.Paging.HasNextPage)
+                        {
+                            <form action="@url" method="get">
+                                <input asp-for="Filter.Row" class="hide" value="@Model.Paging.Next" />
+                                <input asp-for="Filter.Fetch" class="hide" />
+                                <input asp-for="Filter.Search" class="hide" />
+                                <button type="submit" class="btn btn-primary">Next</button>
+                            </form>
+                        }
+                    </div>
+                    @if (Model.Page.HasNextPage || Model.Page.HasPreviousPage)
+                    {
+                        <div class="col s2">
+                            <select class="showrows" id="rowfetchdrop" asp-items="dropdown.GetFetchDrop()">
+                            </select>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+    </div>
+</div>
+

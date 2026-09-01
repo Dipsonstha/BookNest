@@ -1,0 +1,220 @@
+﻿@model ModelEntities.CmsBuilder.RenderedNode
+@using ModelEntities.CmsBuilder
+@*
+    The whole node engine's view layer: one recursive partial that switches on node
+    type and recurses into Children. Adding a component means adding a case here -
+    no schema, service or dispatch change.
+
+    Design properties are NOT handled here. The style compiler has already turned each
+    node's Style and Responsive dictionaries into a generated class, so this file only
+    decides which element a node is and which children it wraps. That is what keeps the
+    editor and the renderer working from the same declarations: a style has one path
+    (NodeStyleSchema -> NodeStyleCompiler -> generated rule) and this view cannot
+    accidentally support a property the settings panel does not offer, or vice versa.
+
+    The model is already fully resolved by NodeRenderService: data-bound repeats are
+    expanded and {{Field}} placeholders substituted, so there is no data access here.
+*@
+@{
+    var node = Model;
+    if (node == null) { return; }
+
+    var classes = new List<string> { "cms-node", "cms-node-" + (node.Type ?? "unknown").ToLowerInvariant() };
+
+    // Responsive hiding reuses the same cms-hide-* classes and breakpoints the
+    // Builder's Desktop/Tablet/Mobile toolbar already drives.
+    foreach (var bp in new[] { "desktop", "tablet", "mobile" })
+    {
+        if (node.Responsive != null
+            && node.Responsive.TryGetValue(bp, out var ov)
+            && ov != null && ov.Hidden == true)
+        {
+            classes.Add("cms-hide-" + bp);
+        }
+    }
+
+    // Alignment is a class rather than a declaration: the stylesheet uses it for flex
+    // alignment as well as text-align, so a centred column centres its image too.
+    var align = node.StyleValue("align");
+    if (!string.IsNullOrEmpty(align) && new[] { "left", "center", "right" }.Contains(align))
+    {
+        classes.Add("cms-align-" + align);
+    }
+
+    if (!string.IsNullOrEmpty(node.StyleClass))
+    {
+        classes.Add(node.StyleClass);
+    }
+
+    var cls = string.Join(" ", classes);
+}
+
+@switch (node.Type)
+{
+    case CmsNodeType.Section:
+        {
+            var overlay = node.StyleValue("overlay");
+            <section class="@cls" data-node-id="@node.Id">
+                @if (!string.IsNullOrEmpty(overlay))
+                {
+                    @* The overlay is its own layer so it can sit over a background image
+                       and under the content without the section needing a pseudo-element. *@
+                    <div class="cms-overlay"></div>
+                }
+                @foreach (var child in node.Children)
+                {
+                    @await Html.PartialAsync("_CmsNode", child)
+                }
+            </section>
+        }
+        break;
+
+    case CmsNodeType.Container:
+        {
+            var containerCls = node.StyleValue("width") == "full" ? cls : cls + " cms-contained";
+            <div class="@containerCls" data-node-id="@node.Id">
+                @foreach (var child in node.Children)
+                {
+                    @await Html.PartialAsync("_CmsNode", child)
+                }
+            </div>
+        }
+        break;
+
+    case CmsNodeType.Row:
+        {
+            @* The column count is compiled into the generated class as a custom
+               property, never inline: an inline value would outrank the media-query rule
+               a per-breakpoint override needs. *@
+            <div class="@cls" data-node-id="@node.Id">
+                @foreach (var child in node.Children)
+                {
+                    @await Html.PartialAsync("_CmsNode", child)
+                }
+            </div>
+        }
+        break;
+
+    case CmsNodeType.Grid:
+        {
+            <div class="@cls" data-node-id="@node.Id">
+                @foreach (var child in node.Children)
+                {
+                    @await Html.PartialAsync("_CmsNode", child)
+                }
+            </div>
+        }
+        break;
+
+    case CmsNodeType.Column:
+    case CmsNodeType.Card:
+        {
+            <div class="@cls" data-node-id="@node.Id">
+                @foreach (var child in node.Children)
+                {
+                    @await Html.PartialAsync("_CmsNode", child)
+                }
+            </div>
+        }
+        break;
+
+    case CmsNodeType.Nav:
+        {
+            <nav class="@cls" data-node-id="@node.Id">
+                @foreach (var child in node.Children)
+                {
+                    @await Html.PartialAsync("_CmsNode", child)
+                }
+            </nav>
+        }
+        break;
+
+    case CmsNodeType.Heading:
+        {
+            var level = (node.Prop("level") ?? "h2").ToLowerInvariant();
+            if (!new[] { "h1", "h2", "h3", "h4", "h5", "h6" }.Contains(level)) { level = "h2"; }
+            var headingText = node.Prop("text");
+            if (!string.IsNullOrWhiteSpace(headingText))
+            {
+                // Tag name is whitelisted above, so raw-writing it is safe; the text
+                // itself still goes through normal Razor encoding.
+                @Html.Raw("<" + level + " class=\"" + cls + "\" data-node-id=\"" + node.Id + "\">")
+                @headingText
+                @Html.Raw("</" + level + ">")
+            }
+        }
+        break;
+
+    case CmsNodeType.Text:
+        {
+            var text = node.Prop("text");
+            if (!string.IsNullOrWhiteSpace(text))
+            {
+                <p class="@cls" data-node-id="@node.Id">@text</p>
+            }
+        }
+        break;
+
+    case CmsNodeType.Html:
+        {
+            var html = node.Prop("html");
+            if (!string.IsNullOrWhiteSpace(html))
+            {
+                // Authored by an admin through the rich-text editor - same trust level as
+                // the previous section renderer's Html.Raw on ManualContent.Html.
+                <div class="@cls" data-node-id="@node.Id">@Html.Raw(html)</div>
+            }
+        }
+        break;
+
+    case CmsNodeType.Image:
+        {
+            var src = node.Prop("src");
+            if (!string.IsNullOrWhiteSpace(src))
+            {
+                <img class="@cls" data-node-id="@node.Id" src="@src" alt="@node.Prop("alt")"
+                     loading="lazy" decoding="async" />
+            }
+        }
+        break;
+
+    case CmsNodeType.Button:
+        {
+            var btnText = node.Prop("text");
+            var href = node.Prop("href");
+            if (!string.IsNullOrWhiteSpace(btnText))
+            {
+                @* A button is inline, so its own alignment needs a block box to align
+                   within - which is what makes the alignment control real. *@
+                <div class="cms-button-wrap @(string.IsNullOrEmpty(align) ? null : "cms-align-" + align)">
+                    <a class="@cls cms-section-button" data-node-id="@node.Id"
+                       href="@(string.IsNullOrWhiteSpace(href) ? "#" : href)">@btnText</a>
+                </div>
+            }
+        }
+        break;
+
+    case CmsNodeType.Divider:
+        {
+            <hr class="@cls" data-node-id="@node.Id" />
+        }
+        break;
+
+    case CmsNodeType.Spacer:
+        {
+            @* Height comes from the generated class; the stylesheet supplies the default. *@
+            <div class="@cls" data-node-id="@node.Id"></div>
+        }
+        break;
+
+    default:
+        {
+            // Unknown type: render children so an unrecognised wrapper never swallows
+            // the content nested inside it.
+            foreach (var child in node.Children)
+            {
+                @await Html.PartialAsync("_CmsNode", child)
+            }
+        }
+        break;
+}

@@ -1,0 +1,76 @@
+﻿@model ModelEntities.WebClientMenuInfo.ClientMenuInfo
+@{
+}
+<div class="box-inn-sp form_wrapper">
+    <div class="inn-title">
+        <h4>Add Client Menu</h4>
+    </div>
+    <div id="home" class="tab-pane  in active">
+        <div class="bor">
+            <form asp-action="addclientsitemenu" method="post" id="website_menu">
+                <div class="row" hidden>
+                    <input asp-for="MenuGUID" />
+                </div>
+                <div class="row" hidden>
+                    <input asp-for="OrderID" />
+                </div>
+                @*<div class="row">
+                        <div class="col s12">
+                            <select asp-for="LanguageID" asp-items="@await dropdown.GetListCollection("Language Code");">
+                                <option value="0">Select Language</option>
+                            </select>
+                        </div>
+                    </div>*@
+                <div class="row">
+                    <div class="col s12">
+                        <select asp-for="ParentID" asp-items="@ViewBag.MenuNameOnlyParent">
+                            <option value="@Guid.Empty">Select Parent Menu</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col s12">
+                        <select asp-for="MenuType" required>
+                            <option value="0">Select Menu Type</option>
+                            <option value="1">Header Menu</option>
+                            <option value="2">Useful Link</option>
+                            <option value="3">Item Menu</option>
+                            <option value="4">Sub Item Menu</option>
+                            <option value="5">Footer</option>
+                            <option value="6">Sub Footer</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col s12">
+                        <label for="MenuName">Menu Name</label>
+                        <input asp-for="MenuName" type="text" class="validate" required>
+                        <span asp-validation-for="MenuName" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col s12">
+                        <label for="MenuIcon">Menu Icon</label>
+                        <input asp-for="MenuIcon" type="text" class="validate">
+                        <span asp-validation-for="MenuIcon" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col s12">
+                        <label for="MenuUrl">Menu Url</label>
+                        <input asp-for="MenuUrl" type="text" class="validate">
+                        <span asp-validation-for="MenuUrl" class="text-danger"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn_safe_cnc col s12">
+                        <button type="submit" class=" btn btn-success"> Save</button>
+                        <a href="javascript:void(0)" class=" btn btn-danger">Cancel</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

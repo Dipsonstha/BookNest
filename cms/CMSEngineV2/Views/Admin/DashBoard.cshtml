@@ -1,0 +1,41 @@
+@model ModelEntities.SystemManageModel.GenericDashboardStats
+@{
+    ViewData["Title"] = "Dashboard";
+    var cards = new[]
+    {
+        new { Label = "Pages", Value = Model.TotalPages, Icon = "fa fa-file-text-o", Color = "#1e88e5", Url = "/cmsbuilder/pagelist" },
+        new { Label = "Page Sections", Value = Model.TotalSections, Icon = "fa fa-th-large", Color = "#00897b", Url = "/cmsbuilder/pagelist" },
+        new { Label = "Reviews", Value = Model.TotalReviews, Icon = "fa fa-star", Color = "#fdd835", Url = "/websitepage/reviewlist" },
+        new { Label = "Gallery Items", Value = Model.TotalGalleryItems, Icon = "fa fa-picture-o", Color = "#8e24aa", Url = "/admin/gallerylist" },
+        new { Label = "Members", Value = Model.TotalMembers, Icon = "fa fa-users", Color = "#546e7a", Url = "/websitepage/memberlist" },
+        new { Label = "Events", Value = Model.TotalEvents, Icon = "fa fa-calendar", Color = "#43a047", Url = "/websitepage/eventlist" },
+    };
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="inn-title">
+                <h4>Dashboard</h4>
+                <p>Website content overview</p>
+            </div>
+        </div>
+    </div>
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:16px;padding:0 12px;">
+        @foreach (var card in cards)
+        {
+            <a href="@card.Url" style="flex:1 1 220px;min-width:220px;text-decoration:none;">
+                <div style="background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:20px;display:flex;align-items:center;gap:16px;transition:transform .15s;"
+                     onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+                    <div style="width:52px;height:52px;border-radius:12px;background:@(card.Color)1a;display:flex;align-items:center;justify-content:center;">
+                        <i class="@card.Icon" style="font-size:22px;color:@card.Color;"></i>
+                    </div>
+                    <div>
+                        <div style="font-size:26px;font-weight:700;color:#263238;line-height:1;">@card.Value</div>
+                        <div style="font-size:13px;color:#78909c;margin-top:4px;">@card.Label</div>
+                    </div>
+                </div>
+            </a>
+        }
+    </div>
+</div>

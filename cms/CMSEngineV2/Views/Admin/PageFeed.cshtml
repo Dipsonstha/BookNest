@@ -1,0 +1,93 @@
+﻿@model List<ModelEntities.SystemManageModel.FacebookPost>
+
+@{
+    ViewData["Title"] = "Page Feed";
+}
+
+<style>
+    .card {
+        transition: transform 0.3s ease-in-out;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+    .card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+
+    
+    .truncate-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+    }
+
+    .card-text {
+        font-size: 1rem;
+    }
+
+    .card img {
+        max-height: 300px;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .container {
+        margin-top: 2rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+
+    .alert {
+        font-size: 1.2rem;
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Facebook Page Feed</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var post in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body d-flex flex-column">
+                            @* <h5 class="card-title" title="@post.Id">
+                                
+                                Post ID: <span class="truncate-text">@post.Id</span> 
+                            </h5> *@
+                            <p class="card-text mb-2"><strong>Message:</strong> @post.Message</p>
+                            <p class="card-text text-muted"><small>Created At: @post.CreatedTime.ToString("g")</small></p>
+
+                            @if (post.Attachments != null && post.Attachments.Data.Any())
+                            {
+                                var imageUrl = post.Attachments.Data.FirstOrDefault()?.Media?.Image?.Src;
+
+                                @if (!string.IsNullOrEmpty(imageUrl))
+                                {
+                                    <img src="@imageUrl" alt="Post Image" class="img-fluid rounded mt-3" />
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            No posts found.
+        </div>
+    }
+</div>

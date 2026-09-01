@@ -1,0 +1,267 @@
+﻿@model ModelEntities.AppCollection.SummaryCollection
+@{
+    string url = "/collection/collectionlist";
+}
+@section Filter{
+    <div class="filter_popup_wrapper">
+        <div class="close_btn_wrapper"><a href="javascript:void(0)"><span class="lnr lnr-cross"></span></a></div>
+        <h3 class="filter_title">Filter</h3>
+        <form action="@url" method="get">
+            <div class="row">
+                <div class="input-field col s12">
+                    <input asp-for="Filter.Search" type="text" placeholder="Search" class="validate">
+                </div>
+            </div>
+            <div class="input-field">
+                <button class="btn btn-primary">Search</button>
+            </div>
+        </form>
+    </div>
+}
+@section ListAction{
+    <section>
+        <div class="fixed-action-btn vertical">
+            <a class="btn-floating btn-large red pulse">
+                <i class="large material-icons">mode_edit</i>
+            </a>
+            <ul>
+                <li>
+                    <a class="btn-floating yellow darken-1 filter_list">
+                        <i class="fa fa-filter" aria-hidden="true"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="/collection/addcollection" class="btn-floating blue"><span class="lnr lnr-plus-circle"></span></a>
+                </li>
+            </ul>
+        </div>
+    </section>
+}
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box-inn-sp">
+                <div class="inn-title">
+                    <h4>Collection List</h4>
+                </div>
+
+                <div class="collection_list_wrapper">
+                    @if (Model.CollectionInfo.Count != 0)
+                    {
+                        <ul class="collapsible">
+
+
+                            @foreach (var item in Model.CollectionInfo)
+                            {
+                                <li>
+                                    <div class="collapsible-header">@item.ParentName</div>
+                                    <a class='dropdown-trigger btn' href='javascript:void(0)' data-activates='drop_@item.CollectionID'><i class="material-icons">more_vert</i></a>
+
+                                    <!-- Dropdown Structure -->
+                                    <ul id='drop_@item.CollectionID' class='dropdown-content'>
+                                        <li>
+                                            <a href="/collection/addcollection?CollectionID=@item.CollectionID&ParentID=@item.ParentID"><i class="fa fa-pencil" aria-hidden="true"></i>Edit</a>
+                                        </li>
+                                        <li>
+                                            <a href="/collection/addcollection?CollectionID=0&ParentID=@item.CollectionID"><i class="fa fa-plus" aria-hidden="true"></i> Add Child</a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:void(0);" data-id="@item.CollectionID" data-deleteurl="/collection/DeleteCollection" class="deletethis">
+                                                <i class="fa fa-trash" aria-hidden="true"></i>  Delete
+                                            </a>
+                                        </li>
+                                    </ul>
+                                    <div class="collapsible-body">
+                                        <ul>
+                                            @foreach (var items in Model.CollectionInfos)
+                                            {
+                                                if (items.ParentName == item.ParentName)
+                                                {
+                                                    <li>
+                                                        <div class="inner_body">
+                                                            <strong>@items.CollectionName</strong>
+                                                            @if (!string.IsNullOrEmpty(items.Code))
+                                                            {
+                                                                <strong> &emsp;&emsp;&emsp;&emsp;&emsp; @items.Code</strong>
+                                                            }
+                                                            <!-- Dropdown Trigger -->
+                                                            <a class='dropdown-trigger btn' href='javascript:void(0)' data-activates='drop_1_inner_@items.CollectionID'><i class="material-icons">more_vert</i></a>
+
+                                                            <!-- Dropdown Structure -->
+                                                            <ul id='drop_1_inner_@items.CollectionID' class='dropdown-content'>
+                                                                <li>
+                                                                    <a href="/collection/addcollection?CollectionID=@items.CollectionID&ParentID=@items.ParentID"><i class="fa fa-pencil" aria-hidden="true"></i>Edit</a>
+                                                                </li>
+                                                                <li>
+                                                                    <a href="javascript:void(0);" data-id="@items.CollectionID" data-deleteurl="/collection/DeleteCollection" class="deletethis">
+                                                                        <i class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+
+
+
+                                                        </div>
+                                                    </li>
+
+
+
+                                                }
+                                            }
+                                        </ul>
+                                    </div>
+                                </li>
+                            }
+
+                        </ul>
+                    }
+                    else
+                    {
+                        <div class="nodata" style="text-align:center">
+                            No Data
+                        </div>
+                    }
+                </div>
+                <!--<div class="collection_list_wrapper">
+                    <ul class="collapsible">
+                        <li>
+                            <div class="collapsible-header">First</div>-->
+                <!-- Dropdown Trigger -->
+                <!--<a class='dropdown-trigger btn' href='javascript:void(0)' data-activates='drop_1'><i class="material-icons">more_vert</i></a>-->
+                <!-- Dropdown Structure -->
+                <!--<ul id='drop_1' class='dropdown-content'>
+                    <li><a href="#!">one</a></li>
+                    <li><a href="#!">two</a></li>
+                    <li class="divider" tabindex="-1"></li>
+                    <li><a href="#!">three</a></li>
+                    <li><a href="#!"><i class="material-icons">view_module</i>four</a></li>
+                    <li><a href="#!"><i class="material-icons">cloud</i>five</a></li>
+                </ul>
+                <div class="collapsible-body">
+                    <ul>
+
+                        <li>
+                            <div class="inner_body">
+                                <strong>Lorem ipsum dolor sit amet.</strong>-->
+                <!-- Dropdown Trigger -->
+                <!--<a class='dropdown-trigger btn' href='javascript:void(0)' data-activates='drop_1_inner_2'><i class="material-icons">more_vert</i></a>-->
+                <!-- Dropdown Structure -->
+                <!--<ul id='drop_1_inner_2' class='dropdown-content'>
+                                        <li><a href="#!">one</a></li>
+                                        <li><a href="#!">two</a></li>
+                                        <li class="divider" tabindex="-1"></li>
+                                        <li><a href="#!">three</a></li>
+                                        <li><a href="#!"><i class="material-icons">view_module</i>four</a></li>
+                                        <li><a href="#!"><i class="material-icons">cloud</i>five</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <div class="collapsible-header">Second</div>-->
+                <!-- Dropdown Trigger -->
+                <!--<a class='dropdown-trigger btn' href='javascript:void(0)' data-activates='drop_2'><i class="material-icons">more_vert</i></a>-->
+                <!-- Dropdown Structure -->
+                <!--<ul id='drop_2' class='dropdown-content'>
+                    <li><a href="#!">one</a></li>
+                    <li><a href="#!">two</a></li>
+                    <li class="divider" tabindex="-1"></li>
+                    <li><a href="#!">three</a></li>
+                    <li><a href="#!"><i class="material-icons">view_module</i>four</a></li>
+                    <li><a href="#!"><i class="material-icons">cloud</i>five</a></li>
+                </ul>
+                <div class="collapsible-body">
+                    <ul>
+                        <li>
+                            <div class="inner_body">
+                                <strong>Lorem ipsum dolor sit amet.</strong>-->
+                <!-- Dropdown Trigger -->
+                <!--<a class='dropdown-trigger btn' href='javascript:void(0)' data-activates='drop_2_inner_1'><i class="material-icons">more_vert</i></a>-->
+                <!-- Dropdown Structure -->
+                <!--<ul id='drop_2_inner_1' class='dropdown-content'>
+                            <li><a href="#!">one</a></li>
+                            <li><a href="#!">two</a></li>
+                            <li class="divider" tabindex="-1"></li>
+                            <li><a href="#!">three</a></li>
+                            <li><a href="#!"><i class="material-icons">view_module</i>four</a></li>
+                            <li><a href="#!"><i class="material-icons">cloud</i>five</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <div class="inner_body">
+                        <strong>Lorem ipsum dolor sit amet.</strong>-->
+                <!-- Dropdown Trigger -->
+                <!--<a class='dropdown-trigger btn' href='javascript:void(0)' data-activates='drop_2_inner_2'><i class="material-icons">more_vert</i></a>-->
+                <!-- Dropdown Structure -->
+                <!--<ul id='drop_2_inner_2' class='dropdown-content'>
+                                        <li><a href="#!">one</a></li>
+                                        <li><a href="#!">two</a></li>
+                                        <li class="divider" tabindex="-1"></li>
+                                        <li><a href="#!">three</a></li>
+                                        <li><a href="#!"><i class="material-icons">view_module</i>four</a></li>
+                                        <li><a href="#!"><i class="material-icons">cloud</i>five</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <div class="collapsible-header">Third</div>-->
+                <!-- Dropdown Trigger -->
+                <!--<a class='dropdown-trigger btn' href='javascript:void(0)' data-activates='drop_3'><i class="material-icons">more_vert</i></a>-->
+                <!-- Dropdown Structure -->
+                <!--<ul id='drop_3' class='dropdown-content'>
+                    <li><a href="#!">one</a></li>
+                    <li><a href="#!">two</a></li>
+                    <li class="divider" tabindex="-1"></li>
+                    <li><a href="#!">three</a></li>
+                    <li><a href="#!"><i class="material-icons">view_module</i>four</a></li>
+                    <li><a href="#!"><i class="material-icons">cloud</i>five</a></li>
+                </ul>
+                <div class="collapsible-body">
+                    <ul>
+                        <li>
+                            <div class="inner_body">
+                                <strong>Lorem ipsum dolor sit amet.</strong>-->
+                <!-- Dropdown Trigger -->
+                <!--<a class='dropdown-trigger btn' href='javascript:void(0)' data-activates='drop_3_inner_1'><i class="material-icons">more_vert</i></a>-->
+                <!-- Dropdown Structure -->
+                <!--<ul id='drop_3_inner_1' class='dropdown-content'>
+                            <li><a href="#!">one</a></li>
+                            <li><a href="#!">two</a></li>
+                            <li class="divider" tabindex="-1"></li>
+                            <li><a href="#!">three</a></li>
+                            <li><a href="#!"><i class="material-icons">view_module</i>four</a></li>
+                            <li><a href="#!"><i class="material-icons">cloud</i>five</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <div class="inner_body">
+                        <strong>Lorem ipsum dolor sit amet.</strong>-->
+                <!-- Dropdown Trigger -->
+                <!--<a class='dropdown-trigger btn' href='javascript:void(0)' data-activates='drop_3_inner_2'><i class="material-icons">more_vert</i></a>-->
+                <!-- Dropdown Structure -->
+                <!--<ul id='drop_3_inner_2' class='dropdown-content'>
+                                                <li><a href="#!">one</a></li>
+                                                <li><a href="#!">two</a></li>
+                                                <li class="divider" tabindex="-1"></li>
+                                                <li><a href="#!">three</a></li>
+                                                <li><a href="#!"><i class="material-icons">view_module</i>four</a></li>
+                                                <li><a href="#!"><i class="material-icons">cloud</i>five</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>-->
+            </div>
+        </div>
+    </div>
+</div>

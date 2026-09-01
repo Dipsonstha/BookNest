@@ -1,0 +1,265 @@
+﻿@model IList<ModelEntities.SystemManageModel.AppSettingInfo>
+@{
+    AppJson objAppJson = new AppJson();
+}
+
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col s6 ">
+            <div class="box-inn-sp  form_wrapper">
+                <div class="inn-title">
+                    <h4 data-title="form-title">Sms Details <a href="javascript:void(0)" style="float:right" class="smseditbtn">Edit</a></h4>
+                </div>
+                <div class="tab_details_wrapper" data-area="smssettingsform">
+                    @foreach (var item in Model)
+                    {
+                        if (item.SettingName.ToLower() == "sms")
+                        {
+                            var objSmsData = await objAppJson.Deserialize<ModelEntities.SystemManageModel.Sms>(item.Settings);
+                            ViewBag.smsAppId = item.AppId;
+                            if (objSmsData != null)
+                            {
+                                @await Html.PartialAsync("smsdetails", objSmsData);
+                            }
+                            else
+                            {
+                                @await Html.PartialAsync("smsdetails", new ModelEntities.SystemManageModel.Sms());
+                            }
+                        }
+                    }
+                </div>
+                <div class="tab-inn" data-area="smssection">
+
+                </div>
+            </div>
+        </div>
+        <div class="col s6 ">
+            <div class="box-inn-sp  form_wrapper">
+                <div class="inn-title">
+                    <h4 data-title="form-title">
+                        Smtp Details
+                        <a href="#!" style="float:right" class="smtpeditbtn">Edit</a>
+                    </h4>
+                </div>
+                <div class="tab_details_wrapper" data-area="smtp">
+                    @foreach (var item in Model)
+                    {
+                        if (item.SettingName.ToLower() == "smtp")
+                        {
+                            var smtpdata = await objAppJson.Deserialize<ModelEntities.SystemManageModel.Smtp>(item.Settings);
+                            ViewBag.smtpAppId = item.AppId;
+                            if (smtpdata != null)
+                            {
+                                @await Html.PartialAsync("_smtpdetails", smtpdata);
+                            }
+                            else
+                            {
+                                @await Html.PartialAsync("_smtpdetails", new ModelEntities.SystemManageModel.Smtp());
+                            }
+                        }
+                    }
+                </div>
+                <div class="tab-inn" data-area="smtpsection">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row site_info_wrapper">
+        <div class="col s12" style="margin-top:15px;">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4 data-title="form-title">
+                        Site Info
+                        <a href="javascript:void(0);" style="float:right" class="siteinfoeditbtn">Edit</a>
+                    </h4>
+                </div>
+                <div class="tab_details_wrapper" data-area="siteinfo">
+                    @foreach (var item in Model)
+                    {
+                        if (item.SettingName.ToLower() == "siteinfo")
+                        {
+                            var sitedata = await objAppJson.Deserialize<ModelEntities.SystemManageModel.SiteInfo>(item.Settings);
+                            ViewBag.siteinfoAppId = item.AppId;
+                            if (sitedata != null)
+                            {
+                                @await Html.PartialAsync("_SiteDetails", sitedata)
+                                ;
+                            }
+                            else
+                            {
+                                @await Html.PartialAsync("_SiteDetails", new ModelEntities.SystemManageModel.SiteInfo())
+                                ;
+                            }
+                        }
+                    }
+                </div>
+                <div class="tab-inn" data-area="siteinfosection"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row site_info_wrapper ">
+        <div class="col s12" style="margin-top:15px;">
+            <div class="box-inn-sp  form_wrapper">
+                <div class="inn-title">
+                    <h4 data-title="form-title">Khalti Info <a href="javascript:void(0);" style="float:right" class="khaltiinfoeditbtn">Edit</a></h4>
+                </div>
+                <div class="tab_details_wrapper" data-area="khaltiinfo">
+                    @foreach (var item in Model)
+                    {
+                        if (item.SettingName.ToLower() == "khalti")
+                        {
+                            var sitedata = await objAppJson.Deserialize<ModelEntities.SystemManageModel.KhaltiInfo>(item.Settings);
+                            ViewBag.siteinfoAppId = item.AppId;
+                            if (sitedata != null)
+                            {
+
+                                @await Html.PartialAsync("_khalti", sitedata);
+                            }
+                            else
+                            {
+                                @await Html.PartialAsync("_khalti", new ModelEntities.SystemManageModel.KhaltiInfo());
+                            }
+                        }
+                    }
+                </div>
+                <div class="tab-inn" data-area="khaltiinfosection">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            $(document).on("click", '.smseditbtn', function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: 'sms',
+                    success: function (data) {
+                        $('.smseditbtn').hide();
+                        $('.smtpeditbtn').show();
+
+                        $('.siteinfoeditbtn').show();
+                        $('[data-area="smssection"]').show();
+                        $('[data-area="smssection"]').html(data);
+                        $('[data-area="smssettingsform"]').hide();
+                        $('[data-area="smtpsection"]').hide();
+                        $('[data-area="smtp"]').show();
+                        $('[data-area="siteinfosection"]').hide();
+                        $('[data-area="siteinfo"]').show();
+
+                        $("#smsform label").addClass("active");
+
+                    },
+                    beforeSend: function () {
+                        // common.showLoader();
+                    },
+                    complete: function () {
+                        // common.hideLoader();
+                    }
+                })
+            });
+            $(document).on("click", '.smtpeditbtn', function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: 'smtp',
+                    success: function (data) {
+                        $('.smtpeditbtn').hide();
+                        $('.smseditbtn').show();
+                        $('.siteinfoeditbtn').show();
+                        $('[data-area="smtpsection"]').show();
+                        $('[data-area="smtpsection"]').html(data);
+                        $('[data-area="smtp"]').hide();
+                        $('[data-area="smssection"]').hide();
+                        $('[data-area="smssettingsform"]').show();
+                        $('[data-area="siteinfosection"]').hide();
+                        $('[data-area="siteinfo"]').show();
+
+                        $("#smtpform label").addClass("active");
+                    },
+                    complete: function () {
+                    }
+                })
+            });
+            $(document).on("click", '.siteinfoeditbtn', function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: 'siteinfo',
+                    success: function (data) {
+                        $('.siteinfoeditbtn').hide();
+                        $('.smtpeditbtn').show();
+                        $('.smseditbtn').show();
+                        $('[data-area="siteinfosection"]').show();
+                        $('[data-area="siteinfosection"]').html(data);
+                        $('[data-area="siteinfo"]').hide();
+                        $('[data-area="smssection"]').hide();
+                        $('[data-area="smssettingsform"]').show();
+                        $('[data-area="smtpsection"]').hide();
+                        $('[data-area="smtp"]').show();
+
+                        $("#siteform label").addClass("active");
+
+                    },
+                    complete: function () {
+                    }
+                })
+            });
+            $(document).on("click", '.khaltiinfoeditbtn', function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: 'KhaltiDetails',
+                    success: function (data) {
+                        $('.siteinfoeditbtn').hide();
+                        $('.smtpeditbtn').show();
+                        $('.smseditbtn').show();
+                        $('[data-area="khaltiinfosection"]').show();
+                        $('[data-area="khaltiinfosection"]').html(data);
+                        $('[data-area="khaltiinfo"]').hide();
+                        $('[data-area="smssection"]').hide();
+                        $('[data-area="smssettingsform"]').show();
+                        $('[data-area="smtpsection"]').hide();
+                        $('[data-area="smtp"]').show();
+
+                        $("#siteform label").addClass("active");
+
+                    },
+                    complete: function () {
+                    }
+                })
+            });
+
+            $(document).on('change', '#siteform #file', function (e) {
+                console.log('sdbaj');
+                var file = $("input[type=file]").get(0).files[0];
+                if (file) {
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        $('#LogoPreview').attr('src', e.target.result);
+                    }
+                    reader.readAsDataURL(file); // convert to base64 string
+                }
+            });
+
+            $(document).on('click', '.cancelsmsbtn', function (e) {
+                $('[data-area="smssection"]').hide();
+                $('[data-area="smssettingsform"]').show();
+                $('.smseditbtn').show();
+
+            });
+            $(document).on('click', '.cancelsmtpbtn', function (e) {
+                $('[data-area="smtpsection"]').hide();
+                $('[data-area="smtp"]').show();
+                $('.smtpeditbtn').show();
+
+            });
+            $(document).on('click', '.cancelsiteinfobtn', function (e) {
+                $('[data-area="siteinfosection"]').hide();
+                $('[data-area="siteinfo"]').show();
+                $('.siteinfoeditbtn').show();
+
+            });
+        });
+    </script>
+}

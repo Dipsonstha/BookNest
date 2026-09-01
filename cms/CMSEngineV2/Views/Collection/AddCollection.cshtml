@@ -1,0 +1,129 @@
+﻿@model ModelEntities.AppCollection.CollectionInfo
+@{
+    int collectionid = 0;
+    int parentid = 0;
+    string parentname = string.Empty;
+    string image = string.Empty;
+    string collectionlabel = "Collection";
+    string collectionCode ="Code";
+    string title = "AddCollection";
+    bool collectionImage = true;
+    if (Model != null && Model.CollectionID != 0 || Model != null && Model.ParentID != 0)
+    {
+        collectionid = Model.CollectionID;
+        parentid = Model.ParentID;
+        parentname = Model.ParentName;
+        image = Model.Image;
+
+    }
+    if (Model != null && Model.CollectionID == 0 && Model.ParentID != 0)
+    {
+        collectionlabel = "Sub Collection Name";
+        title = "Add Sub Collection";
+        collectionImage = false;
+    }
+    if (Model != null && Model.CollectionID != 0 && Model.ParentID != 0)
+    {
+        collectionlabel = "Sub Collection Name";
+        title = "Add Sub Collection";
+        collectionImage = false;
+    }
+
+}
+<div class="sb2-2-2">
+    <ul>
+        <li>
+            <a href="#"><i class="fa fa-home" aria-hidden="true"></i> Home</a>
+        </li>
+        <li class="active-bre">
+            <a href="#">Collection</a>
+        </li>
+    </ul>
+</div>
+
+<div class="sb2-2-3">
+    <div class="row">
+
+        <div class="col-md-12 sp-top-30">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@title</h4>
+                </div>
+                <div class="tab-inn">
+                    <form action="/collection/addcollection" method="post" enctype="multipart/form-data">
+                        <div class="row" hidden>
+                            <div class="input-field col s6">
+                                <input asp-for="CollectionID" value="@collectionid">
+                                <input asp-for="ParentID" value="@parentid" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field col s6">
+                                <input asp-for="CollectionName" class="validate" required>
+                                <label asp-for="CollectionName">@collectionlabel</label>
+                                <span asp-validation-for="CollectionName" class="text-danger"></span>
+                            </div>
+                            <div class="input-field col s6">
+                                <input asp-for="Code" class="validate">
+                                <label asp-for="Code">@collectionCode</label>
+                                <span asp-validation-for="Code" class="text-danger"></span>
+                            </div>
+                        </div>
+                        @*<div class="row hidden" >
+                                <div class="input-field col s12">
+                                    <select asp-for="ParentID" asp-items="@await new DropDown(appCollection).CollectionDrop();" class=""></select>
+
+                                    <label>Parent Name</label>
+                                </div>
+                            </div>*@
+                        @if (collectionImage)
+                        {
+                            <div class="row">
+                                <div class="file-field input-field col s12">
+                                    <div class="btn">
+                                        <span>Upload</span>
+                                        <input name="collectionImage" type="file" class="btn tooltipped" data-position="bottom">
+                                    </div>
+
+                                    @if (Model == null)
+                                    {
+                                        <div class="file-path-wrapper">
+                                            <input asp-for="Image" class="file-path validate" type="text">
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        if (string.IsNullOrEmpty(Model.Image))
+                                        {
+                                            image = Model.Image;
+                                        }
+                                        <div class="file-path-wrapper">
+                                            <input asp-for="Image" hidden class="file-path validate" value="@image" type="text">
+                                            <img src="@image" height="70" width="auto" />
+                                        </div>
+
+                                    }
+                                    <span asp-validation-for="Image" class="text-danger"></span>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="row">
+                            <div class="input-label-check col s12">
+                                <input asp-for="IsActive" type="checkbox" class="filled-in" id="filled-in-box" />
+                                <label for="filled-in-box">Active</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-field btn_safe_cnc col s12">
+                                <button type="submit" class="waves-effect waves-light btn">Save</button>
+                                <a type="button" href="/collection/collectionlist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

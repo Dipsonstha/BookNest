@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="21.589" height="16.445" viewBox="0 0 21.589 16.445">
+  <g id="cloudy-day" transform="translate(0 -61)">
+    <g id="Group_3" data-name="Group 3" transform="translate(0 63.952)">
+      <g id="Group_2" data-name="Group 2" transform="translate(12.472)">
+        <path id="Path_5" data-name="Path 5" d="M298.769,136.5a4.733,4.733,0,0,1,1.705.976,3.583,3.583,0,1,0-4.7-5.374A6.848,6.848,0,0,1,298.769,136.5Z" transform="translate(-295.773 -131)" fill="#4e4e4e"/>
+      </g>
+      <path id="Path_6" data-name="Path 6" d="M14.02,173.228H3.479a3.479,3.479,0,0,1-.308-6.944,5.587,5.587,0,0,1,11.158,0,3.479,3.479,0,0,1-.308,6.944Z" transform="translate(0 -159.735)" fill="#4e4e4e"/>
+    </g>
+    <g id="Group_7" data-name="Group 7" transform="translate(10.247 61)">
+      <g id="Group_6" data-name="Group 6">
+        <g id="Group_5" data-name="Group 5">
+          <g id="Group_4" data-name="Group 4">
+            <path id="Path_7" data-name="Path 7" d="M463.476,202.265h-.843a.632.632,0,1,1,0-1.265h.843a.632.632,0,1,1,0,1.265Z" transform="translate(-452.766 -195.097)" fill="#4e4e4e"/>
+            <path id="Path_8" data-name="Path 8" d="M427.038,103.682a.632.632,0,0,1,0-.894l.6-.6a.632.632,0,0,1,.894.894l-.6.6A.632.632,0,0,1,427.038,103.682Z" transform="translate(-419.1 -100.276)" fill="#4e4e4e"/>
+            <path id="Path_9" data-name="Path 9" d="M342.633,63.108a.633.633,0,0,1-.633-.632v-.843a.633.633,0,0,1,1.265,0v.843A.633.633,0,0,1,342.633,63.108Z" transform="translate(-337.826 -61)" fill="#4e4e4e"/>
+            <path id="Path_10" data-name="Path 10" d="M243.786,103.682l-.6-.6a.632.632,0,0,1,.894-.894l.6.6a.632.632,0,0,1-.894.894Z" transform="translate(-243.005 -100.276)" fill="#4e4e4e"/>
+            <path id="Path_11" data-name="Path 11" d="M427.635,287.529l-.6-.6a.632.632,0,1,1,.894-.895l.6.6a.632.632,0,0,1-.894.894Z" transform="translate(-419.101 -276.372)" fill="#4e4e4e"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

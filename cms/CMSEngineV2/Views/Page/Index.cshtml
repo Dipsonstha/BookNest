@@ -1,0 +1,122 @@
+﻿@model ModelEntities.CmsBuilder.PageRenderModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@Model.Page.Title</title>
+    @await Html.PartialAsync("_CmsThemeStyles", Model)
+    @if (!string.IsNullOrEmpty(Model.GeneratedCss))
+    {
+        @* The nodes' own design properties, compiled to rules. Emitted after the design
+           stylesheet so a node's settings win over the theme defaults, and as rules
+           rather than inline styles so per-breakpoint overrides are expressible. *@
+        <style>@Html.Raw(Model.GeneratedCss)</style>
+    }
+</head>
+<body class="cms-page">
+    @foreach (var node in Model.Nodes)
+    {
+        var wrapCls = Model.Editable ? "cms-section-wrap cms-editable" : "cms-section-wrap";
+        <div class="@wrapCls" data-section-id="@node.Id">
+            @await Html.PartialAsync("_CmsNode", node)
+        </div>
+    }
+    @if (Model.Editable)
+    {
+        <style>
+            /* Hover and selection affordances for the builder canvas. Applied to the
+               innermost node under the cursor so nesting stays legible. */
+            [data-node-id] { position: relative; }
+
+            .cms-hover-node { outline: 1px dashed #64b5f6 !important; outline-offset: -1px; }
+
+            .cms-selected-node { outline: 2px solid #1565c0 !important; outline-offset: -2px; }
+
+            .cms-selected-node::after {
+                content: attr(data-node-label);
+                position: absolute;
+                top: 0; left: 0;
+                transform: translateY(-100%);
+                background: #1565c0;
+                color: #fff;
+                font: 11px/1.6 system-ui, sans-serif;
+                padding: 0 6px;
+                border-radius: 3px 3px 0 0;
+                white-space: nowrap;
+                pointer-events: none;
+                z-index: 2147483647;
+            }
+
+            /* Links/buttons must not navigate while editing. */
+            .cms-editing a { cursor: pointer; }
+        </style>
+        <script>
+            (function () {
+                document.body.classList.add('cms-editing');
+
+                var selectedEl = null;
+                var hoverEl = null;
+
+                function innermostNode(target) {
+                    return target && target.closest ? target.closest('[data-node-id]') : null;
+                }
+
+                // A repeated instance's ids are suffixed __0/__1/... by the renderer.
+                // The builder edits the template, so map an instance back to it.
+                function templateId(nodeId) {
+                    return nodeId ? nodeId.replace(/__\d+$/, '') : nodeId;
+                }
+
+                document.addEventListener('mouseover', function (e) {
+                    var el = innermostNode(e.target);
+                    if (hoverEl === el) { return; }
+                    if (hoverEl) { hoverEl.classList.remove('cms-hover-node'); }
+                    hoverEl = el;
+                    if (hoverEl && hoverEl !== selectedEl) { hoverEl.classList.add('cms-hover-node'); }
+                });
+
+                document.addEventListener('mouseout', function () {
+                    if (hoverEl) { hoverEl.classList.remove('cms-hover-node'); hoverEl = null; }
+                });
+
+                document.addEventListener('click', function (e) {
+                    var el = innermostNode(e.target);
+                    if (!el) { return; }
+                    // Never follow links or submit while editing.
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.parent.postMessage({
+                        type: 'cms-node-selected',
+                        nodeId: templateId(el.getAttribute('data-node-id'))
+                    }, '*');
+                }, true);
+
+                // The builder tells the canvas what is selected, so selecting from the
+                // tree panel highlights here too.
+                window.addEventListener('message', function (e) {
+                    var data = e.data || {};
+                    if (data.type !== 'cms-highlight-node') { return; }
+                    if (selectedEl) { selectedEl.classList.remove('cms-selected-node'); selectedEl = null; }
+                    if (!data.nodeId) { return; }
+                    // Prefer the first rendered instance of the template node.
+                    var el = document.querySelector('[data-node-id="' + data.nodeId + '"]')
+                          || document.querySelector('[data-node-id^="' + data.nodeId + '__"]');
+                    if (!el) { return; }
+                    if (data.label) { el.setAttribute('data-node-label', data.label); }
+                    el.classList.add('cms-selected-node');
+                    selectedEl = el;
+                    if (data.scroll !== false) {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                });
+
+                window.parent.postMessage({ type: 'cms-canvas-ready' }, '*');
+            })();
+        </script>
+    }
+</body>
+</html>

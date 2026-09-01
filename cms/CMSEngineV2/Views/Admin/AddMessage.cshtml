@@ -1,0 +1,139 @@
+﻿@model ModelEntities.CommonEntities.AppMessageInfo
+@{
+    string parentname = string.Empty;
+    string image = string.Empty;
+    Guid CategoryGUID = Guid.Empty;
+    ViewData["Title"] = "Add Message";
+    if (Model != null && Model.MessageID != Guid.Empty)
+    {
+        CategoryGUID = Model.MessageID;
+        ViewData["Title"] = "Update Message";
+    }
+    string parentcategory = "Main Collection";
+    string messagetype = "Message Type";
+
+}
+<div class="sb2-2-2">
+    <ul>
+        <li>
+            <a href="#"><i class="fa fa-home" aria-hidden="true"></i>Admin</a>
+        </li>
+        <li class="active-bre">
+            <a href="#">Message</a>
+        </li>
+    </ul>
+</div>
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box-inn-sp form_wrapper">
+                <div class="inn-title">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="tab-inn">
+                    <div class="collapse_wrapper">
+                        <div class="collapse_heading">
+                           
+                            <div class="collapse_content">
+                                <form action="/admin/addmessage" method="post" enctype="multipart/form-data">
+                                    <div class="row" hidden>
+                                        <div class="input-field col s6">
+                                            <input asp-for="MessageID" value="@CategoryGUID">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field col s12">
+                                            <select asp-for="CategoryID" asp-items="await dropdown.CollectionDrop(messagetype,true)" required>
+                                                <option value="@Guid.Empty">Select Message Type</option>
+                                            </select>
+                                            <label asp-for="CategoryID">Message Type</label>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field col s4">
+                                            <input asp-for="FullName" class="validate" required>
+                                            <label asp-for="FullName">Full Name</label>
+                                            <span asp-validation-for="FullName" class="text-danger"></span>
+                                        </div>
+                                        <div class="input-field col s4">
+                                            <input asp-for="MessageTitle" class="validate">
+                                            <label asp-for="MessageTitle">Message Title</label>
+                                            <span asp-validation-for="MessageTitle" class="text-danger"></span>
+                                        </div>
+                                        <div class="input-field col s4">
+                                            <input asp-for="Position" class="validate">
+                                            <label asp-for="Position">Position</label>
+                                            <span asp-validation-for="Position" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field col s12">
+                                            <input asp-for="ShortMessage" class="validate" required>
+                                            <label asp-for="ShortMessage">Short Message</label>
+                                            <span asp-validation-for="ShortMessage" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field col s12">
+                                            <input asp-for="Rating" class="validate" required>
+                                            <label asp-for="Rating">Rating</label>
+                                            <span asp-validation-for="Rating" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field col s12">
+                                            <input asp-for="VideoUrl" class="validate">
+                                            <label asp-for="VideoUrl">VideoUrl</label>
+                                            <span asp-validation-for="VideoUrl" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                 
+                                    <div class="row">
+                                        <div class="input-field input-label-check col s12">
+                                            <input asp-for="IsActive" type="checkbox" class="filled-in">
+                                            <label asp-for="IsActive">Is Active</label>
+                                            <span asp-validation-for="IsActive" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="file-field input-field col s12">
+                                            <div class="btn">
+                                                <span>Upload</span>
+                                                <input name="file" type="file" data-imgid="packimg" data-remove-inputval="removeimage-val" class="btn form-image-inputs">
+                                            </div>
+                                            <input type="text" id="removeimage-val" class="hide" asp-for="PersonImage" />
+                                            @if (Model != null && !string.IsNullOrEmpty(Model.PersonImage))
+                                            {
+                                                <div class="container input-field img-wrap">
+                                                    <a href="@Model.PersonImage" data-lightbox="packimgpath" class="img-a-div">
+                                                        <img src="@Model.PersonImage" height="70" id="packimg" class="img-a-div" />
+                                                    </a>
+                                                    <button type="button" data-remove-inputval="removeimage-val" class="img-remove cross-button" data-remove="removepackimg">&times;</button>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="container input-field img-wrap">
+                                                    <a href="#" data-lightbox="packimgpath" class="img-a-div imagesrc hide">
+                                                        <img src="" height="70" id="packimg" class="img-a-div " alt="no image" />
+                                                    </a>
+                                                    <button type="button" class="img-remove cross-button hide" data-remove="removepackimg">&times;</button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field btn_safe_cnc col s12">
+                                            <button type="submit" class="waves-effect waves-light btn">Save</button>
+                                            <a type="button" href="/admin/messagelist" class="waves-effect waves-light btn btn-danger">Cancel</a>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

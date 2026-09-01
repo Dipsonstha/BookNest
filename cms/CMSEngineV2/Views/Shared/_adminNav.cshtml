@@ -1,0 +1,177 @@
+﻿
+@using CommonServices.DataHandling
+@using ModelEntities.NotificationSummary
+@using ModelEntities.MenuEntities
+@{
+    AppNotificationSummary notifications = (AppNotificationSummary)ViewBag.NotificationList;
+    AppMenuSummary menu = (AppMenuSummary)ViewBag.MenuList;
+    string breadcrum = string.Empty;
+    string navactive = string.Empty;
+    int countNotification = 0;
+    @if (notifications != null && notifications.Notifications != null)
+    {
+        countNotification = notifications.Notifications.Count();
+    }
+
+}
+<!-- hotel popup -->
+<!-- Cancellation Area Hotel start-->
+<!-- map_popup -->
+<div class="header_wrap">
+    <div class="container-fluid">
+        <div class="row header_content_wrap">
+            @*<div class="main_logo_wrapper">
+                <a href="javascript:void()" class="btn_open">
+                    <span class="lnr lnr-menu"></span>
+                </a>
+                <a href="/" class="logo">
+                    <img src="~/images/logo/freezy_logo.png" alt="" />
+                </a>
+            </div>*@
+            <div class="nav_wrapper">
+                <div class="breadcrumb_wrapper">
+                    <button class="mobile_view_icon"><span></span></button>
+                    <ul class="mobile_view">
+                        @if (menu != null && menu.MainNav != null)
+                        {
+                            <li>
+                                <a href="@menu.MainNav.MenuUrl">@menu.MainNav.MenuName</a>
+                            </li>
+                            @if (menu.Submainnva != null)
+                            {
+                                <li>
+                                    <a href="@menu.Submainnva.MenuUrl">@menu.Submainnva.MenuName</a>
+                                </li>
+                            }
+                            if (menu.objnavmenu != null)
+                            {
+                                <li>
+                                    <a href="@menu.objnavmenu.MenuUrl">@menu.objnavmenu.MenuName</a>
+                                </li>
+
+                            }
+                            if (menu.objSubnavmenu != null)
+                            {
+                                <li>
+                                    <a href="@menu.objSubnavmenu.MenuUrl">@menu.objSubnavmenu.MenuName</a>
+                                    <a href="@menu.objSubnavmenu.MenuUrl">@menu.objSubnavmenu.MenuName</a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                    <ul class="desktop_view">
+                        @if (menu != null && menu.MainNav != null)
+                        {
+                            if (menu.MainNav.MenuUrl.ToLower() == menu.CurrentUrl)
+                            {
+                                breadcrum = "active-bre";
+                            }
+                            <li class="@breadcrum">
+                                <a href="@menu.MainNav.MenuUrl"><i class="@menu.MainNav.MenuIcon" aria-hidden="true"></i> @menu.MainNav.MenuName</a>
+                            </li>
+                            @if (menu.Submainnva != null)
+                            {
+                                if (menu.Submainnva.MenuUrl.ToLower() == menu.CurrentUrl)
+                                {
+                                    breadcrum = "active-bre";
+                                }
+                                <li class="@breadcrum">
+                                    <a href="@menu.Submainnva.MenuUrl">  / @menu.Submainnva.MenuName</a>
+                                </li>
+                                if (menu.objnavmenu != null)
+                                {
+                                    if (menu.objnavmenu.MenuUrl.ToLower() == menu.CurrentUrl)
+                                    {
+                                        breadcrum = "active-bre";
+                                    }
+                                    <li class="@breadcrum">
+                                        <a href="@menu.objnavmenu.MenuUrl"> / @menu.objnavmenu.MenuName</a>
+                                    </li>
+                                }
+                                if (menu.objSubnavmenu != null)
+                                {
+                                    if (menu.objSubnavmenu.MenuUrl.ToLower() == menu.CurrentUrl)
+                                    {
+                                        breadcrum = "active-bre";
+                                    }
+                                    <li class="@breadcrum">
+                                        <a href="@menu.objSubnavmenu.MenuUrl"> / @menu.objSubnavmenu.MenuName</a>
+                                    </li>
+                                }
+                            }
+                        }
+
+                    </ul>
+                </div>
+            </div>
+            <!--== NOTIFICATION ==-->
+            <div class="notify_icon">
+                <div class="top-not-cen">
+                    <div class="notification_wrapper">
+                    <div class="notification_row">
+                        <a class='waves-effect btn-noti btn_notification' href="javascript:void(0)"><span class="lnr lnr-alarm"></span><span class="num_wrapper">@countNotification</span></a>
+                        <ul id="notify_list">
+                            @if (notifications != null)
+                            {
+                                @foreach (var item in notifications.Notifications)
+                                {
+                                    <li class="dropdown_">
+                                        <a href="@item.NotifyUrl">@item.NotificationText</a>
+                                        <p>@StringManuplation.TimeAgo(item.AddedOn)</p>
+
+                                    </li>
+                                }
+                            }
+
+                        </ul>
+                        <a class='waves-effect btn-noti help_list' href="javascript:void(0)"><span class="lnr lnr-question-circle"></span></a>
+
+                    </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!--== MY ACCCOUNT ==-->
+            <div class="log_profile">
+                <!--== Dropdown Trigger ==-->
+                <a class='waves-effect dropdown-button top-user-pro' href='#' data-activates='top-menu'>
+                    @*<span><img src="~/adminside/images/user/6.png" alt="" /></span>*@
+                    <strong class="name_wrapper">
+                        @*<span>@ViewBag.Profile.FullName</span>*@
+                        @if (ViewBag.Profile != null)
+                        {
+                            <span class="capital">@StringManuplation.GetFirstLastLetter(@ViewBag.Profile.FullName)</span>
+                        }
+
+
+@*<i class="fa fa-angle-down" aria-hidden="true"></i>*@
+                    </strong>
+                </a>
+
+                <!--== Dropdown Structure ==-->
+                <ul id='top-menu' class='dropdown-content top-menu-sty'>
+                    @if (ViewBag.Profile != null)
+                    {
+                        <li>
+                            <a href="javascript:void(0)" class="waves-effect capital"><i class="fa fa-user" aria-hidden="true"></i>@ViewBag.Profile.FullName</a>
+                        </li>
+                    }
+
+                    <li>
+                        <a href="/account/changepassword" class="waves-effect"><i class="fa fa-key" aria-hidden="true"></i> Change Password</a>
+                    </li>
+                    <li class="divider"></li>
+                    <li>
+                        <a href="/account/logout" class="ho-dr-con-last waves-effect"><i class="fa fa-sign-in" aria-hidden="true"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+
+    </div>
+</div>
+
+

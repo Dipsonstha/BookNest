@@ -1,0 +1,54 @@
+﻿@model ModelEntities.SystemManageModel.RolePermissionViewModel
+@{
+    Layout = null;
+    string checkbox = string.Empty;
+    string controllername = string.Empty;
+    string lastdive = @"</div><hr/>";
+    string startdiv = "<div class=\"row\">";
+}
+<style>
+    hr{
+        margin-top:30px;
+    }
+</style>
+<div class="sb2-2-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box-inn-sp">
+                <div class="tab-inn">
+                    <div class="row">
+                        @if (Model != null)
+                        {
+                            @for (int i = 0; i < Model.ListRoleManageModel.Count(); i++)
+                            {
+                                @Html.HiddenFor(modelitem => Model.RoleManageArray[i].ACLKeyID, new { @Value = Model.RoleManageArray[i].ACLKeyID })
+                                @Html.HiddenFor(modelitem => Model.RoleManageArray[i].RoleID, new { @Value = Model.RoleManageArray[i].RoleID })
+                                @Html.HiddenFor(modelitem => Model.RoleManageArray[i].RoleACLID, new { @Value = Model.RoleManageArray[i].RoleACLID })
+                                @if (Model.RoleManageArray[i].ControllerName != controllername)
+                                {
+                                    @if (controllername != string.Empty)
+                                    {
+                                        @Html.Raw(lastdive.ToString())
+                                    }
+                                    controllername = Model.RoleManageArray[i].ControllerName;
+                                    checkbox = "con_" + i;
+
+                                    <div class="col s12 input-label-radio anil_@i">
+                                        <input name="@Model.RoleManageArray[i].ControllerID" data-con="con_@i" id="_@Model.RoleManageArray[i].ControllerName" type="checkbox" class="con">
+                                        <label for="_@Model.RoleManageArray[i].ControllerName">@Model.RoleManageArray[i].ControllerName Controller</label>
+                                    </div>
+
+                                    @Html.Raw(startdiv.ToString())
+                                }
+                                <div class="col s6 anil_s_@i">
+                                    <input asp-for="RoleManageArray[i].Type"   class="filled-in @checkbox">
+                                    <label asp-for="RoleManageArray[i].Type">@Model.RoleManageArray[i].DisplayName</label>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+﻿@model ModelEntities.MenuEntities.ParentMenuManagement
+@{
+}
+<div class="box-inn-sp form_wrapper">
+    <div class="inn-title">
+        <h4>Add New Menu</h4>
+    </div>
+    <div id="home" class="tab-pane in active">
+        <div class="bor">
+            <form asp-action="AddNewMenu" method="post">
+                <div class="row" hidden>
+                    <input asp-for="MenuID" />
+                </div>
+                <div class="row" hidden>
+                    <input asp-for="OrderID" />
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <select asp-for="ParentID" asp-items="@ViewBag.MenuName">
+                            <option value="@Guid.Empty">Select Parent Menu</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <select asp-for="MenuType" asp-items="dropdown.MenuType()">
+                            <option value="0">Select Menu Type</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="MenuName" type="text" class="validate">
+                        <label for="MenuName">Menu Name</label>
+                        <span asp-validation-for="MenuName" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="MenuIcon" type="text" class="validate">
+                        <label for="MenuIcon">Menu Icon</label>
+                        <span asp-validation-for="MenuIcon" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input asp-for="MenuUrl" type="text" class="validate">
+                        <label for="MenuUrl">Menu Url</label>
+                        <span asp-validation-for="MenuUrl" class="text-danger"></span>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field btn_safe_cnc col s12">
+                        <button type="submit" class=" btn btn-success"> Save</button>
+                        <a href="javascript:void(0)" class=" btn btn-danger">Cancel</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

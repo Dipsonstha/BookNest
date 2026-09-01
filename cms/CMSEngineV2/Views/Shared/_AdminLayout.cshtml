@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+@{
+
+
+}
+
+<head>
+    <title>@ViewData["Title"] - @ViewBag.SiteInfo.WebsiteName</title>
+    <link rel="icon" href="~/favicon.ico" />
+
+    <!--== META TAGS ==-->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link asp-append-version="true" rel="shortcut icon" href="~/AdminSide/images/fav_icon.png">
+    <link asp-append-version="true" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600|Quicksand:300,400,500" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
+    <link asp-append-version="true" rel="stylesheet" href="~/adminside/css/font-awesome.min.css">
+    <link asp-append-version="true" href="~/adminside/css/jquery-ui.min.css" rel="stylesheet" />
+    <link asp-append-version="true" rel="stylesheet" href="~/adminside/css/mob.css">
+    <link asp-append-version="true" rel="stylesheet" href="~/adminside/css/materialize.css" />
+    <link asp-append-version="true" rel="stylesheet" href="~/adminside/css/style.css">
+    <link asp-append-version="true" href="~/adminside/css/grid_table.css" rel="stylesheet" />
+    <link asp-append-version="true" href="~/lightbox/css/lightbox.css" rel="stylesheet" />
+    <link href="~/searchabledropdown/fstdropdown.css" rel="stylesheet" />
+    <link href="~/datetimepicker/css/jquery-ui.css" rel="stylesheet" />
+    @RenderSection("css", required: false)
+    <style>
+        .loader {
+            position: fixed;
+            top: 0px;
+            right: 0px;
+            width: 100%;
+            height: 100%;
+            background-color: #e5e5e55c;
+            background-repeat: no-repeat;
+            background-position: center;
+            z-index: 10000000;
+            filter: alpha(opacity=40);
+        }
+
+            .loader img {
+                z-index: 999;
+                padding-top: 15%;
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+                width: 20%;
+            }
+
+        .sb2-2-2 {
+            display: none;
+        }
+    </style>
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="js/html5shiv.js"></script>
+        <script src="js/respond.min.js"></script>
+    <![endif]-->
+    <script asp-append-version="true" src="~/adminside/js/jquery.min.js"></script>
+    <script>
+        var responsiveTables = {
+
+            version: "1.0.6",
+
+            titleTpl: function (data) {
+                return "<span data-type='responsive' class='th_head_wrapper'>" + data + "</span>";
+            },
+
+            init: function (selector, force) {
+                var me = this,
+                    tables = $(selector ? selector : "table"),
+                    table, ths, th, trs, tds, td, text, it; //for later
+
+                if (tables.length > 0) {
+
+                    for (var i = 0, l = tables.length; i < l; i++) {
+                        //iterate over each table
+                        table = $(tables[i]);
+                        if (table.attr("data-type") && !force) {
+                            //ignore this table
+                            continue;
+                        }
+                        table.attr("data-type", "responsive");
+                        //get all the table header for the give table
+                        trs = table.find("> thead > tr, > tbody > tr, > tr");
+                        ths = trs.find("> th");
+                        //iterate over all trs
+                        for (var ii = 0, ll = trs.length; ii < ll; ii++) {
+                            //find tds and iterate
+                            tds = $(trs[ii]).find("> td");
+                            for (var iii = 0, lll = tds.length; iii < lll; iii++) {
+                                //for each td - find the correct heading
+                                th = ths[iii];
+                                it = $(tds[iii]);
+                                //get the text content
+                                if (th != undefined) {
+                                    text = th.textContent || th.innerText || "";
+                                }
+                                if (force) {
+                                    it.find("span[data-type='responsive']").remove();
+                                }
+                                //prepend td with the correct template
+                                td = it.prepend(me.titleTpl(text));
+                            }
+                        }
+                    }
+                }
+            }
+
+        };
+        //init
+        $(document).ready(function () {
+            responsiveTables.init();
+        });
+    </script>
+</head>
+
+<body>
+
+    @await Html.PartialAsync("_adminnav")
+    <div class="container-fluid main_page_container sb2">
+        <div class="side_bar sb2-1">
+            <div class="main_logo_wrapper">
+                <a href="javascript:void()" class="btn_open">
+                    <span class="lnr lnr-menu"></span>
+                </a>
+                <a href="/" class="logo">
+                    <img src="@ViewBag.SiteInfo.Logo" alt="" />
+                </a>
+            </div>
+            @await Html.PartialAsync("_sidemenu")
+        </div>
+        <div class="right_side_content">
+            @RenderSection("tabsection", required: false)
+            <div class="inner_right_side">
+                @await Html.PartialAsync("_adminsubnav")
+                <div id="mastermsg">
+                    @await Html.PartialAsync("_alertmsg")
+                </div>
+
+                @*<div class="sweet_alert">
+                        <div class="alert_holder">
+                            <div class="img_wrapper">
+                                <img src="~/adminside/images/tick.png" alt="">
+                            </div>
+                            <div class="content_wrapper">
+                                <strong>Thanks!</strong>
+                                <span>You clicked submit</span>
+                            </div>
+                            <div class="btn_wrapper">
+                                <a href="javascript:void(0)"><span>Ok</span></a>
+                            </div>
+                        </div>
+                    </div>*@
+
+                @RenderSection("Filter", required: false)
+                @RenderSection("ListAction", required: false)
+                @RenderBody()
+                <div class="modal fade" id="show-popup" tabindex="-1" role="dialog" aria-hidden="true">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="deletepopupmodel" class="modal"></div>
+    
+    <div id="map_popup" class="popup_hotel breakup_ map_show">
+        <div class="popup_center_content">
+            <div class="popup_inner_wrapper">
+                <span class="btn_close"><i class="fa fa-times" aria-hidden="true"></i></span>
+                <div data-area="summarypopup"></div>
+            </div>
+        </div>
+    </div>
+    <div class="hidden">
+        <input class="baseCurrencyDefault hide" value="@ViewBag.BaseCurrency" />
+    </div>
+    @*<div id="company_view_popup">
+            <div class="img_holder">
+                <button class="btn_close"><span class="lnr lnr-cross"></span></button>
+                <img src="~/AdminSide/images/login_banner.jpg" alt="Alternate Text" />
+            </div>
+        </div>*@
+    <!--======== SCRIPT FILES =========-->
+    <script asp-append-version="true" src="~/adminside/js/materialize.min.js"></script>
+    <script asp-append-version="true" src="~/adminside/js/admin.js"></script>
+    <script src="~/searchabledropdown/fstdropdown.js"></script>
+    <script asp-append-version="true" src="~/adminside/js/custom.js"></script>
+    <script asp-append-version="true" src="~/lightbox/js/lightbox.js"></script>
+    <script asp-append-version="true" src="~/datetimepicker/js/bootstrap-datepicker.js"></script>
+    <script asp-append-version="true" src="~/datetimepicker/js/jquery-ui.js"></script>
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    @RenderSection("scripts", required: false)
+    @await Html.PartialAsync("_calljs")
+    @*<div class="loader" id="site_Loader">
+            <img src="~/images/admin_loader.gif" />
+        </div>*@
+
+    @* <script> *@
+    @*     $(document).ready(function () { *@
+    @*         $(".lnr-plus-circle").closest('a').attr('id', 'addNewFrom'); *@
+    @*         $(".menuclick").click(function () { *@
+    @*             $(".parent_menu").addClass('hide'); *@
+    @*             var cla = $(this).attr('data-menuid'); *@
+    @*             $("." + cla).removeClass('hide'); *@
+    @*         }); *@
+    @*     }); *@
+    @* </script> *@
+    <script>
+        $(document).ready(function () {
+            // Sidebar open
+            $('.mobile_view_icon').on('click', function () {
+                $('.side_bar.sb2-1').addClass('active');
+                console.log("Sidebar open clicked");
+            });
+
+            // Sidebar close
+            $('.btn_close').on('click', function () {
+                $('.side_bar.sb2-1').removeClass('active');
+                console.log("Sidebar close clicked");
+            });
+        });
+    </script>
+</body>
+</html>
