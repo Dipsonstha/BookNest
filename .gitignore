@@ -1,0 +1,38 @@
+# ---- .NET ----
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+.vs/
+artifacts/
+
+# ---- Node / Next.js ----
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# ---- Environment & secrets ----
+# Never commit these. See docs/configuration.md for the required keys.
+.env
+.env.*
+!.env.example
+# appsettings.Development.json IS committed - it holds environment settings, never secrets.
+# Secrets come from user-secrets locally and environment variables when deployed.
+appsettings.Production.json
+appsettings.Staging.json
+appsettings.Local.json
+
+# ---- Local artefacts ----
+logs/
+*.log
+storage/
+coverage/
+TestResults/
+
+# ---- OS ----
+Thumbs.db
+.DS_Store

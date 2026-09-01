@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "booknest-api",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "src/BookNest.Api/BookNest.Api.csproj", "--launch-profile", "http"],
+      "port": 5280
+    }
+  ]
+}

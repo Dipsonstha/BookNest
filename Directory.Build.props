@@ -1,0 +1,42 @@
+<Project>
+
+  <!--
+    Shared build settings for every BookNest .NET project.
+
+    Target framework is net10.0 (LTS, supported to November 2028) rather than the
+    net8.0 CMSEngineV2 uses: .NET 8 reaches end of support in November 2026, and
+    nothing in the marketplace forces a match. The two solutions share a database,
+    not a process, so they are free to differ. Only tests/BookNest.Tests references
+    a CMSEngineV2 project, and a net10.0 project may reference a net8.0 one.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!--
+      Deliberately NOT InvariantGlobalization: Microsoft.Data.SqlClient throws
+      "Globalization Invariant Mode is not supported" on its first connection, so the
+      whole data layer fails at runtime. Culture is pinned in code instead.
+    -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <!--
+    Greenfield code has no warning debt, so warnings stay errors from the first
+    commit. It is far cheaper to keep this clean than to reintroduce it later.
+  -->
+  <PropertyGroup>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Product>BookNest</Product>
+    <Company>BookNest</Company>
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+
+</Project>
