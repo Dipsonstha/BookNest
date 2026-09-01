@@ -2,15 +2,15 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "booknest-api",
+      "name": "booknest-backend",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "src/BookNest.Api/BookNest.Api.csproj", "--launch-profile", "http"],
-      "port": 5280
-    },
-    {
-      "name": "booknest-cms",
-      "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "cms/CMSEngineV2/CMSEngineV2.csproj", "--launch-profile", "http"],
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "backend/CMSEngineV2/CMSEngineV2.csproj",
+        "--launch-profile",
+        "http"
+      ],
       "port": 5183
     }
   ]

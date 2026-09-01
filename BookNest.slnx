@@ -1,21 +1,16 @@
 <Solution>
-  <Folder Name="/cms/">
-    <Project Path="cms/CMSEngineV2.Tests/CMSEngineV2.Tests.csproj" />
-    <Project Path="cms/CMSEngineV2/CMSEngineV2.csproj" />
-    <Project Path="cms/CommonServices/CommonServices.csproj" />
-    <Project Path="cms/DapperCrud/DapperCrud.csproj" />
-    <Project Path="cms/EmailHelpers/EmailHelpers.csproj" />
-    <Project Path="cms/LogicLayes/LogicLayes.csproj" />
-    <Project Path="cms/ModelEntities/ModelEntities.csproj" />
-    <Project Path="cms/SQLHelpers/SQLHelpers.csproj" />
-    <Project Path="cms/UserAgent/UserAgent.csproj" />
-  </Folder>
-  <Folder Name="/src/">
-    <Project Path="src/BookNest.Api/BookNest.Api.csproj" />
-    <Project Path="src/BookNest.Domain/BookNest.Domain.csproj" />
-    <Project Path="src/BookNest.Infrastructure/BookNest.Infrastructure.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/BookNest.Tests/BookNest.Tests.csproj" />
+  <Folder Name="/backend/">
+    <Project Path="backend/Marketplace.Tests/Marketplace.Tests.csproj" />
+    <Project Path="backend/Marketplace/Marketplace.csproj" />
+  
+    <Project Path="backend/CMSEngineV2.Tests/CMSEngineV2.Tests.csproj" />
+    <Project Path="backend/CMSEngineV2/CMSEngineV2.csproj" />
+    <Project Path="backend/CommonServices/CommonServices.csproj" />
+    <Project Path="backend/DapperCrud/DapperCrud.csproj" />
+    <Project Path="backend/EmailHelpers/EmailHelpers.csproj" />
+    <Project Path="backend/LogicLayes/LogicLayes.csproj" />
+    <Project Path="backend/ModelEntities/ModelEntities.csproj" />
+    <Project Path="backend/SQLHelpers/SQLHelpers.csproj" />
+    <Project Path="backend/UserAgent/UserAgent.csproj" />
   </Folder>
 </Solution>

@@ -2,96 +2,60 @@
 
 A consumer-to-consumer marketplace for new and second-hand books.
 
-The platform is being rebuilt from a React + PHP + MySQL prototype onto Next.js,
-ASP.NET Core and SQL Server, reusing the CMSEngineV2 engine at `D:\NewCMS` for identity,
-roles, categories, media and content. The full audit and migration plan that this work
-follows is recorded separately; the summary is in `docs/architecture.md`.
+The platform is being rebuilt from a React + PHP + MySQL prototype onto Next.js, ASP.NET Core
+and SQL Server. The existing CMSEngineV2 application is the backend: it keeps doing everything
+it does today and gains the BookNest marketplace API alongside it.
 
 ## Layout
 
 ```
-src/BookNest.Domain           Entities, value objects, enums, domain rules. No framework references.
-src/BookNest.Infrastructure   EF Core, SQL Server, storage and external-service adapters.
-src/BookNest.Api              ASP.NET Core Web API. Serves the storefront.
-tests/BookNest.Tests          Unit and integration tests for the API.
+frontend/                     Next.js storefront. Not started yet.
 
-cms/                          CMSEngineV2 - the admin and content engine. 9 projects, .NET 8.
-cms/CMSEngineV2               The admin web application.
-cms/CMSEngineV2.Tests         614-test regression suite.
+backend/                      ASP.NET Core 8. One application, two responsibilities.
+├── CMSEngineV2/              the host - existing CMS, unchanged
+├── Marketplace/              NEW - marketplace entities, rules, EF Core, services
+├── Marketplace.Tests/        NEW - marketplace tests
+├── CMSEngineV2.Tests/        existing 614-test regression suite
+└── LogicLayes/ ModelEntities/ CommonServices/ DapperCrud/
+    SQLHelpers/ EmailHelpers/ UserAgent/          existing CMS projects, untouched
 
-bookstore-frontend            LEGACY React SPA. Still running; decommissioned at the end of the migration.
-bookstore-backend             LEGACY PHP endpoints. Do not extend - see the audit's security findings.
+legacy/                       Reference only. Not part of production.
+├── bookstore-frontend/       the React SPA being replaced
+└── bookstore-backend/        the PHP endpoints being replaced
 ```
 
-`BookNest.Web` (Next.js) joins the tree later in the migration.
-
-`BookNest.slnx` contains everything, so `dotnet build` and `dotnet test` at the root cover
-both the API and the CMS. `cms/CMSEngineV2.sln` still works for CMS-only work.
-
-### The CMS was copied in, not referenced
-
-It came from `D:\NewCMS\CMSEngineV2` and now lives here. **This copy is authoritative** -
-the original is a read-only reference and changes made there will not reach BookNest.
-
-`cms/Directory.Build.props` deliberately does not import the root one. Without it the CMS
-would inherit `net10.0`, warnings-as-errors and nullable reference types, and would stop
-building. Raising the CMS to those standards is worth doing, but as its own change with
-its own regression run.
+`BookNest.slnx` covers everything; `backend/CMSEngineV2.sln` is the same set for backend-only
+work.
 
 ## Requirements
 
 | | |
 |---|---|
-| .NET SDK | 10.0 (`dotnet --version`) |
-| SQL Server | 2022 Express or later, reachable as `.\SQLEXPRESS` |
+| .NET SDK | 8.0 or later (the backend targets net8.0) |
+| SQL Server | 2022 Express or later, reachable as `SOLVEETECH\SQLEXPRESS` |
 | Node.js | 22+ (for the storefront, once it exists) |
-| CMSEngineV2 | In this repository under `cms/`. No external dependency. |
 
 ## First-time setup
 
-The API refuses to start without a connection string, and there is no default baked into
-the source. Set it once per machine:
-
-```bash
-dotnet user-secrets set "ConnectionStrings:BookNest" "Data Source=SOLVEETECH\SQLEXPRESS;Initial Catalog=booknest;Integrated Security=True;Persist Security Info=False;Pooling=True;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=True;" --project src/BookNest.Api
-```
-
-Secrets never go in `appsettings.json`. Local development reads them from user-secrets;
-deployed environments read them from environment variables
-(`ConnectionStrings__BookNest`).
-
-The CMS reads its own configuration from `cms/CMSEngineV2/appsettings.json`, which is
+The backend reads its configuration from `backend/CMSEngineV2/appsettings.json`, which is
 **not committed** — it holds the database connection string, the reset-token encryption
-passphrase and the reCAPTCHA secret. Copy `appsettings.example.json` beside it and fill in
-the values:
+passphrase and the reCAPTCHA secret. Copy the example beside it and fill in the values:
 
 ```bash
-cp cms/CMSEngineV2/appsettings.example.json cms/CMSEngineV2/appsettings.json
+cp backend/CMSEngineV2/appsettings.example.json backend/CMSEngineV2/appsettings.json
 ```
 
 `EncryptionConfig:PassPhrase` signs password-reset links. Generate at least 32 random
-characters; the CMS refuses to start issuing tokens with a weak or missing key.
+characters; the application refuses to issue tokens with a weak or missing key.
 
 ## Running
 
 ```bash
-dotnet run --project src/BookNest.Api --launch-profile http
+dotnet run --project backend/CMSEngineV2 --launch-profile http
 ```
 
-The API listens on <http://localhost:5280>, the CMS on <http://localhost:5183>:
-
-```bash
-dotnet run --project cms/CMSEngineV2 --launch-profile http
-```
-
-| Endpoint | Purpose |
-|---|---|
-| `/health/live` | Liveness. Does not touch the database, so an outage never triggers a restart. |
-| `/health/ready` | Readiness. Reports every dependency, database included. |
-| `/health` | All checks, with per-check timings. |
-| `/openapi/v1.json` | OpenAPI document. Development only. |
-
-Keep `/health` off the public reverse-proxy surface: it names failing dependencies.
+- CMS admin — <http://localhost:5183/account/login>
+- Marketplace API — `http://localhost:5183/api/...` (not built yet)
 
 ## Testing
 
@@ -99,25 +63,48 @@ Keep `/health` off the public reverse-proxy surface: it names failing dependenci
 dotnet test
 ```
 
+Two suites run: `CMSEngineV2.Tests` (614) and `Marketplace.Tests`. **The CMS suite is a
+regression baseline — it must stay green, and its tests are never edited to make a change
+pass.**
+
+## Architecture
+
+```
+Next.js  ──HTTPS──▶  ASP.NET Core (backend)  ──▶  SQL Server "booknest"
+                     ├── existing CMS  (cookie auth, Razor, Dapper + stored procedures)
+                     └── marketplace API (/api/*, JWT auth, JSON, EF Core)
+```
+
+A modular monolith on purpose. The two halves share a process and a database but not their
+pipelines: `/api/*` gets JWT authentication, JSON problem details and its own CORS policy,
+while every existing CMS route keeps the cookie authentication, Razor views and error pages it
+has today.
+
+### Data access
+
+Two stacks, with a strict boundary:
+
+- **EF Core owns the `Mkt*` tables and nothing else**, through `MarketplaceDbContext`. No
+  `App*`, `Cms*` or `Movie*` table is mapped, so no generated migration can alter one.
+- **The CMS keeps Dapper and its 127 stored procedures.** It is not being converted.
+- **Identity is shared, not duplicated.** Marketplace rows reference `AppUser.UserID` directly;
+  there is no marketplace user table. `AppUser` is read through the existing stored procedures.
+
+### Book and listing are separate
+
+A `Book` is the work — title, ISBN, authors. A `Listing` is one seller's offer of that book at
+a condition and price. Several sellers can list the same book, which the legacy schema could
+not express because one row was both.
+
 ## Database
 
-BookNest shares the `booknest` database with CMSEngineV2 and uses `AppUser` as its single
-identity. The boundary is enforced, not conventional:
+`booknest` on `SOLVEETECH\SQLEXPRESS`. It carries the full CMS schema plus, historically, the
+tables of several unrelated applications. Nothing existing is renamed, dropped or altered; the
+marketplace schema is purely additive.
 
-- EF Core owns the `Mkt*` tables and nothing else.
-- The CMS's Dapper and stored-procedure stacks own `App*` and `Cms*` and never touch `Mkt*`.
-- Identity is read through a read-only adapter, never mapped as an EF entity.
+`backend/scripts/scripts.sql` is a stale 2024 snapshot and does not describe the live schema.
+Query the database instead.
 
-A third schema (`Movie*`) belonging to an unrelated application also lives in this
-database. It has no owner in this project and must be left alone.
-
-`booknest` was created on 1 September 2026 as a copy of the older `CMS` database, so it
-carries the full CMS schema — `App*`, `Cms*` and `Movie*` — and 14 development user
-accounts. `CMS` itself is superseded; nothing new should be pointed at it.
-
-The API's connection string differs from the CMS's in one respect: `Pooling=True`. The
-CMS opens and disposes a connection per call and can afford not to pool, but an API under
-load pays a full TCP and authentication handshake on every request without it.
-
-`D:\NewCMS\CMSEngineV2\scripts\scripts.sql` is a stale 2024 snapshot and does not describe
-the deployed schema. Query the live database instead.
+**`Pooling=False` is deliberate and required.** It is a known scalability consideration for a
+public API — every request pays a full TCP and authentication handshake — and is to be
+revisited during load testing, not changed silently.
