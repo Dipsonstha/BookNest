@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json;
 using Marketplace.Data;
 using Marketplace.Services;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics;
@@ -133,6 +134,7 @@ public static class MarketplaceStartup
         // ---- Marketplace services --------------------------------------------------
         services.AddScoped<Marketplace.Services.Search.IBookSearchStrategy, Marketplace.Services.Search.SqlBookSearchStrategy>();
         services.AddScoped<IBookCatalogService, BookCatalogService>();
+        services.AddScoped<IListingService, ListingService>();
 
         // ---- Errors ----------------------------------------------------------------
         services.AddProblemDetails();
@@ -168,6 +170,34 @@ public static class MarketplaceStartup
             api.UseStatusCodePages(WriteProblemForEmptyStatusCode);
 
             api.UseCors(CorsPolicy);
+
+            // Resolves the caller from a bearer token when one is present, without requiring
+            // it.
+            //
+            // ASP.NET Core's authentication middleware only populates HttpContext.User from the
+            // *default* scheme, which here is the CMS's cookie scheme and must stay that way.
+            // On an endpoint marked [AllowAnonymous] nothing else authenticates, so a perfectly
+            // valid marketplace token was being ignored and an owner looking at their own
+            // unpublished listing was indistinguishable from a stranger.
+            //
+            // Endpoints that require authentication are unaffected - [Authorize] names the
+            // bearer scheme explicitly and would run it anyway. This exists for the endpoints
+            // that are public but behave differently for the owner.
+            api.Use(async (context, next) =>
+            {
+                if (context.User.Identity?.IsAuthenticated != true
+                    && context.Request.Headers.ContainsKey("Authorization"))
+                {
+                    var result = await context.AuthenticateAsync(BearerScheme);
+
+                    if (result.Succeeded)
+                    {
+                        context.User = result.Principal;
+                    }
+                }
+
+                await next();
+            });
         });
     }
 

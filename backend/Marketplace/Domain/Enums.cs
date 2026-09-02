@@ -1,10 +1,23 @@
+using System.Text.Json.Serialization;
+
 namespace Marketplace.Domain;
+
+// Every enum here is annotated [JsonConverter(typeof(JsonStringEnumConverter))] so the API
+// speaks names rather than numbers: "Good", not 4. A client then needs no lookup table, and it
+// matches the query-string binder, which already accepts names - without it a request body and
+// a query string would disagree about how to spell the same value.
+//
+// Annotated per enum rather than through global JSON options deliberately. The CMS shares this
+// application and returns JSON from its own admin endpoints; a global converter would change
+// how those serialise, and the CMS is frozen behaviour.
 
 /// <summary>
 /// The physical condition of the copy a seller is offering. Stored as a byte so the values
 /// are stable in the database; the legacy system used free text, which made filtering by
 /// condition impossible.
 /// </summary>
+// Serialised by name. See the note on JSON enum handling at the top of this file.
+[JsonConverter(typeof(JsonStringEnumConverter))]
 public enum BookCondition : byte
 {
     New = 1,
@@ -28,6 +41,8 @@ public enum BookCondition : byte
 /// <c>Status == Published &amp;&amp; QuantityAvailable == 0</c>, because a stored flag would
 /// drift out of step with the quantity every time an order was placed or cancelled.</para>
 /// </remarks>
+// Serialised by name. See the note on JSON enum handling at the top of this file.
+[JsonConverter(typeof(JsonStringEnumConverter))]
 public enum ListingStatus : byte
 {
     /// <summary>Seller is still editing. Never visible to buyers.</summary>
@@ -57,6 +72,8 @@ public enum ListingStatus : byte
 }
 
 /// <summary>What a moderator decided. Recorded on every moderation action.</summary>
+// Serialised by name. See the note on JSON enum handling at the top of this file.
+[JsonConverter(typeof(JsonStringEnumConverter))]
 public enum ModerationDecision : byte
 {
     Approved = 1,
@@ -71,6 +88,8 @@ public enum ModerationDecision : byte
 /// linked by <c>CheckoutId</c>, because fulfilment, shipping and cancellation are all
 /// per-seller decisions.
 /// </summary>
+// Serialised by name. See the note on JSON enum handling at the top of this file.
+[JsonConverter(typeof(JsonStringEnumConverter))]
 public enum OrderStatus : byte
 {
     /// <summary>Created, stock reserved, awaiting payment or seller acceptance.</summary>
@@ -96,6 +115,8 @@ public enum OrderStatus : byte
 }
 
 /// <summary>How the buyer chose to pay.</summary>
+// Serialised by name. See the note on JSON enum handling at the top of this file.
+[JsonConverter(typeof(JsonStringEnumConverter))]
 public enum PaymentMethod : byte
 {
     CashOnDelivery = 1,
@@ -106,6 +127,8 @@ public enum PaymentMethod : byte
 /// Payment lifecycle. <see cref="Succeeded"/> is only ever written after the provider has
 /// confirmed the transaction; nothing in the system may assume success.
 /// </summary>
+// Serialised by name. See the note on JSON enum handling at the top of this file.
+[JsonConverter(typeof(JsonStringEnumConverter))]
 public enum PaymentStatus : byte
 {
     /// <summary>Recorded, nothing attempted yet. Cash on delivery sits here until delivery.</summary>

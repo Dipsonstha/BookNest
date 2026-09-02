@@ -96,11 +96,20 @@ public sealed class ApiPipelineFixture : IDisposable
     }
 
     /// <summary>Mints a valid access token carrying the given roles.</summary>
-    public string Token(string? role = null, int lifetimeMinutes = 15, string? overrideAudience = null)
+    /// <summary>
+    /// Mints an access token. Each call is a different user unless <paramref name="userId"/>
+    /// is supplied - ownership tests need two tokens for the same person, and two for different
+    /// people, and getting that wrong would make the tests pass for the wrong reason.
+    /// </summary>
+    public string Token(
+        string? role = null,
+        int lifetimeMinutes = 15,
+        string? overrideAudience = null,
+        Guid? userId = null)
     {
         var claims = new List<Claim>
         {
-            new("sub", Guid.NewGuid().ToString()),
+            new("sub", (userId ?? Guid.NewGuid()).ToString()),
             new("name", "Pipeline Test User"),
         };
 
