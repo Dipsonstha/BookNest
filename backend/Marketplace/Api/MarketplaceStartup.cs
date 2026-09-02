@@ -135,6 +135,16 @@ public static class MarketplaceStartup
         services.AddScoped<Marketplace.Services.Search.IBookSearchStrategy, Marketplace.Services.Search.SqlBookSearchStrategy>();
         services.AddScoped<IBookCatalogService, BookCatalogService>();
         services.AddScoped<IListingService, ListingService>();
+        services.AddScoped<IAddressService, AddressService>();
+        services.AddScoped<IOrderService, OrderService>();
+        services.AddScoped<IOrderReader>(sp => sp.GetRequiredService<IOrderService>());
+        services.AddScoped<ICheckoutService, CheckoutService>();
+        services.AddScoped<IOrderExpiryService, OrderExpiryService>();
+
+        // Payment providers. Cash on delivery only for now; a second registration is all an
+        // online provider needs, and nothing above IPaymentProvider changes.
+        services.AddScoped<Marketplace.Services.Payments.IPaymentProvider, Marketplace.Services.Payments.CashOnDeliveryProvider>();
+        services.AddScoped<Marketplace.Services.Payments.IPaymentProviderRegistry, Marketplace.Services.Payments.PaymentProviderRegistry>();
 
         // ---- Errors ----------------------------------------------------------------
         services.AddProblemDetails();

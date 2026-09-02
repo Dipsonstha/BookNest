@@ -15,6 +15,48 @@ public sealed class MarketplaceApiOptions
     public JwtOptions Jwt { get; init; } = new();
 
     public CorsOptions Cors { get; init; } = new();
+
+    public CheckoutOptions Checkout { get; init; } = new();
+}
+
+/// <summary>Checkout, delivery and order-expiry settings.</summary>
+public sealed class CheckoutOptions
+{
+    /// <summary>
+    /// Flat delivery fee charged <b>per seller order</b>, not per book.
+    /// </summary>
+    /// <remarks>
+    /// A checkout spanning three sellers produces three orders and three delivery fees, because
+    /// three separate parcels are shipped. Zero is a valid value and means free delivery.
+    /// District pricing and free-delivery thresholds are deliberately not implemented.
+    /// </remarks>
+    public decimal DeliveryFeePerOrder { get; init; } = 100m;
+
+    /// <summary>
+    /// How long an unpaid online order holds its stock before being expired.
+    /// </summary>
+    /// <remarks>
+    /// Short by design. Between order creation and payment the stock is already decremented, so
+    /// a single-copy listing disappears from browse for this long when someone abandons the
+    /// provider's page.
+    /// </remarks>
+    public int OnlineUnpaidExpiryMinutes { get; init; } = 15;
+
+    /// <summary>
+    /// How long a cash-on-delivery order waits for the seller to accept it.
+    /// </summary>
+    /// <remarks>
+    /// Days rather than minutes, and the reason the two windows must be separate: a cash order
+    /// sitting unaccepted is a seller who has not looked at their dashboard, not an abandoned
+    /// checkout. Treating it like one would cancel legitimate orders within the hour.
+    /// </remarks>
+    public int CashPendingExpiryDays { get; init; } = 7;
+
+    /// <summary>Maximum distinct listings in a single checkout.</summary>
+    public int MaxItemsPerCheckout { get; init; } = 50;
+
+    /// <summary>Maximum copies of one listing in a single checkout.</summary>
+    public int MaxQuantityPerItem { get; init; } = 20;
 }
 
 public sealed class JwtOptions

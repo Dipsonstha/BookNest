@@ -95,7 +95,6 @@ public sealed class ApiPipelineFixture : IDisposable
             $"'dotnet run --project backend/CMSEngineV2 --launch-profile http'. {StartupError}");
     }
 
-    /// <summary>Mints a valid access token carrying the given roles.</summary>
     /// <summary>
     /// Mints an access token. Each call is a different user unless <paramref name="userId"/>
     /// is supplied - ownership tests need two tokens for the same person, and two for different
@@ -159,14 +158,15 @@ public sealed class ApiPipelineFixture : IDisposable
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 
+    /// <summary>The application's own connection string, for tests that drive a service directly.</summary>
+    public string ConnectionString => connectionString;
+
     /// <summary>
     /// A real category id from the seeded tree.
     /// </summary>
     /// <remarks>
     /// Discovered rather than hardcoded. Identity values depend on how many times the seed has
     /// run, so assuming id 1 exists makes the suite pass on one machine and fail on the next.
-    /// There is no categories endpoint yet - that arrives with listings - so this reads the
-    /// database directly, as the CMS suite's own fixture does.
     /// </remarks>
     public int CategoryId => seededCategoryId ??= QueryInt(
         "SELECT TOP 1 CategoryId FROM MktCategory WHERE ParentCategoryId IS NULL ORDER BY DisplayOrder, CategoryId");
