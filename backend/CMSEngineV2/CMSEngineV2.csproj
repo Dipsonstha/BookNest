@@ -29,6 +29,7 @@
     <ProjectReference Include="..\LogicLayes\LogicLayes.csproj" />
     <ProjectReference Include="..\ModelEntities\ModelEntities.csproj" />
     <ProjectReference Include="..\UserAgent\UserAgent.csproj" />
+    <ProjectReference Include="..\Marketplace\Marketplace.csproj" />
   </ItemGroup>
 
   <ItemGroup>
