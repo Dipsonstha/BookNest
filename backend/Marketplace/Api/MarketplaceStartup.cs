@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Json;
 using Marketplace.Data;
+using Marketplace.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics;
@@ -112,6 +113,26 @@ public static class MarketplaceStartup
                 .AllowAnyMethod()
                 .AllowCredentials();
         }));
+
+        // ---- Authorization ---------------------------------------------------------
+        // Named policies over the bearer scheme. These add to the container; the CMS's own
+        // route-based permission checks are untouched and keep governing CMS routes.
+        services.AddAuthorization(auth =>
+        {
+            auth.AddPolicy(MarketplacePolicies.CatalogueAdmin, policy => policy
+                .AddAuthenticationSchemes(BearerScheme)
+                .RequireAuthenticatedUser()
+                .RequireRole(MarketplacePolicies.AdminRoles));
+
+            auth.AddPolicy(MarketplacePolicies.Moderator, policy => policy
+                .AddAuthenticationSchemes(BearerScheme)
+                .RequireAuthenticatedUser()
+                .RequireRole(MarketplacePolicies.ModeratorRoles));
+        });
+
+        // ---- Marketplace services --------------------------------------------------
+        services.AddScoped<Marketplace.Services.Search.IBookSearchStrategy, Marketplace.Services.Search.SqlBookSearchStrategy>();
+        services.AddScoped<IBookCatalogService, BookCatalogService>();
 
         // ---- Errors ----------------------------------------------------------------
         services.AddProblemDetails();

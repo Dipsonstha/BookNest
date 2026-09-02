@@ -42,6 +42,9 @@ public sealed class ApiPipelineFixture : IDisposable
     private readonly string signingKey;
     private readonly string issuer;
     private readonly string audience;
+    private readonly string connectionString;
+    private int? seededCategoryId;
+    private int? seededChildCategoryId;
 
     public ApiPipelineFixture()
     {
@@ -54,6 +57,11 @@ public sealed class ApiPipelineFixture : IDisposable
             signingKey = jwt.GetProperty("SigningKey").GetString()!;
             issuer = jwt.GetProperty("Issuer").GetString()!;
             audience = jwt.GetProperty("Audience").GetString()!;
+
+            connectionString = document.RootElement
+                .GetProperty("ConnectionStrings")
+                .GetProperty("DatabaseConnection")
+                .GetString()!;
         }
 
         Client = new HttpClient { BaseAddress = new Uri(BaseUrl + "/"), Timeout = TimeSpan.FromSeconds(60) };
@@ -140,6 +148,38 @@ public sealed class ApiPipelineFixture : IDisposable
             signingCredentials: credentials);
 
         return new JwtSecurityTokenHandler().WriteToken(token);
+    }
+
+    /// <summary>
+    /// A real category id from the seeded tree.
+    /// </summary>
+    /// <remarks>
+    /// Discovered rather than hardcoded. Identity values depend on how many times the seed has
+    /// run, so assuming id 1 exists makes the suite pass on one machine and fail on the next.
+    /// There is no categories endpoint yet - that arrives with listings - so this reads the
+    /// database directly, as the CMS suite's own fixture does.
+    /// </remarks>
+    public int CategoryId => seededCategoryId ??= QueryInt(
+        "SELECT TOP 1 CategoryId FROM MktCategory WHERE ParentCategoryId IS NULL ORDER BY DisplayOrder, CategoryId");
+
+    /// <summary>A category that has a parent, for testing subcategory behaviour.</summary>
+    public int ChildCategoryId => seededChildCategoryId ??= QueryInt(
+        "SELECT TOP 1 CategoryId FROM MktCategory WHERE ParentCategoryId IS NOT NULL ORDER BY CategoryId");
+
+    private int QueryInt(string sql)
+    {
+        using var connection = new Microsoft.Data.SqlClient.SqlConnection(connectionString);
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = sql;
+
+        var value = command.ExecuteScalar();
+
+        Assert.True(
+            value is not null and not DBNull,
+            "No categories found. Run backend/Marketplace/Migrations/sql/seed-categories.sql.");
+
+        return Convert.ToInt32(value);
     }
 
     public HttpRequestMessage Get(string path, string? bearer = null)

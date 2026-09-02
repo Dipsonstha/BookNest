@@ -21,4 +21,10 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Lets the test suite exercise normalisation helpers directly, without making them part
+         of the library's public surface. -->
+    <InternalsVisibleTo Include="Marketplace.Tests" />
+  </ItemGroup>
+
 </Project>
