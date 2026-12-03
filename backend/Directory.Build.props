@@ -1,23 +1,18 @@
 <Project>
 
   <!--
-    Deliberately does NOT import the repository-root Directory.Build.props.
+    Intentionally empty. This file exists to stop MSBuild's upward search, not to set anything.
 
-    MSBuild stops searching upward at the first Directory.Build.props it finds, so this
-    file isolates the CMS from the BookNest defaults. That isolation is the point:
+    MSBuild walks up from each project directory and stops at the first Directory.Build.props
+    it finds. Without this file that walk would continue past backend/ to the repository root
+    and beyond, so any properties introduced up there would silently apply to all eleven
+    projects here - including the eight CMS projects, which target net8.0, carry pre-existing
+    warnings and are written without nullable reference types. A stray TargetFramework or
+    TreatWarningsAsErrors above this directory would retarget or break them with no obvious
+    cause.
 
-      - the root sets TargetFramework net10.0; every CMS project targets net8.0 and
-        would silently retarget, changing what it compiles against
-      - the root sets TreatWarningsAsErrors; the CMS carries 145 pre-existing warnings
-        and would stop building entirely
-      - the root enables nullable reference types; the CMS is written without them
-
-    Bringing the CMS up to those standards is worthwhile, but it is a deliberate piece
-    of work with its own regression run - not a side effect of moving the folder.
-
-    The CMS keeps the settings it already had, which is none: every property here was
-    previously declared per-project, and they still are. This file exists only to stop
-    the inherited ones from applying.
+    Settings that should apply to the marketplace live in Marketplace.csproj and
+    Marketplace.Tests.csproj, where they are visible to anyone reading those projects.
   -->
 
 </Project>

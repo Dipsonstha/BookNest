@@ -2,6 +2,8 @@ using System.Text;
 using System.Text.Json;
 using Marketplace.Data;
 using Marketplace.Services;
+using Marketplace.Services.Payments;
+using Marketplace.Services.Search;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
@@ -132,7 +134,7 @@ public static class MarketplaceStartup
         });
 
         // ---- Marketplace services --------------------------------------------------
-        services.AddScoped<Marketplace.Services.Search.IBookSearchStrategy, Marketplace.Services.Search.SqlBookSearchStrategy>();
+        services.AddScoped<IBookSearchStrategy, SqlBookSearchStrategy>();
         services.AddScoped<IBookCatalogService, BookCatalogService>();
         services.AddScoped<IListingService, ListingService>();
         services.AddScoped<IAddressService, AddressService>();
@@ -141,10 +143,14 @@ public static class MarketplaceStartup
         services.AddScoped<ICheckoutService, CheckoutService>();
         services.AddScoped<IOrderExpiryService, OrderExpiryService>();
 
+        // The production caller for the expiry sweep. Without it, stock reserved by an
+        // abandoned checkout is never returned. Honours Marketplace:Checkout:ExpirySweepEnabled.
+        services.AddHostedService<OrderExpiryWorker>();
+
         // Payment providers. Cash on delivery only for now; a second registration is all an
         // online provider needs, and nothing above IPaymentProvider changes.
-        services.AddScoped<Marketplace.Services.Payments.IPaymentProvider, Marketplace.Services.Payments.CashOnDeliveryProvider>();
-        services.AddScoped<Marketplace.Services.Payments.IPaymentProviderRegistry, Marketplace.Services.Payments.PaymentProviderRegistry>();
+        services.AddScoped<IPaymentProvider, CashOnDeliveryProvider>();
+        services.AddScoped<IPaymentProviderRegistry, PaymentProviderRegistry>();
 
         // ---- Errors ----------------------------------------------------------------
         services.AddProblemDetails();

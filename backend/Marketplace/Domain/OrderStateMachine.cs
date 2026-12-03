@@ -55,13 +55,25 @@ public static class OrderStateMachine
     private static readonly IReadOnlySet<OrderActor> SystemOrAdmin = new HashSet<OrderActor> { OrderActor.System, OrderActor.Admin };
     private static readonly IReadOnlySet<OrderActor> SystemSellerAdmin = new HashSet<OrderActor> { OrderActor.System, OrderActor.Seller, OrderActor.Admin };
 
+    /// <summary>
+    /// Everyone, including the application itself.
+    /// </summary>
+    /// <remarks>
+    /// Only <c>Pending -> Cancelled</c> uses this. An abandoned checkout has nobody left to
+    /// cancel it - the buyer has gone and the seller never saw it - so the expiry sweep has to
+    /// be able to act, and it acts as <see cref="OrderActor.System"/>.
+    /// </remarks>
+    private static readonly IReadOnlySet<OrderActor> AnyActor = new HashSet<OrderActor> { OrderActor.Buyer, OrderActor.Seller, OrderActor.Admin, OrderActor.System };
+
     public static readonly IReadOnlyList<OrderTransition> Transitions = new List<OrderTransition>
     {
         // Payment settles, or the seller accepts a cash-on-delivery order.
         new(OrderStatus.Pending,    OrderStatus.Confirmed,  SystemSellerAdmin, InventoryEffect.None,    false),
 
-        // Called off before the seller commits: buyer changed their mind, or payment failed.
-        new(OrderStatus.Pending,    OrderStatus.Cancelled,  BuyerSellerAdmin,  InventoryEffect.Release, true),
+        // Called off before the seller commits: buyer changed their mind, payment failed, or the
+        // expiry sweep reclaimed an order that was never going to be paid for. System is
+        // permitted here and nowhere else - see AnyActor.
+        new(OrderStatus.Pending,    OrderStatus.Cancelled,  AnyActor,          InventoryEffect.Release, true),
 
         // The seller will not fulfil it.
         new(OrderStatus.Pending,    OrderStatus.Rejected,   SellerOrAdmin,     InventoryEffect.Release, true),

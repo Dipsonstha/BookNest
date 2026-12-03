@@ -139,6 +139,33 @@ public class OrderStateMachineTests
         }
     }
 
+    // ---- the expiry sweep ---------------------------------------------------------
+
+    [Fact]
+    public void The_system_may_cancel_a_pending_order()
+    {
+        // The expiry sweep acts as System. An abandoned checkout has nobody else left to cancel
+        // it: the buyer has gone and the seller never saw it.
+        var result = OrderStateMachine.Validate(
+            OrderStatus.Pending, OrderStatus.Cancelled, OrderActor.System, "Expired before payment.");
+
+        Assert.True(result.IsAllowed, result.Error);
+        Assert.Equal(InventoryEffect.Release, result.Transition!.Inventory);
+    }
+
+    [Fact]
+    public void The_system_may_not_cancel_an_order_a_seller_has_already_committed_to()
+    {
+        // System is permitted on Pending -> Cancelled only. Once a seller has confirmed or
+        // started preparing an order, calling it off is a human decision.
+        foreach (var from in new[] { OrderStatus.Confirmed, OrderStatus.Processing })
+        {
+            Assert.False(
+                OrderStateMachine.Validate(from, OrderStatus.Cancelled, OrderActor.System, "expired").IsAllowed,
+                $"System should not be able to cancel a {from} order");
+        }
+    }
+
     // ---- reasons -----------------------------------------------------------------
 
     [Theory]

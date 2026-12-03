@@ -57,6 +57,38 @@ public sealed class CheckoutOptions
 
     /// <summary>Maximum copies of one listing in a single checkout.</summary>
     public int MaxQuantityPerItem { get; init; } = 20;
+
+    /// <summary>
+    /// Whether this instance runs the background order-expiry sweep.
+    /// </summary>
+    /// <remarks>
+    /// <para>On by default: without the sweep, an abandoned checkout holds its reserved stock
+    /// forever, so a single-copy listing disappears from browse permanently.</para>
+    /// <para>Turn it off when running the marketplace test suite. Those tests create orders,
+    /// backdate them and then drive <c>IOrderExpiryService</c> themselves; a sweep running in
+    /// the background would expire the fixtures first and the assertions would race. See the
+    /// testing section of the README.</para>
+    /// </remarks>
+    public bool ExpirySweepEnabled { get; init; } = true;
+
+    /// <summary>
+    /// Seconds between sweeps.
+    /// </summary>
+    /// <remarks>
+    /// The cost of a longer interval is that stock comes back later than the window promises;
+    /// the cost of a shorter one is a query per instance per interval against an indexed
+    /// predicate. A minute is comfortably on the cheap side of both.
+    /// </remarks>
+    public int ExpirySweepIntervalSeconds { get; init; } = 60;
+
+    /// <summary>
+    /// Maximum orders expired in a single sweep.
+    /// </summary>
+    /// <remarks>
+    /// Bounds the work and the memory of one pass. A backlog larger than this drains over
+    /// several intervals instead of one long transaction-heavy sweep.
+    /// </remarks>
+    public int ExpirySweepBatchSize { get; init; } = 200;
 }
 
 public sealed class JwtOptions
@@ -86,9 +118,18 @@ public sealed class CorsOptions
     /// Exact scheme, host and port of each browser origin allowed to call the API.
     /// </summary>
     /// <remarks>
-    /// Never a wildcard. The policy allows credentials because authentication is cookie-borne,
-    /// and browsers reject a wildcard origin on a credentialed request anyway - so a wildcard
-    /// here would not merely be unsafe, it would not work.
+    /// <para>Never a wildcard. The marketplace API authenticates with a bearer token in the
+    /// <c>Authorization</c> header, not with a cookie, so what matters for a browser client is
+    /// that the policy permits that header - <c>AllowAnyHeader</c> does.</para>
+    ///
+    /// <para>The policy also sets <c>AllowCredentials</c>. That is not what carries marketplace
+    /// authentication, and it is left in place deliberately: browsers refuse to combine
+    /// credentials with a wildcard origin, so the pairing makes a wildcard impossible to
+    /// introduce here by accident. Against an explicit origin list it grants nothing extra - a
+    /// CMS cookie sent to <c>/api</c> authenticates nothing, because every endpoint that
+    /// requires authentication names the bearer scheme.</para>
+    ///
+    /// <para>An empty list means same-origin only, which is correct behind a reverse proxy.</para>
     /// </remarks>
     public string[] AllowedOrigins { get; init; } = [];
 }

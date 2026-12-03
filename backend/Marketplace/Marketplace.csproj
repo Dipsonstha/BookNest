@@ -4,6 +4,14 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+
+    <!--
+      Warnings are errors here, and only here. This is greenfield code with no warning
+      debt, so the rule costs nothing today and is far cheaper to hold than to reintroduce
+      later. The CMS projects keep their own policy - they carry pre-existing warnings and
+      would stop building under this setting.
+    -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
 
   <ItemGroup>

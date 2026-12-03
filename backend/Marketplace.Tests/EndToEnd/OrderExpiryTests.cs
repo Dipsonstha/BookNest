@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -6,6 +7,7 @@ using Marketplace.Api.Dtos;
 using Marketplace.Data;
 using Marketplace.Domain;
 using Marketplace.Services;
+using Marketplace.Services.Payments;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
@@ -344,6 +346,296 @@ public class OrderExpiryTests
 
         // The sweep must not treat an already-cancelled order as pending and restock again.
         Assert.Equal(3, await StockAsync(listing.Id));
+    }
+
+    // ---- several orders, several lines ---------------------------------------------
+
+    [Fact]
+    public async Task Several_expired_orders_are_swept_in_one_pass()
+    {
+        var first = await PendingOrderAsync(PaymentMethod.Khalti, listingQuantity: 4, buyQuantity: 2);
+        var second = await PendingOrderAsync(PaymentMethod.Khalti, listingQuantity: 5, buyQuantity: 3);
+        var third = await PendingOrderAsync(PaymentMethod.Khalti, listingQuantity: 6, buyQuantity: 1);
+
+        foreach (var order in new[] { first, second, third })
+        {
+            await BackdateAsync(order.OrderId, TimeSpan.FromMinutes(30));
+        }
+
+        await using var db = NewContext();
+        var result = await NewSweeper(db).SweepAsync();
+
+        Assert.True(result.OrdersExpired >= 3, $"expected at least three orders expired, saw {result.OrdersExpired}");
+
+        foreach (var order in new[] { first, second, third })
+        {
+            Assert.Equal(OrderStatus.Cancelled, await StatusAsync(order.OrderId));
+        }
+
+        // Every listing back to the quantity it was published with.
+        Assert.Equal(4, await StockAsync(first.ListingId));
+        Assert.Equal(5, await StockAsync(second.ListingId));
+        Assert.Equal(6, await StockAsync(third.ListingId));
+    }
+
+    [Fact]
+    public async Task An_order_with_several_lines_returns_every_line_exactly_once()
+    {
+        var seller = site.Token(userId: Guid.NewGuid());
+        var buyer = site.Token(userId: Guid.NewGuid());
+
+        // Two listings from one seller, so the checkout produces a single order of two lines.
+        var one = await PublishedListingAsync(seller, 5);
+        var two = await PublishedListingAsync(seller, 7);
+        var addressId = await AddressForAsync(buyer);
+
+        var checkout = await SendAsync(HttpMethod.Post, "api/checkout", buyer, new CheckoutRequest
+        {
+            Items =
+            [
+                new CheckoutItemRequest { ListingId = one.Id, Quantity = 2 },
+                new CheckoutItemRequest { ListingId = two.Id, Quantity = 3 },
+            ],
+            AddressId = addressId,
+            PaymentMethod = PaymentMethod.CashOnDelivery,
+        }, Guid.NewGuid().ToString());
+
+        var body = await checkout.Content.ReadAsStringAsync();
+        Assert.True(checkout.StatusCode == HttpStatusCode.Created, body);
+
+        var result = JsonSerializer.Deserialize<CheckoutResultDto>(body, Json)!;
+        Assert.Single(result.Orders);
+
+        var orderId = result.Orders[0].Id;
+        await SetPaymentMethodAsync(orderId, PaymentMethod.Khalti);
+
+        Assert.Equal(3, await StockAsync(one.Id));
+        Assert.Equal(4, await StockAsync(two.Id));
+
+        await BackdateAsync(orderId, TimeSpan.FromMinutes(30));
+
+        await using var db = NewContext();
+        var sweeper = NewSweeper(db);
+
+        await sweeper.SweepAsync();
+
+        Assert.Equal(5, await StockAsync(one.Id));
+        Assert.Equal(7, await StockAsync(two.Id));
+
+        // And a second and third pass leave both lines where they are.
+        await sweeper.SweepAsync();
+        await sweeper.SweepAsync();
+
+        Assert.Equal(5, await StockAsync(one.Id));
+        Assert.Equal(7, await StockAsync(two.Id));
+    }
+
+    [Fact]
+    public async Task An_order_the_sweep_already_expired_is_not_processed_again()
+    {
+        var (orderId, listingId) = await PendingOrderAsync(PaymentMethod.Khalti, listingQuantity: 4, buyQuantity: 2);
+
+        await BackdateAsync(orderId, TimeSpan.FromMinutes(30));
+
+        await using var db = NewContext();
+        var sweeper = NewSweeper(db);
+
+        var first = await sweeper.SweepAsync();
+        Assert.True(first.OrdersExpired >= 1);
+        Assert.Equal(OrderStatus.Cancelled, await StatusAsync(orderId));
+        Assert.Equal(4, await StockAsync(listingId));
+
+        // The order is Cancelled now, so it is no longer a candidate at all. Backdating it
+        // further must not bring it back into the sweep.
+        await BackdateAsync(orderId, TimeSpan.FromDays(30));
+
+        await sweeper.SweepAsync();
+
+        Assert.Equal(OrderStatus.Cancelled, await StatusAsync(orderId));
+        Assert.Equal(4, await StockAsync(listingId));
+
+        // Expired exactly once, so exactly one cancellation in its history.
+        var cancellations = await db.OrderEvents.AsNoTracking()
+            .CountAsync(e => e.Order.PublicId == orderId && e.ToStatus == OrderStatus.Cancelled);
+
+        Assert.Equal(1, cancellations);
+    }
+
+    [Fact]
+    public async Task Expiring_while_the_buyer_cancels_returns_the_stock_exactly_once()
+    {
+        var seller = site.Token(userId: Guid.NewGuid());
+        var buyer = site.Token(userId: Guid.NewGuid());
+        var listing = await PublishedListingAsync(seller, 5);
+        var addressId = await AddressForAsync(buyer);
+
+        var checkout = await SendAsync(HttpMethod.Post, "api/checkout", buyer, new CheckoutRequest
+        {
+            Items = [new CheckoutItemRequest { ListingId = listing.Id, Quantity = 2 }],
+            AddressId = addressId,
+            PaymentMethod = PaymentMethod.CashOnDelivery,
+        }, Guid.NewGuid().ToString());
+
+        var result = JsonSerializer.Deserialize<CheckoutResultDto>(
+            await checkout.Content.ReadAsStringAsync(), Json)!;
+        var orderId = result.Orders[0].Id;
+
+        await SetPaymentMethodAsync(orderId, PaymentMethod.Khalti);
+        await BackdateAsync(orderId, TimeSpan.FromMinutes(30));
+
+        Assert.Equal(3, await StockAsync(listing.Id));
+
+        // The sweep and the buyer race for the same order. Both claim it with a conditional
+        // update on Status, so exactly one of them can win.
+        await using var db = NewContext();
+
+        var sweep = NewSweeper(db).SweepAsync();
+        var cancel = SendAsync(HttpMethod.Post, $"api/orders/{orderId}/cancel", buyer,
+            new OrderTransitionRequest { Reason = "Changed my mind." });
+
+        await Task.WhenAll(sweep, cancel);
+
+        Assert.Equal(OrderStatus.Cancelled, await StatusAsync(orderId));
+
+        // Whoever won, the two copies came back once and only once.
+        Assert.Equal(5, await StockAsync(listing.Id));
+    }
+
+    // ---- the payment is shared by the whole checkout --------------------------------
+
+    [Fact]
+    public async Task A_checkout_keeps_its_payment_while_a_sibling_order_is_still_active()
+    {
+        var checkout = await TwoSellerCheckoutAsync();
+
+        // One seller accepts their order; the other never responds.
+        var confirm = await SendAsync(
+            HttpMethod.Post, $"api/seller/orders/{checkout.OrderA}/confirm", checkout.SellerAToken);
+        Assert.True(confirm.IsSuccessStatusCode, await confirm.Content.ReadAsStringAsync());
+        Assert.Equal(OrderStatus.Confirmed, await StatusAsync(checkout.OrderA));
+
+        await BackdateAsync(checkout.OrderB, TimeSpan.FromDays(30));
+
+        await using var db = NewContext();
+        await NewSweeper(db).SweepAsync();
+
+        // The abandoned order ends and gives its stock back.
+        Assert.Equal(OrderStatus.Cancelled, await StatusAsync(checkout.OrderB));
+        Assert.Equal(3, await StockAsync(checkout.ListingB));
+
+        // The confirmed order is untouched, and so is the stock it holds.
+        Assert.Equal(OrderStatus.Confirmed, await StatusAsync(checkout.OrderA));
+        Assert.Equal(2, await StockAsync(checkout.ListingA));
+
+        // The payment covers both orders. Cancelling it here would leave the confirmed order
+        // permanently unpayable, because Cancelled is terminal for a payment.
+        Assert.Equal(PaymentStatus.Pending, await PaymentStatusAsync(checkout.CheckoutId));
+    }
+
+    [Fact]
+    public async Task A_checkout_loses_its_payment_once_every_order_has_ended()
+    {
+        var checkout = await TwoSellerCheckoutAsync();
+
+        await BackdateAsync(checkout.OrderA, TimeSpan.FromDays(30));
+        await BackdateAsync(checkout.OrderB, TimeSpan.FromDays(30));
+
+        await using var db = NewContext();
+        await NewSweeper(db).SweepAsync();
+
+        Assert.Equal(OrderStatus.Cancelled, await StatusAsync(checkout.OrderA));
+        Assert.Equal(OrderStatus.Cancelled, await StatusAsync(checkout.OrderB));
+
+        Assert.Equal(3, await StockAsync(checkout.ListingA));
+        Assert.Equal(3, await StockAsync(checkout.ListingB));
+
+        // Nothing from this checkout is alive any more, so the payment goes with it.
+        Assert.Equal(PaymentStatus.Cancelled, await PaymentStatusAsync(checkout.CheckoutId));
+    }
+
+    // ---- what the sweep must not do -------------------------------------------------
+
+    [Fact]
+    public void The_sweep_has_no_way_to_reach_a_payment_provider()
+    {
+        // Structural rather than behavioural, and the stronger statement for it: expiry cannot
+        // charge, verify or refund anything because it is handed nothing that could. Moving
+        // money belongs to the payment phase, and a provider call inside a sweep would also mean
+        // a network round trip while holding row locks.
+        var dependencies = typeof(OrderExpiryService)
+            .GetConstructors()
+            .Single()
+            .GetParameters()
+            .Select(p => p.ParameterType)
+            .ToArray();
+
+        Assert.DoesNotContain(dependencies, t => t == typeof(IPaymentProvider));
+        Assert.DoesNotContain(dependencies, t => t == typeof(IPaymentProviderRegistry));
+        Assert.All(dependencies, t =>
+            Assert.DoesNotContain("Payment", t.Name, StringComparison.OrdinalIgnoreCase));
+    }
+
+    // ---- helpers for the two-seller cases -------------------------------------------
+
+    private sealed record TwoSellerCheckout(
+        Guid CheckoutId,
+        Guid OrderA,
+        Guid OrderB,
+        Guid ListingA,
+        Guid ListingB,
+        string SellerAToken);
+
+    /// <summary>
+    /// One checkout across two sellers, which produces two orders sharing one payment.
+    /// </summary>
+    /// <remarks>
+    /// Left as cash on delivery so neither order is picked up by the short online window; each
+    /// test backdates whichever order it wants the sweep to find.
+    /// </remarks>
+    private async Task<TwoSellerCheckout> TwoSellerCheckoutAsync()
+    {
+        var sellerAId = Guid.NewGuid();
+        var sellerA = site.Token(userId: sellerAId);
+        var sellerB = site.Token(userId: Guid.NewGuid());
+        var buyer = site.Token(userId: Guid.NewGuid());
+
+        var listingA = await PublishedListingAsync(sellerA, 3);
+        var listingB = await PublishedListingAsync(sellerB, 3);
+        var addressId = await AddressForAsync(buyer);
+
+        var response = await SendAsync(HttpMethod.Post, "api/checkout", buyer, new CheckoutRequest
+        {
+            Items =
+            [
+                new CheckoutItemRequest { ListingId = listingA.Id, Quantity = 1 },
+                new CheckoutItemRequest { ListingId = listingB.Id, Quantity = 1 },
+            ],
+            AddressId = addressId,
+            PaymentMethod = PaymentMethod.CashOnDelivery,
+        }, Guid.NewGuid().ToString());
+
+        var body = await response.Content.ReadAsStringAsync();
+        Assert.True(response.StatusCode == HttpStatusCode.Created, body);
+
+        var result = JsonSerializer.Deserialize<CheckoutResultDto>(body, Json)!;
+
+        Assert.Equal(2, result.Orders.Count);
+
+        var orderA = result.Orders.Single(o => o.SellerId == sellerAId);
+        var orderB = result.Orders.Single(o => o.SellerId != sellerAId);
+
+        return new TwoSellerCheckout(
+            result.CheckoutId, orderA.Id, orderB.Id, listingA.Id, listingB.Id, sellerA);
+    }
+
+    private async Task<PaymentStatus> PaymentStatusAsync(Guid checkoutId)
+    {
+        await using var db = NewContext();
+
+        return await db.Payments.AsNoTracking()
+            .Where(p => p.CheckoutId == checkoutId)
+            .Select(p => p.Status)
+            .FirstAsync();
     }
 
     [Fact]
